@@ -65,6 +65,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
 .toast div{background:#14202e;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .progress{height:10px;background:var(--chip);border-radius:6px;overflow:hidden;margin-top:8px}
 .progress div{height:100%;background:var(--up);width:0;transition:width .3s}
+.pfempty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted)}
+.pfpending{border:1px solid var(--warnline);background:var(--warn);border-radius:14px;padding:14px;margin-top:12px}
+.pfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.pfrow input[type=number]{width:130px}
+.priv{font-size:12px;color:var(--muted);margin-top:10px}
 @media(max-width:560px){header.top h1{font-size:22px}.amount{font-size:18px}table.data{font-size:13px}}
 </style>
 </head>
@@ -80,6 +85,27 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
     <button class="small" id="refreshBtn" type="button">רענן עכשיו</button>
   </div>
 </header>
+
+
+<section class="card" id="myPortfolioCard">
+  <h2>התיק שלי</h2>
+  <p class="sub">מתחילים מאפס: העלה צילום מסך של ההחזקות שלך מבלינק, והאתר יזהה את המניות ויבנה לך תיק אישי עם מחירים חיים, יעד אנליסטים וצפי. אפשר גם להוסיף ידנית.</p>
+  <div id="pfBody"></div>
+  <div class="addgrid" style="margin-top:12px">
+    <label class="primary" style="display:inline-block;padding:8px 14px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer">
+      העלה צילום מסך מבלינק
+      <input type="file" id="pfShot" accept="image/*" style="display:none">
+    </label>
+    <span class="sub" id="pfStatus" style="margin:0"></span>
+  </div>
+  <div id="pfPending"></div>
+  <div class="addgrid" style="margin-top:12px">
+    <select id="pfCatalog"></select>
+    <input type="number" id="pfAmt" min="0" step="10" placeholder="שווי ב־₪ (אופציונלי)" style="width:170px">
+    <button type="button" id="pfAdd">הוסף לתיק שלי</button>
+  </div>
+  <p class="priv">התמונה מנותחת בדפדפן שלך בלבד ולא נשלחת לשום שרת. התיק האישי נשמר רק במכשיר שלך — כל משתמש רואה רק את התיק שלו, ואף אחד אחר לא רואה את שלך.</p>
+</section>
 
 <section class="card">
   <h2>ההפקדה החודשית שלך</h2>
@@ -185,7 +211,9 @@ var COLORS = ["#0b5cad","#0a7d42","#7d3c98","#c46a00","#b03a5b","#148f77","#5d6d
 var DEFAULT_PLAN = [{s:"VOO",w:35},{s:"MSFT",w:20},{s:"QQQM",w:15},{s:"AVGO",w:15},{s:"NVDA",w:15}];
 var quotes = {}; /* sym -> {price, chgPct, hi52, status, live} */
 CATALOG.forEach(function(c){ quotes[c.s] = {price:c.p, chgPct:null, hi52:null, live:false}; });
-var state = load() || {budget:1000, plan:JSON.parse(JSON.stringify(DEFAULT_PLAN)), done:{}, custom:{}};
+var state = load() || {budget:1000, plan:JSON.parse(JSON.stringify(DEFAULT_PLAN)), done:{}, custom:{}, portfolio:[]};
+if(!state.portfolio) state.portfolio = [];
+if(!state.custom) state.custom = {};
 
 function load(){ try{ var v = localStorage.getItem("live-stock-plan"); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
 function save(){ try{ localStorage.setItem("live-stock-plan", JSON.stringify(state)); }catch(e){} }
@@ -289,6 +317,7 @@ function render(){
       return '<option value="'+c.s+'">'+c.s+' — '+c.n+' · '+fmtUsd(q.price)+(u!=null?' · צפי '+fmtPct(u):'')+'</option>';
     }).join("") || '<option value="">כל המניות כבר בתוכנית</option>';
   if(cur) sel.value = cur;
+  renderPortfolio();
 }
 
 function addSymbol(sym){
@@ -336,6 +365,7 @@ function fetchQuotes(){
   var syms = {};
   CATALOG.forEach(function(c){ syms[c.s]=1; });
   state.plan.forEach(function(x){ syms[x.s]=1; });
+  state.portfolio.forEach(function(x){ syms[x.s]=1; });
   var list = Object.keys(syms).join("|");
   var url = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="+
     encodeURIComponent(list)+"&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json";
@@ -374,6 +404,153 @@ setInterval(function(){
   if(left<=0){ nextRefreshAt = Date.now()+REFRESH_MS; fetchQuotes(); }
 }, 1000);
 
+
+/* ---- My portfolio: starts empty per user, screenshot OCR in-browser only ---- */
+var pfPendingList = null;
+function renderPortfolio(){
+  var body = document.getElementById("pfBody");
+  var sel = document.getElementById("pfCatalog");
+  if(sel){
+    var cur = sel.value;
+    sel.innerHTML = CATALOG.map(function(c){
+      return '<option value="'+c.s+'">'+c.s+' — '+c.n+'</option>';
+    }).join("");
+    if(cur) sel.value = cur;
+  }
+  if(!body) return;
+  if(!state.portfolio.length){
+    body.innerHTML = '<div class="pfempty">עדיין אין מניות בתיק האישי שלך.<br>העלה צילום מסך מבלינק או הוסף מניה ידנית למטה.</div>';
+    return;
+  }
+  var total = state.portfolio.reduce(function(a,x){ return a+(Number(x.amt)||0); },0);
+  body.innerHTML = state.portfolio.map(function(x){
+    var m = meta(x.s), q = quotes[x.s] || {}, u = upside(x.s);
+    var scenario = (u!=null && x.amt) ? x.amt*(1+u/100) : null;
+    var rows =
+      '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtUsd(q.price)+'</td></tr>'+
+      '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
+      (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
+             '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
+           : '<tr><td>יעד אנליסטים</td><td>אין נתון</td></tr>')+
+      (scenario!=null ? '<tr><td>תרחיש: '+fmt(x.amt)+' ₪ ביעד*</td><td>כ־'+fmt(scenario)+' ₪</td></tr>' : '');
+    return '<div class="row"><div class="rowhead"><div><span class="sym">'+x.s+'</span> <span class="name">'+m.n+'</span></div>'+
+      '<div><span class="amount">'+(x.amt?fmt(x.amt)+' ₪':'')+'</span></div></div>'+
+      '<table class="data">'+rows+'</table>'+
+      '<div class="actions"><button type="button" class="small" data-pfremove="'+x.s+'">הסר מהתיק שלי</button></div></div>';
+  }).join("") +
+  (total ? '<p class="sub">סך שווי התיק האישי שהוזן: <b>'+fmt(total)+' ₪</b></p>' : '') +
+  '<div class="actions"><button type="button" class="small" id="pfClear">נקה את התיק שלי</button></div>';
+  var clr = document.getElementById("pfClear");
+  if(clr) clr.addEventListener("click", function(){ state.portfolio=[]; save(); renderPortfolio(); toast("התיק האישי נוקה"); });
+}
+function pfAddSymbol(sym, amt){
+  sym = (sym||"").trim().toUpperCase();
+  if(!/^[A-Z][A-Z0-9.\-]{0,7}$/.test(sym)){ toast("סימול לא תקין"); return false; }
+  var ex = state.portfolio.filter(function(x){return x.s===sym;})[0];
+  if(ex){ if(amt) ex.amt = amt; }
+  else state.portfolio.push({s:sym, amt: amt||0});
+  if(!quotes[sym]) quotes[sym] = {price:null, chgPct:null, hi52:null, live:false};
+  if(!CATALOG.some(function(c){return c.s===sym;}) && !state.custom[sym])
+    state.custom[sym] = {s:sym, n:sym, p:null, t:null};
+  save(); renderPortfolio(); fetchQuotes();
+  return true;
+}
+function pfShowPending(list){
+  pfPendingList = list;
+  var box = document.getElementById("pfPending");
+  if(!list.length){
+    box.innerHTML = '<div class="pfpending">לא זיהינו מניות מוכרות בצילום המסך. אפשר לנסות צילום ברור יותר, או להוסיף את המניות ידנית למטה.</div>';
+    return;
+  }
+  box.innerHTML = '<div class="pfpending"><b>זיהינו את המניות האלה — בדוק, ערוך סכומים ואשר:</b>'+
+    list.map(function(x,i){
+      return '<div class="pfrow"><b style="min-width:70px">'+x.s+'</b><span class="name">'+meta(x.s).n+'</span>'+
+        '<input type="number" min="0" step="10" data-pfamt="'+i+'" value="'+(x.amt||"")+'" placeholder="שווי ב־₪">'+
+        (x.pct!=null ? '<span class="pct">'+fmtPct(x.pct)+' מהתיק בצילום</span>' : '')+
+        '<button type="button" class="small" data-pfdrop="'+i+'">הסר</button></div>';
+    }).join("")+
+    '<div class="actions"><button type="button" class="primary" id="pfConfirm">אישור ושמירה בתיק שלי</button>'+
+    '<button type="button" id="pfCancel">ביטול</button></div></div>';
+  box.querySelectorAll("[data-pfdrop]").forEach(function(b){
+    b.addEventListener("click", function(){
+      pfPendingList.splice(Number(b.dataset.pfdrop),1); pfShowPending(pfPendingList);
+    });
+  });
+  document.getElementById("pfCancel").addEventListener("click", function(){
+    pfPendingList=null; box.innerHTML="";
+  });
+  document.getElementById("pfConfirm").addEventListener("click", function(){
+    box.querySelectorAll("[data-pfamt]").forEach(function(inp){
+      pfPendingList[Number(inp.dataset.pfamt)].amt = Number(inp.value)||0;
+    });
+    pfPendingList.forEach(function(x){ pfAddSymbol(x.s, x.amt); });
+    pfPendingList=null; box.innerHTML="";
+    toast("התיק האישי נשמר במכשיר שלך");
+  });
+}
+function pfParseOcr(text){
+  var known = {};
+  CATALOG.forEach(function(c){ known[c.s]=1; });
+  var found = {}, order = [];
+  String(text||"").split(/\n/).forEach(function(line){
+    var tokens = line.toUpperCase().match(/\b[A-Z]{1,5}\b/g) || [];
+    tokens.forEach(function(tok){
+      if(!known[tok]) return;
+      if(!found[tok]){ found[tok] = {s:tok, amt:0, pct:null}; order.push(tok); }
+      var pctM = line.match(/(\d+(?:\.\d+)?)\s*%/);
+      if(pctM && found[tok].pct==null) found[tok].pct = parseFloat(pctM[1]);
+      var nums = (line.match(/\$?\s*\d{1,3}(?:,\d{3})*(?:\.\d+)?/g) || [])
+        .map(function(n){ return parseFloat(n.replace(/[$,\s]/g,"")); })
+        .filter(function(n){ return !isNaN(n) && n>0; });
+      /* largest number on the line is usually the position value; ignore tiny share counts */
+      if(nums.length){
+        var big = Math.max.apply(null, nums);
+        if(big>found[tok].amt) found[tok].amt = Math.round(big);
+      }
+    });
+  });
+  return order.map(function(s){ return found[s]; });
+}
+function pfLoadTesseract(){
+  return new Promise(function(resolve, reject){
+    if(window.Tesseract) return resolve(window.Tesseract);
+    var sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    sc.onload = function(){ resolve(window.Tesseract); };
+    sc.onerror = reject;
+    document.head.appendChild(sc);
+  });
+}
+document.getElementById("pfShot").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!file) return;
+  var status = document.getElementById("pfStatus");
+  status.textContent = "מנתח את התמונה בדפדפן שלך…";
+  pfLoadTesseract().then(function(T){
+    return T.recognize(file, "eng");
+  }).then(function(res){
+    status.textContent = "";
+    pfShowPending(pfParseOcr(res && res.data ? res.data.text : ""));
+  }).catch(function(){
+    status.textContent = "";
+    document.getElementById("pfPending").innerHTML =
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח. אפשר להוסיף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+  });
+});
+document.getElementById("pfAdd").addEventListener("click", function(){
+  var sym = document.getElementById("pfCatalog").value;
+  var amt = Number(document.getElementById("pfAmt").value)||0;
+  if(pfAddSymbol(sym, amt)){ toast(sym+" נוספה לתיק שלך"); document.getElementById("pfAmt").value=""; }
+});
+document.body.addEventListener("click", function(e){
+  var d = e.target.dataset || {};
+  if(d.pfremove){
+    state.portfolio = state.portfolio.filter(function(x){return x.s!==d.pfremove;});
+    save(); renderPortfolio();
+  }
+});
+
 /* ---- Events ---- */
 document.getElementById("budgets").addEventListener("click", function(e){
   if(e.target.dataset && e.target.dataset.b){ state.budget = Number(e.target.dataset.b); render(); }
@@ -389,7 +566,12 @@ document.body.addEventListener("click", function(e){
   var d = e.target.dataset || {};
   if(d.buy){
     copyText(d.buy, "הסימול "+d.buy+" הועתק — הדבק אותו בחיפוש בבלינק וקנה ב־"+fmt(Number(d.amt))+" ₪");
-    window.open("https://app.heyblink.com", "_blank");
+    var blinkUrl = "https://app.heyblink.com/Ufyv/tq2kfz8k?deep_link_value=stock"+
+      "&deep_link_sub1="+encodeURIComponent(d.buy)+
+      "&symbol="+encodeURIComponent(d.buy)+
+      "&ticker="+encodeURIComponent(d.buy)+
+      "&af_sub1="+encodeURIComponent(d.buy);
+    window.open(blinkUrl, "_blank");
   }
   if(d.add) addSymbol(d.add);
   if(d.remove){
