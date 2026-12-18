@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>התיק של ניר — מניות בלייב</title>
 <meta name="description" content="תוכנית השקעה חודשית אחת וברורה לבלינק, עם מחירים חיים שמתעדכנים אוטומטית.">
 <style>
@@ -71,6 +71,102 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
 .pfrow input[type=number]{width:130px}
 .priv{font-size:12px;color:var(--muted);margin-top:10px}
 @media(max-width:560px){header.top h1{font-size:22px}.amount{font-size:18px}table.data{font-size:13px}}
+
+/* ===== Mobile fit & no layout shift (320-430px) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip;max-width:100%}
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+img,svg,canvas,video{max-width:100%;height:auto}
+.wrap{width:100%;padding-inline:12px;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+.card,.row,.note,.pfpending,.pfempty{max-width:100%;overflow-wrap:break-word}
+.sub,.name,.priv,.note,footer{overflow-wrap:break-word}
+button,input,select,label.primary{font-size:16px;min-height:44px;touch-action:manipulation}
+button{padding:10px 16px;-webkit-user-select:none;user-select:none}
+button:active{transform:none}
+button.small{padding:10px 14px;font-size:15px}
+input,select{padding:10px 12px;max-width:100%;min-width:0}
+input[type=number]{width:120px;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:var(--accent);flex:none}
+select{flex:1 1 180px;min-width:0;text-overflow:ellipsis}
+label.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;text-align:center}
+label.done{min-height:44px;padding:6px 4px}
+.editctl button{width:44px;height:44px;min-height:44px;font-size:19px}
+.livebar{gap:6px}
+.pill{display:inline-flex;align-items:center;min-height:34px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#mktStatus{min-width:9ch}
+#updatedAt{min-width:15ch;justify-content:center}
+#nextIn{min-width:16ch;justify-content:center}
+#refreshBtn{min-height:44px}
+.summary{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.stat{min-width:0}
+.stat b{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.allocbar{width:100%}
+.rowhead{min-height:32px;flex-wrap:nowrap;gap:10px}
+.rowhead>div:first-child{min-width:0;overflow-wrap:break-word}
+.amount{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}
+.sym{white-space:nowrap}
+table.data{table-layout:fixed}
+table.data td{height:36px;vertical-align:middle;overflow-wrap:break-word}
+table.data td:last-child{font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.actions{gap:8px}
+.actions button{flex:0 1 auto}
+.top5 .t{gap:10px;min-height:64px}
+.top5 .t>div:first-child{min-width:0;overflow-wrap:break-word}
+.top5 .t>div:last-child{flex:none}
+.top5 .big{display:inline-block;min-width:78px;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pct{font-variant-numeric:tabular-nums;white-space:nowrap}
+.addgrid{gap:8px}
+#pfStatus{min-height:24px}
+.toast{padding-inline:12px;pointer-events:none}
+.toast div{max-width:100%;text-align:center}
+@media(hover:none){button:hover{border-color:var(--line)}button.primary:hover{background:var(--accent)}}
+@media(max-width:560px){
+  .wrap{padding:12px 10px calc(40px + env(safe-area-inset-bottom))}
+  header.top{padding:18px 16px;border-radius:14px}
+  header.top h1{font-size:23px}
+  header.top p{font-size:14px}
+  .card{padding:14px 12px;border-radius:14px}
+  .card h2{font-size:18px}
+  .livebar{font-size:13px}
+  .pill{padding:4px 10px}
+  #refreshBtn{flex:1 1 auto}
+  .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{padding:10px 12px}
+  .stat b{font-size:18px}
+  .budgets{gap:8px}
+  .budgets button{flex:1 1 28%;padding-inline:6px;white-space:nowrap}
+  .budgets input{flex:1 1 100%;width:100%}
+  .row{padding:12px 10px}
+  .amount{font-size:18px}
+  .sym{font-size:19px}
+  /* data tables become stacked card rows */
+  table.data,table.data tbody{display:block;width:100%}
+  table.data tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;border-bottom:1px solid #eef2f6;min-height:40px}
+  table.data td{display:block;border-bottom:none;padding:7px 2px;height:auto}
+  table.data td:first-child{width:auto}
+  table.data td:last-child{text-align:end}
+  .actions button{flex:1 1 auto}
+  .actions button.primary{flex:1 1 100%}
+  .actions .spacer{display:none}
+  .addgrid select,.addgrid input[type=number],.addgrid input[type=text]{flex:1 1 100%;width:100%}
+  .addgrid button,.addgrid label.primary{flex:1 1 100%}
+  #pfStatus{flex:1 1 100%}
+  .pfrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+  .pfrow input[type=number]{grid-column:1/-1;width:100%}
+  .pfrow .pct{white-space:normal}
+  .pfrow button{grid-column:2/3;justify-self:end}
+  .top5 .t{padding:10px 12px;flex-wrap:wrap}.top5 .t>div:last-child{margin-inline-start:auto}
+  .top5 .big{font-size:18px;min-width:70px}
+  .pfempty{padding:16px 12px}
+}
+@media(max-width:360px){
+  .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat b{font-size:16px}
+  header.top h1{font-size:21px}
+  .amount{font-size:17px}
+  table.data{font-size:13.5px}
+  .top5 .big{min-width:62px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -92,7 +188,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
   <p class="sub">ההחזקות שלך מצילום המסך מ־18.12.2026. אפשר לעדכן בכל רגע עם צילום מסך חדש מבלינק או ידנית.</p>
   <div id="pfBody"></div>
   <div class="addgrid" style="margin-top:12px">
-    <label class="primary" style="display:inline-block;padding:8px 14px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer">
+    <label class="primary">
       העלה צילום מסך מבלינק
       <input type="file" id="pfShot" accept="image/*" style="display:none">
     </label>
@@ -101,7 +197,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
   <div id="pfPending"></div>
   <div class="addgrid" style="margin-top:12px">
     <select id="pfCatalog"></select>
-    <input type="number" id="pfAmt" min="0" step="10" placeholder="שווי ב־$ (אופציונלי)" style="width:170px">
+    <input type="number" id="pfAmt" min="0" step="10" placeholder="שווי ב־$ (אופציונלי)">
     <button type="button" id="pfAdd">הוסף לתיק שלי</button>
   </div>
   <p class="priv">התמונה מנותחת בדפדפן שלך בלבד ולא נשלחת לשום שרת. התיק האישי נשמר רק במכשיר שלך — כל משתמש רואה רק את התיק שלו, ואף אחד אחר לא רואה את שלך.</p>
