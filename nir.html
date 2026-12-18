@@ -167,6 +167,61 @@ table.data td:last-child{font-variant-numeric:tabular-nums;overflow-wrap:break-w
   table.data{font-size:13.5px}
   .top5 .big{min-width:62px;font-size:17px}
 }
+
+/* ===== Mobile overflow fix v2: select + card fit (320-430px) ===== */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{font-size:15.5px}
+.wrap{width:100%;max-width:880px;margin-inline:auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+header.top,.card,.row,.note,.pfempty,.pfpending{width:100%;max-width:100%;min-width:0}
+.card{padding:16px 14px}
+header.top{padding:20px 16px}
+header.top h1,header.top p,.card h2,.card h3,.sub,.priv,.note,footer{overflow-wrap:break-word;max-width:100%}
+.livebar{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.pill{flex:1 1 140px;min-width:0!important;max-width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;line-height:1.35;padding:6px 10px}
+#refreshBtn{flex:1 1 140px;min-width:0}
+.addgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;max-width:100%;align-items:stretch}
+.addgrid>*{min-width:0;max-width:100%;width:100%}
+select,input,button,label.primary{max-width:100%;min-width:0}
+select{width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding-inline:12px 38px}
+select#catalog,select#pfCatalog{flex:none;min-width:0!important;width:100%;max-width:100%}
+input[type=number],input[type=text]{width:100%}
+.addgrid button,.addgrid label.primary{width:100%;white-space:normal;text-align:center}
+.budgets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.budgets>*{min-width:0;max-width:100%}
+.budgets input{grid-column:1/-1;width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.actions>*{min-width:0;max-width:100%}
+.actions button{flex:1 1 150px;white-space:normal}
+.rowhead{flex-wrap:wrap;min-width:0}
+.rowhead>div{min-width:0;max-width:100%}
+.top5 .t{flex-wrap:wrap;min-width:0}
+.top5 .t>div{min-width:0;max-width:100%}
+table.data{width:100%;max-width:100%}
+table.data td{overflow-wrap:anywhere}
+.pfrow{max-width:100%}
+.pfrow>*{min-width:0;max-width:100%}
+@media(max-width:560px){
+  .wrap{padding:12px 12px calc(40px + env(safe-area-inset-bottom))}
+  .card{padding:15px 13px;border-radius:14px;margin-bottom:12px}
+  header.top{padding:18px 15px;border-radius:14px;margin-bottom:12px}
+  header.top h1{font-size:22px;line-height:1.25}
+  .card h2{font-size:18px;line-height:1.3}
+  .sub{font-size:13.5px;line-height:1.6}
+  .row{padding:12px}
+  .pill{flex-basis:calc(50% - 4px);font-size:12.5px}
+  #refreshBtn{flex-basis:calc(50% - 4px)}
+  .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:10px}
+  .actions button.primary{flex-basis:100%}
+}
+@media(max-width:360px){
+  .wrap{padding-inline:10px}
+  .card{padding-inline:11px}
+  .pill,#refreshBtn{flex-basis:100%}
+  .budgets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .budgets button{padding-inline:4px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -411,7 +466,7 @@ function render(){
   sel.innerHTML = CATALOG.filter(function(c){ return !state.plan.some(function(p){return p.s===c.s;}); })
     .map(function(c){
       var u = upside(c.s), q = quotes[c.s]||{};
-      return '<option value="'+c.s+'">'+c.s+' — '+c.n+' · '+fmtUsd(q.price)+(u!=null?' · צפי '+fmtPct(u):'')+'</option>';
+      return '<option value="'+c.s+'">'+c.s+' — '+(c.n.length>22?c.n.slice(0,22)+'…':c.n)+' · '+fmtUsd(q.price)+(u!=null?' · צפי '+fmtPct(u):'')+'</option>';
     }).join("") || '<option value="">כל המניות כבר בתוכנית</option>';
   if(cur) sel.value = cur;
   renderPortfolio();
@@ -521,7 +576,7 @@ function renderPortfolio(){
   if(sel){
     var cur = sel.value;
     sel.innerHTML = CATALOG.map(function(c){
-      return '<option value="'+c.s+'">'+c.s+' — '+c.n+'</option>';
+      return '<option value="'+c.s+'">'+c.s+' — '+(c.n.length>30?c.n.slice(0,30)+'…':c.n)+'</option>';
     }).join("");
     if(cur) sel.value = cur;
   }
