@@ -222,6 +222,44 @@ table.data td{overflow-wrap:anywhere}
   .budgets{grid-template-columns:repeat(3,minmax(0,1fr))}
   .budgets button{padding-inline:4px;font-size:14px}
 }
+
+/* ===== Nir page mobile v3: holdings + plan rows (320-430px) ===== */
+#plan .rowhead,#pfBody .rowhead{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:0}
+#plan .rowhead>div,#pfBody .rowhead>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-width:0;max-width:100%}
+#plan .name,#pfBody .name{overflow-wrap:break-word;min-width:0}
+#plan .amount,#pfBody .amount{white-space:nowrap}
+#plan .pct{white-space:nowrap}
+#plan .actions,#pfBody .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+#plan .actions .primary,#pfBody .actions .primary{grid-column:1/-1;width:100%;white-space:normal;text-align:center}
+#plan .actions .spacer{display:none}
+#plan .actions label.done{justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--chip);padding:6px;min-width:0}
+#plan .editctl{display:flex;align-items:center;justify-content:center;gap:2px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0;padding:2px}
+#plan .editctl button{width:40px;height:40px;min-height:40px;flex:none;padding:0}
+#plan .editctl span{min-width:40px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+#plan .actions button.small,#pfBody .actions button.small{width:100%;white-space:normal}
+#pfBody .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pfBody .actions .primary{grid-column:1/-1}
+table.data td:last-child{max-width:58%;overflow-wrap:break-word}
+.budgets button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary .stat span{display:block;overflow-wrap:break-word}
+.top5 .t>div:last-child{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:flex-end}
+@media(max-width:430px){
+  #plan .actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #plan .editctl button{width:36px;height:40px}
+  #plan .editctl span{min-width:34px;font-size:14px}
+  #plan .actions label.done{font-size:14px;gap:4px}
+  #plan .actions button.small{font-size:14px;padding-inline:6px}
+  .amount{font-size:17px}
+  .sym{font-size:18px}
+  table.data{font-size:13.5px}
+  table.data td{padding:7px 2px}
+}
+@media(max-width:360px){
+  #plan .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #plan .editctl{grid-column:span 1}
+  .budgets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .budgets button{font-size:13.5px;padding-inline:2px}
+}
 </style>
 </head>
 <body>
