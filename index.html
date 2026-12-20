@@ -282,15 +282,102 @@ td .earn.soon{color:#9a6a00}
 .buyrow{display:flex;gap:8px;flex-wrap:wrap}
 .buyrow input{flex:1 1 140px;min-width:0;font-size:20px;font-weight:700;text-align:center;padding:12px;border:2px solid var(--accent,#2563eb);border-radius:10px;background:#fff}
 .buyquick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.buyquick button{flex:1 1 60px;min-height:44px;font-weight:700}
+.buyquick button{flex:1 1 60px;min-height:44px;font-weight:700;white-space:nowrap;font-size:13.5px;padding:6px 2px}
 .undoline{display:flex;justify-content:flex-start;margin:6px 0 2px}
 .undoline button{min-height:44px;font-size:12.5px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .buyrow button{flex:1 1 auto}
 .buyhint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
 button.bought{background:var(--up);border-color:var(--up);color:#fff;font-weight:700}
+button.sold{background:#fff;border:1.5px solid var(--down);color:var(--down);font-weight:700}
+.sellbox{background:#fdf2f2;border-color:#f3c2c2}
+.sellbox .buyrow input{border-color:var(--down)}
+.sellwarn{background:#fff;border:1px solid #f3c2c2;border-radius:10px;padding:10px;font-size:13.5px;line-height:1.6;margin:8px 0}
+.modetoggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e8eef6;border-radius:12px;padding:4px;margin:8px 0 10px}
+.modetoggle button{min-height:44px;border:none;background:transparent;border-radius:9px;font-size:14.5px;font-weight:800;color:var(--muted);cursor:pointer;padding:6px 4px}
+.modetoggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,40,80,.14)}
+.sellbox .modetoggle{background:#f7e3e3}
+.convbox{margin-top:8px;background:#fff;border:1px solid #d7e5f5;border-radius:10px;padding:9px 11px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.6}
+.convbox b{font-size:15.5px}
+.convbox .convprice{display:block;color:var(--muted);font-size:12.5px}
+.sellbox .convbox{border-color:#f3c2c2}
 details.morebox{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfe}
 details.morebox summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center}
 @media(max-width:360px){.tiles{gap:8px}.tile{padding:10px}.tile .tval{font-size:17px}}
+
+/* ===== Portfolio pie screen (Blink-style, separate view) ===== */
+.pieopenrow{display:flex;margin:4px 0 12px}
+.pieopen{flex:1;min-height:48px;font-size:16px;font-weight:800;border-radius:14px}
+body.piemode .wrap>header.top,body.piemode .wrap>section:not(#pieCard){display:none}
+#pieCard{display:none}
+body.piemode #pieCard{display:block}
+.pieback{min-height:44px;font-weight:700}
+.pietotal{text-align:center;margin:8px 0 2px}
+.pietotal b{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pietotal .ils{display:block;font-size:17px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.pieday{text-align:center;font-size:14.5px;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.pietitle{display:block;width:100%;background:none;border:none;font-size:19px;font-weight:800;color:var(--ink);padding:10px 4px 2px;cursor:pointer;min-height:44px}
+.piehint{text-align:center;color:var(--muted);font-size:12.5px;margin-bottom:4px}
+.piedots{text-align:center;letter-spacing:6px;color:#c3cedb;font-size:11px;margin-bottom:6px}
+.piedots .on{color:var(--accent,#2563eb)}
+.piewrap{display:flex;justify-content:center;padding:4px 0 10px}
+.piewrap svg{width:min(300px,86vw);height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pielegend{display:grid;grid-template-columns:1fr;gap:2px;max-width:460px;margin:0 auto}
+.pielegend button{display:flex;align-items:center;gap:9px;width:100%;text-align:right;background:none;border:none;border-bottom:1px solid #eef2f6;padding:10px 6px;min-height:48px;font-size:15px;cursor:pointer;color:var(--ink)}
+.pielegend button.sel{background:var(--chip);border-radius:10px}
+.pielegend i{width:12px;height:12px;border-radius:50%;flex:none}
+.pielegend .plabel{font-weight:700;min-width:0;overflow-wrap:break-word}
+.pielegend .pamt{margin-inline-start:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13.5px}
+.pielegend .ppct{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pietabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:460px;margin:10px auto 4px}
+@media(min-width:520px){.pietabs{grid-template-columns:repeat(4,1fr)}}
+.pietabs button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;padding:6px 4px}
+.pietabs button.on{background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:#fff}
+.pieslice{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pieslice:focus{outline:none;stroke:#111827;stroke-width:3}
+.piedetail{max-width:460px;margin:2px auto 12px;border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfcfe;box-sizing:border-box}
+.piedetail h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.piedetail h3 i{width:14px;height:14px;border-radius:50%;flex:none}
+.piedetail h3 .pdname{color:var(--muted);font-size:14px;font-weight:600}
+.pdrows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdrow{background:#fff;border:1px solid #eef2f6;border-radius:12px;padding:9px 10px;min-width:0}
+.pdrow span{display:block;color:var(--muted);font-size:12.5px;font-weight:600;margin-bottom:2px}
+.pdrow b{font-size:15.5px;font-variant-numeric:tabular-nums;overflow-wrap:break-word;line-height:1.35}
+.pdmembers{display:grid;gap:2px}
+.pdmembers button{display:flex;align-items:center;gap:9px;width:100%;text-align:right;background:#fff;border:1px solid #eef2f6;border-radius:12px;padding:9px 10px;min-height:48px;font-size:14.5px;cursor:pointer;color:var(--ink);box-sizing:border-box}
+.pdmembers .pmsym{font-weight:800;white-space:nowrap}
+.pdmembers .pmname{color:var(--muted);font-size:12.5px;min-width:0;overflow-wrap:break-word}
+.pdmembers .pmamt{margin-inline-start:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}
+.pdmembers .pmpct{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pdback{min-height:44px;font-weight:700;margin-bottom:8px}
+@media(max-width:360px){.pdrows{grid-template-columns:1fr}.pdmembers .pmamt{font-size:12px}.pietabs button{font-size:13px}}
+.pieempty{text-align:center;color:var(--muted);padding:26px 10px;line-height:1.7}
+.dualval{font-size:15px !important}
+.tile .tval{font-size:16px}
+@media(max-width:360px){.pietotal b{font-size:28px}.pielegend .pamt{font-size:12.5px}.tile .tval{font-size:15px}}
+
+/* ===== Responsive pass 20.12: no truncation, no broken numbers (320-430px) ===== */
+.pfsum .stat b,.summary .stat b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+.pfsum .dualval{font-size:14.5px !important;overflow-wrap:break-word}
+table.data td{overflow-wrap:break-word;word-break:normal}
+table.data td:last-child{max-width:none;overflow-wrap:break-word}
+.top5 .big{min-width:0}
+.top5 .t>div:last-child{flex-wrap:wrap;justify-content:flex-end}
+.tile .tval{white-space:normal;overflow-wrap:break-word;line-height:1.3}
+@media(max-width:430px){
+  .top5 .big{font-size:16px}
+  .top5 .t>div:last-child{gap:6px}
+  .pfsum{gap:6px}
+  .pfsum .stat{padding:8px 6px}
+  .pfsum .dualval{font-size:13.5px !important}
+  .pfsum .stat span{font-size:11.5px;line-height:1.35}
+}
+@media(max-width:360px){
+  .tile .tval{font-size:14.5px}
+  .pfsum .dualval{font-size:12.5px !important}
+  table.data{font-size:13px}
+  .pielegend button{font-size:14px;padding:9px 4px}
+  .pielegend .pamt{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -312,6 +399,7 @@ details.morebox summary{cursor:pointer;font-weight:700;font-size:14px;min-height
   <h2>התיק שלי</h2>
   <p class="sub"><b>קנית בבלינק? לחץ על המניה ואז "הוספתי כסף למניה", רשום סכום — והתיק יתעדכן לבד.</b></p>
   <p class="sub" id="pfEmptyIntro">אין לך מניות כרגע בדף הזה. צלם את ההחזקות שלך באפליקציית בלינק והעלה כאן את צילום המסך — האתר יזהה את המניות ויבנה לך תיק אישי עם מחירים חיים, יעד אנליסטים וצפי. אפשר גם להוסיף ידנית. אם תזין כמות מניות, השווי יתעדכן לבד עם המחיר החי — צילום מסך נדרש רק כשקונים או מוכרים.</p>
+  <div class="pieopenrow"><button type="button" class="primary pieopen" id="pieOpen">חלוקת התיק — עוגה לפי סקטורים</button></div>
   <div class="pfchart" id="pfChart" style="display:none"></div>
   <div id="pfBody"></div>
   <div class="addgrid" style="margin-top:12px">
@@ -340,7 +428,12 @@ details.morebox summary{cursor:pointer;font-weight:700;font-size:14px;min-height
 </section>
 
 
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות</footer>
+<section class="card" id="pieCard" aria-label="חלוקת התיק">
+  <button type="button" class="pieback" id="pieBack">→ חזרה לתיק</button>
+  <div id="pieBody"></div>
+</section>
+
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ה</footer>
 </div>
 <div class="toast" id="toast"><div id="toastText"></div></div>
 
@@ -448,6 +541,213 @@ function renderDonut(){
     '<div class="pflegend">'+legend+'</div>';
 }
 
+/* ===== Portfolio pie screen: tap a slice for details, tabs switch view ===== */
+var SECTOR = {VOO:"קרנות סל",QQQM:"קרנות סל",SCHD:"קרנות סל",VTI:"קרנות סל",VXUS:"קרנות סל",AVUV:"קרנות סל",
+MSFT:"טכנולוגיה",NVDA:"טכנולוגיה",AVGO:"טכנולוגיה",AAPL:"טכנולוגיה",AMD:"טכנולוגיה",PLTR:"טכנולוגיה",
+ARM:"טכנולוגיה",SMCI:"טכנולוגיה",CRM:"טכנולוגיה",ORCL:"טכנולוגיה",MU:"טכנולוגיה",INTC:"טכנולוגיה",
+CRWD:"טכנולוגיה",QCOM:"טכנולוגיה",ASML:"טכנולוגיה",
+GOOGL:"תקשורת",META:"תקשורת",NFLX:"תקשורת",DIS:"תקשורת",
+AMZN:"צרכנות",TSLA:"צרכנות",COST:"צרכנות",
+UNH:"בריאות",LLY:"בריאות",JNJ:"בריאות",
+COIN:"פיננסים",JPM:"פיננסים",V:"פיננסים","BRK.B":"פיננסים",
+GEV:"תעשייה",UBER:"תעשייה"};
+var SECTOR_COLORS = {"קרנות סל":"#6d28ff","טכנולוגיה":"#16a34a","תעשייה":"#b3123f","בריאות":"#ec4899",
+"פיננסים":"#14b8a6","צרכנות":"#f59e0b","תקשורת":"#0ea5e9","אנרגיה":"#f97316","אחר":"#64748b",
+"מניות בודדות":"#16a34a","ארה״ב":"#2563eb","מחוץ לארה״ב":"#ec4899","לא ידוע":"#94a3b8"};
+var NON_US = {VXUS:1, ASML:1};
+var PIE_VIEWS = [
+  {key:"sector", title:"חלוקה לפי סקטורים", tab:"סקטורים"},
+  {key:"stock", title:"חלוקה לפי מניה", tab:"לפי מניה"},
+  {key:"type", title:"קרנות מול מניות בודדות", tab:"קרנות מול בודדות"},
+  {key:"region", title:"חלוקה לפי אזור", tab:"אזור"}
+];
+var pieView = 0, pieSel = null, pieSelStock = null, pieAutoSel = true;
+function sectorOf(sym){ return SECTOR[sym] || (isEtf(sym) ? "קרנות סל" : "אחר"); }
+function fmtDual(usd){
+  if(usd==null || !isFinite(Number(usd))) return "—";
+  return "$"+fmt(usd,2)+" · ₪"+fmt(Number(usd)*FX_USDILS,0);
+}
+function fmtDualSigned(usd){
+  if(usd==null || !isFinite(Number(usd))) return "—";
+  var s = Number(usd)>=0 ? "+" : "−", a = Math.abs(Number(usd));
+  return s+"$"+fmt(a,2)+" · "+s+"₪"+fmt(a*FX_USDILS,0);
+}
+function pieGroups(items){
+  var mode = PIE_VIEWS[pieView].key, map = {}, order = [];
+  items.forEach(function(x){
+    var label;
+    if(mode==="sector") label = sectorOf(x.s);
+    else if(mode==="stock") label = x.s;
+    else if(mode==="type") label = isEtf(x.s) ? "קרנות סל" : "מניות בודדות";
+    else label = NON_US[x.s] ? "מחוץ לארה״ב" : (SECTOR[x.s] ? "ארה״ב" : "לא ידוע");
+    if(!map[label]){ map[label] = {label:label, v:0, members:[]}; order.push(label); }
+    map[label].v += x.v;
+    map[label].members.push(x);
+  });
+  var groups = order.map(function(k){ return map[k]; }).sort(function(a,b){ return b.v-a.v; });
+  groups.forEach(function(g,i){
+    g.color = SECTOR_COLORS[g.label] || DONUT_COLORS[i%DONUT_COLORS.length];
+    g.members.sort(function(a,b){ return b.v-a.v; });
+  });
+  return groups;
+}
+function pieSlicePath(cx,cy,r,a0,a1){
+  var x0 = cx + r*Math.cos(a0), y0 = cy + r*Math.sin(a0);
+  var x1 = cx + r*Math.cos(a1), y1 = cy + r*Math.sin(a1);
+  var large = (a1-a0) > Math.PI ? 1 : 0;
+  return "M"+cx+" "+cy+" L"+x0.toFixed(2)+" "+y0.toFixed(2)+
+    " A"+r+" "+r+" 0 "+large+" 1 "+x1.toFixed(2)+" "+y1.toFixed(2)+" Z";
+}
+function pieStockDetail(x, total, color, backLabel){
+  var pct = total>0 ? x.v/total*100 : 0;
+  var chg = (x.chgPct!=null && isFinite(x.chgPct)) ? x.chgPct : null;
+  var qtyTxt = x.qty>0 ? fmtQty(x.qty)+(x.est ? " (משוערת)" : "") : "—";
+  return '<div class="piedetail" id="pieDetail">'+
+    (backLabel ? '<button type="button" class="pdback" data-piebackgroup="1">→ חזרה ל'+esc(backLabel)+'</button>' : '')+
+    '<h3><i style="background:'+color+'"></i>'+esc(x.s)+
+      '<span class="pdname">'+esc(x.name)+'</span></h3>'+
+    '<div class="pdrows">'+
+      '<div class="pdrow"><span>מחיר מניה</span><b>'+fmtDual(x.price)+'</b></div>'+
+      '<div class="pdrow"><span>כמות בתיק</span><b>'+qtyTxt+'</b></div>'+
+      '<div class="pdrow"><span>שווי כולל</span><b>'+fmtDual(x.v)+'</b></div>'+
+      '<div class="pdrow"><span>אחוז מהתיק</span><b>'+fmt(pct,1)+'%</b></div>'+
+      '<div class="pdrow"><span>שינוי יומי</span><b class="'+(chg==null?'':(chg>=0?'up':'down'))+'">'+
+        (chg==null ? "—" : fmtPct(chg))+'</b></div>'+
+      '<div class="pdrow"><span>סקטור</span><b>'+esc(sectorOf(x.s))+'</b></div>'+
+    '</div></div>';
+}
+function pieGroupDetail(g, total){
+  var pct = total>0 ? g.v/total*100 : 0;
+  var rows = g.members.map(function(x){
+    var mp = total>0 ? x.v/total*100 : 0;
+    return '<button type="button" data-piestock="'+esc(x.s)+'">'+
+      '<span class="pmsym">'+esc(x.s)+'</span><span class="pmname">'+esc(x.name)+'</span>'+
+      '<span class="pmamt">'+fmtDual(x.v)+'</span>'+
+      '<span class="pmpct">'+fmt(mp,mp<10?1:0)+'%</span></button>';
+  }).join("");
+  return '<div class="piedetail" id="pieDetail">'+
+    '<h3><i style="background:'+g.color+'"></i>'+esc(g.label)+'</h3>'+
+    '<div class="pdrows" style="margin-bottom:10px">'+
+      '<div class="pdrow"><span>שווי כולל</span><b>'+fmtDual(g.v)+'</b></div>'+
+      '<div class="pdrow"><span>אחוז מהתיק</span><b>'+fmt(pct,1)+'%</b></div>'+
+    '</div>'+
+    '<div class="pdmembers">'+rows+'</div>'+
+    '<div class="piehint" style="margin-top:8px">לחץ על מניה לפרטים שלה</div></div>';
+}
+function renderPie(){
+  var box = document.getElementById("pieBody");
+  if(!box) return;
+  var items = state.portfolio.map(function(x){
+      var q = quotes[x.s] || {};
+      return {s:x.s, v:pfValueUsd(x), name:(meta(x.s)||{}).n || x.s,
+        qty:Number(x.qty)>0 ? Number(x.qty) : pfDeriveQty(x), est:!!x.est,
+        price:pfPrice(x.s), chgPct:(q.chgPct!=null ? q.chgPct : null)};
+    }).filter(function(x){ return x.v>0; });
+  var total = items.reduce(function(a,x){ return a+x.v; },0);
+  if(!items.length || !total){
+    pieSel = null; pieSelStock = null;
+    box.innerHTML = '<div class="pieempty">עדיין אין מניות בתיק, אז אין עוגה להציג.<br>'+
+      'חזור לתיק והעלה צילום מסך מבלינק — והחלוקה תופיע כאן לבד.</div>';
+    return;
+  }
+  var dayUsd = state.portfolio.reduce(function(a,x){
+    var q=quotes[x.s]||{}; return a + ((q.chgPct!=null && q.chgPct>-100) ? pfValueUsd(x)*q.chgPct/(100+q.chgPct) : 0);
+  },0);
+  var dayPct = (total-dayUsd)>0 ? dayUsd/(total-dayUsd)*100 : null;
+  var groups = pieGroups(items);
+  if(pieSel && !groups.some(function(g){ return g.label===pieSel; })){ pieSel = null; pieSelStock = null; }
+  if(!pieSel && pieAutoSel && groups.length) pieSel = groups[0].label;
+  var selGroup = null;
+  groups.forEach(function(g){ if(g.label===pieSel) selGroup = g; });
+  var selStock = null;
+  if(pieSelStock) items.forEach(function(x){ if(x.s===pieSelStock) selStock = x; });
+  if(pieSelStock && !selStock) pieSelStock = null;
+  var cx=130, cy=130, r=112, ang=-Math.PI/2, paths="";
+  if(groups.length===1){
+    var g0 = groups[0];
+    paths = '<circle class="pieslice" data-piesel="'+esc(g0.label)+'" tabindex="0" role="button" '+
+      'aria-label="'+esc(g0.label)+' — לחץ לפרטים" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+g0.color+'"'+
+      (pieSel && pieSel!==g0.label ? ' opacity="0.35"' : '')+'><title>'+esc(g0.label)+'</title></circle>';
+  } else {
+    groups.forEach(function(g){
+      var frac = g.v/total, a1 = ang + frac*2*Math.PI, mid = (ang+a1)/2;
+      var dim = pieSel && pieSel!==g.label;
+      var pop = (pieSel===g.label)
+        ? ' transform="translate('+(7*Math.cos(mid)).toFixed(1)+' '+(7*Math.sin(mid)).toFixed(1)+')"'
+        : '';
+      paths += '<path class="pieslice" data-piesel="'+esc(g.label)+'" tabindex="0" role="button" '+
+        'aria-label="'+esc(g.label)+' '+fmt(frac*100,1)+'% — לחץ לפרטים" d="'+
+        pieSlicePath(cx,cy,r,ang,a1)+'" fill="'+g.color+'" stroke="#fff" stroke-width="2"'+
+        (dim?' opacity="0.35"':'')+pop+'><title>'+esc(g.label)+' '+fmt(frac*100,1)+'%</title></path>';
+      ang = a1;
+    });
+  }
+  var tabs = PIE_VIEWS.map(function(v,i){
+    return '<button type="button" data-pieview="'+i+'" class="'+(i===pieView?'on':'')+
+      '" aria-pressed="'+(i===pieView)+'">'+v.tab+'</button>';
+  }).join("");
+  var detail = "";
+  if(selStock){
+    detail = pieStockDetail(selStock, total, selGroup ? selGroup.color : "#64748b",
+      selGroup && PIE_VIEWS[pieView].key!=="stock" ? selGroup.label : null);
+  } else if(selGroup){
+    detail = (PIE_VIEWS[pieView].key==="stock" && selGroup.members.length===1)
+      ? pieStockDetail(selGroup.members[0], total, selGroup.color, null)
+      : pieGroupDetail(selGroup, total);
+  }
+  var legend = groups.map(function(g){
+    var pct = g.v/total*100;
+    return '<button type="button" data-piesel="'+esc(g.label)+'" class="'+(pieSel===g.label?'sel':'')+'" aria-pressed="'+(pieSel===g.label)+'">'+
+      '<i style="background:'+g.color+'"></i><span class="plabel">'+esc(g.label)+'</span>'+
+      '<span class="pamt">'+fmtDual(g.v)+'</span><span class="ppct">'+fmt(pct,pct<10?1:0)+'%</span></button>';
+  }).join("");
+  box.innerHTML =
+    '<div class="pietotal"><b>$'+fmt(total,2)+'</b><span class="ils">₪'+fmt(total*FX_USDILS,0)+'</span></div>'+
+    '<div class="pieday '+(dayUsd>=0?'up':'down')+'">שינוי יומי (משוער): '+fmtDualSigned(dayUsd)+
+      (dayPct!=null ? ' ('+fmtPct(dayPct)+')' : '')+'</div>'+
+    '<div class="pietabs" role="group" aria-label="תצוגת חלוקה">'+tabs+'</div>'+
+    '<div class="pietitle" style="cursor:default">'+PIE_VIEWS[pieView].title+'</div>'+
+    '<div class="piehint">לחץ על פרוסה לפרטים</div>'+
+    '<div class="piewrap"><svg id="pieSvg" viewBox="0 0 260 260" role="group" aria-label="'+
+      PIE_VIEWS[pieView].title+'">'+paths+'</svg></div>'+
+    detail+
+    '<div class="pielegend">'+legend+'</div>';
+}
+function pieSelect(label){
+  if(pieSel===label && !pieSelStock){ pieSel = null; pieAutoSel = false; }
+  else { pieSel = label; pieSelStock = null; pieAutoSel = false; }
+  renderPie();
+}
+document.body.addEventListener("click", function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest("#pieOpen")){
+    document.body.classList.add("piemode");
+    pieAutoSel = true; pieSelStock = null;
+    renderPie();
+    try{ window.scrollTo(0,0); }catch(err){}
+    return;
+  }
+  if(e.target.closest("#pieBack")){ document.body.classList.remove("piemode"); return; }
+  var tab = e.target.closest("[data-pieview]");
+  if(tab){
+    pieView = Math.max(0, Math.min(PIE_VIEWS.length-1, parseInt(tab.dataset.pieview,10)||0));
+    pieSel = null; pieSelStock = null; pieAutoSel = true;
+    renderPie(); return;
+  }
+  if(e.target.closest("[data-piebackgroup]")){ pieSelStock = null; renderPie(); return; }
+  var stk = e.target.closest("[data-piestock]");
+  if(stk){ pieSelStock = stk.dataset.piestock; renderPie(); return; }
+  var sel = e.target.closest("[data-piesel]");
+  if(sel){ pieSelect(sel.dataset.piesel); }
+});
+document.body.addEventListener("keydown", function(e){
+  if((e.key==="Enter" || e.key===" ") && e.target && e.target.dataset && e.target.dataset.piesel){
+    e.preventDefault(); pieSelect(e.target.dataset.piesel);
+  }
+});
+
+
+
 var quotes = {}; /* sym -> {price, chgPct, hi52, status, live} */
 CATALOG.forEach(function(c){ quotes[c.s] = {price:c.p, chgPct:null, hi52:null, live:false}; });
 var SYM_RE = /^[A-Z][A-Z0-9.\-]{0,7}$/;
@@ -465,9 +765,9 @@ function clampNum(v, max){ v = Number(v); return (isFinite(v) && v>0) ? Math.min
 function sanitizeState(raw, isNir){
   var defPlan = JSON.parse(JSON.stringify(DEF_PLAN));
   var fresh = {custom:{}, portfolio: JSON.parse(JSON.stringify(SEED_PORTFOLIO)),
-               budget:1000, plan:defPlan, done:{}, lastBuy:null};
+               budget:1000, plan:defPlan, done:{}, lastBuy:null, lastSell:null};
   if(!raw || typeof raw!=="object" || Array.isArray(raw)) return fresh;
-  var st = {custom:{}, portfolio:[], budget:1000, plan:[], done:{}, lastBuy:null};
+  var st = {custom:{}, portfolio:[], budget:1000, plan:[], done:{}, lastBuy:null, lastSell:null};
   if(Array.isArray(raw.portfolio)){
     var seen = {};
     raw.portfolio.forEach(function(x){
@@ -513,6 +813,16 @@ function sanitizeState(raw, isNir){
       qty:clampNum(lb.qty,1e9), wasNew:!!lb.wasNew,
       prevQty:clampNum(lb.prevQty,1e9), prevDone:!!lb.prevDone};
   }
+  var ls = raw.lastSell;
+  if(ls && typeof ls==="object" && SYM_RE.test(String(ls.sym||"")) &&
+     isFinite(Number(ls.amtIls)) && Number(ls.amtIls)>0 && Number(ls.amtIls)<=100000000){
+    st.lastSell = {sym:String(ls.sym), amtIls:Number(ls.amtIls),
+      qty:clampNum(ls.qty,1e9), wasRemoved:!!ls.wasRemoved,
+      prevQty:clampNum(ls.prevQty,1e9),
+      prevAmt:clampNum(ls.prevAmt,1e12),
+      prevCur:(ls.prevCur==="$"||ls.prevCur==="₪")?ls.prevCur:"₪",
+      prevEst:!!ls.prevEst, prevIndex:Math.max(0,Math.min(999,Math.floor(Number(ls.prevIndex)||0)))};
+  }
   return st;
 }
 function isEtf(sym){ return !!ETF_SET[sym]; }
@@ -542,7 +852,7 @@ function toast(msg){
 function captureFocus(){
   var ae = document.activeElement;
   if(!ae) return null;
-  if(ae.id==="buyAmt") return {id:"buyAmt", value:ae.value};
+  if(ae.id==="buyAmt" || ae.id==="sellAmt") return {id:ae.id, value:ae.value};
   if(ae.dataset && ae.dataset.pfqty) return {id:ae.id, value:ae.value};
   return null;
 }
@@ -699,53 +1009,120 @@ function recommendation(sym){
 
 
 /* ---- Quick buy: one tap after buying in Blink, no screenshot ---- */
-var pfOpen = null, planOpen = null, buyForm = {sym:null, amt:0, ctx:null};
+var pfOpen = null, planOpen = null, buyForm = {sym:null, amt:0, ctx:null}, sellForm = {sym:null, amt:0, confirmFull:false};
+
+function formPrice(sym){ return pfPrice(sym) || (meta(sym)&&meta(sym).p) || null; }
+function modeToggleHtml(kind, mode){
+  return '<div class="modetoggle" role="group" aria-label="בחירת אופן הזנה">'+
+    '<button type="button" data-'+kind+'mode="amt" class="'+(mode!=="qty"?'on':'')+'" aria-pressed="'+(mode!=="qty")+'">לפי סכום</button>'+
+    '<button type="button" data-'+kind+'mode="qty" class="'+(mode==="qty"?'on':'')+'" aria-pressed="'+(mode==="qty")+'">לפי כמות מניות</button></div>';
+}
+function convText(kind, sym, mode, val){
+  var price = formPrice(sym);
+  if(!price || !(Number(val)>0)) return price ? "הזן ערך ותראה כאן את שווה הערך" : "אין מחיר זמין כרגע";
+  val = Number(val);
+  if(mode==="qty"){
+    var usd = val*price;
+    return "= <b>₪"+fmt(usd*FX_USDILS,2)+"</b> · <b>$"+fmt(usd,2)+"</b>";
+  }
+  var usd2 = val/FX_USDILS;
+  return "= <b>$"+fmt(usd2,2)+"</b> · כ־<b>"+fmtQty(usd2/price)+" מניות</b>";
+}
+function convHtml(kind, sym, mode, val){
+  var price = formPrice(sym);
+  return '<div class="convbox" id="'+kind+'Conv" aria-live="polite">'+convText(kind,sym,mode,val)+
+    (price ? '<span class="convprice">מחיר מניה: '+fmtDual(price)+'</span>' : '')+'</div>';
+}
+function updateConv(kind){
+  var form = kind==="buy" ? buyForm : sellForm;
+  var inp = document.getElementById(kind+"Amt");
+  var box = document.getElementById(kind+"Conv");
+  if(!inp || !box || !form.sym) return;
+  var price = formPrice(form.sym);
+  box.innerHTML = convText(kind, form.sym, form.mode, inp.value)+
+    (price ? '<span class="convprice">מחיר מניה: '+fmtDual(price)+'</span>' : '');
+}
+function switchFormMode(kind, newMode){
+  var form = kind==="buy" ? buyForm : sellForm;
+  if(!form.sym || form.mode===newMode) return;
+  var inp = document.getElementById(kind+"Amt");
+  var cur = inp ? Number(inp.value) : Number(form.mode==="qty" ? form.qty : form.amt);
+  var price = formPrice(form.sym);
+  form.mode = newMode;
+  if(price && cur>0){
+    if(newMode==="qty") form.qty = Math.round((cur/FX_USDILS/price)*1000000)/1000000;
+    else form.amt = Math.round(cur*price*FX_USDILS*100)/100;
+  }
+  if(kind==="sell") form.confirmFull = false;
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if(typeof render==="function") render(); else renderPortfolio();
+  var ni = document.getElementById(kind+"Amt");
+  if(ni){ ni.focus({preventScroll:true}); ni.select(); }
+}
+
 function buyBox(sym,ctx){
   if(buyForm.sym!==sym || buyForm.ctx!==ctx) return "";
-  var quick=[50,100,150,200,350,500].map(function(a){return '<button type="button" data-buyquick="'+a+'">'+a+' ₪</button>';}).join("");
-    return '<div class="buybox"><label for="buyAmt">כמה כסף הוספת ל־'+sym+'? סכום בשקלים</label>'+
-    '<div class="buyrow"><input type="number" id="buyAmt" min="1" max="1000000" step="any" inputmode="decimal" aria-label="כמה כסף הוספת למניה, סכום בשקלים" value="'+esc(buyForm.amt||"")+'"></div>'+
+  var mode = buyForm.mode==="qty" ? "qty" : "amt";
+  var quick = (mode==="qty" ? [0.1,0.5,1,5] : [50,100,150,200,350,500])
+    .map(function(a){return '<button type="button" data-buyquick="'+a+'">'+a+(mode==="qty"?' מניות':' ₪')+'</button>';}).join("");
+  var val = mode==="qty" ? (buyForm.qty||"") : (buyForm.amt||"");
+  var label = mode==="qty" ? "כמה מניות של "+sym+" הוספת? כמות מניות" : "כמה כסף הוספת ל־"+sym+"? סכום בשקלים";
+  return '<div class="buybox"><label for="buyAmt">'+label+'</label>'+
+    modeToggleHtml("buy", mode)+
+    '<div class="buyrow"><input type="number" id="buyAmt" min="0" step="any" inputmode="decimal" aria-label="'+label+'" value="'+esc(val)+'"></div>'+
+    convHtml("buy", sym, mode, val)+
     '<div class="buyquick">'+quick+'</div>'+
     '<div class="buyrow"><button type="button" class="bought" data-buyconfirm="'+sym+'">הוסף לתיק</button>'+
     '<button type="button" data-buycancel="1">ביטול</button></div>'+
-    '<div class="buyhint">רשום את הסכום שהוספת בבלינק — למשל 100 במקום 350. התיק יתעדכן לבד לפי המחיר החי. טעית? אפשר לבטל את ההוספה האחרונה.</div></div>';
+    '<div class="buyhint">רשום מה שהוספת בבלינק — סכום בשקלים או כמות מניות, והתיק יתעדכן לבד לפי המחיר החי. טעית? אפשר לבטל את ההוספה האחרונה.</div></div>';
 }
 function confirmBuy(sym){
   if(buyForm.sym!==sym) return;
+  var mode = buyForm.mode==="qty" ? "qty" : "amt";
   var inp = document.getElementById("buyAmt");
-  var amtIls = inp ? Number(inp.value) : 0;
-  var price = pfPrice(sym) || (meta(sym)&&meta(sym).p);
-  if(!isFinite(amtIls) || amtIls<1 || amtIls>1000000){ toast("הזן סכום בין 1 ל־1,000,000 ₪"); return; }
+  var raw = inp ? Number(inp.value) : Number(mode==="qty" ? buyForm.qty : buyForm.amt);
+  var price = formPrice(sym);
   if(!price || !isFinite(price) || price<=0){ toast("אין מחיר זמין ל"+sym+" כרגע"); return; }
-  var addQty = Math.round((amtIls/FX_USDILS/price)*10000)/10000;
-  if(!(addQty>0)){ toast("הסכום קטן מדי למניה הזו — נסה סכום גדול יותר"); return; }
+  var amtIls, addQty;
+  if(mode==="qty"){
+    if(!isFinite(raw) || raw<=0 || raw>1000000){ toast("הזן כמות מניות חיובית"); return; }
+    addQty = Math.round(raw*1000000)/1000000;
+    if(!(addQty>0)){ toast("הכמות קטנה מדי — נסה כמות גדולה יותר"); return; }
+    amtIls = Math.round(addQty*price*FX_USDILS*100)/100;
+  } else {
+    amtIls = raw;
+    if(!isFinite(amtIls) || amtIls<1 || amtIls>1000000){ toast("הזן סכום בין 1 ל־1,000,000 ₪"); return; }
+    addQty = Math.round((amtIls/FX_USDILS/price)*1000000)/1000000;
+    if(!(addQty>0)){ toast("הסכום קטן מדי למניה הזו — נסה סכום גדול יותר"); return; }
+  }
   var ex = state.portfolio.filter(function(x){return x.s===sym;})[0];
   state.lastBuy = {sym:sym, amtIls:amtIls, qty:addQty, wasNew:!ex,
     prevQty: ex ? (Number(ex.qty)>0?Number(ex.qty):(Number(ex.amt)>0?pfDeriveQty(ex):0)) : 0,
     prevDone: !!(state.done && state.done[sym])};
   if(ex){
     if(!(Number(ex.qty)>0) && Number(ex.amt)>0){ ex.qty = pfDeriveQty(ex); }
-    ex.qty = Math.round(((Number(ex.qty)||0)+addQty)*10000)/10000;
-    ex.est = true;
+    ex.qty = Math.round(((Number(ex.qty)||0)+addQty)*1000000)/1000000;
+    if(mode==="amt") ex.est = true;
   } else {
-    state.portfolio.push({s:sym, amt:0, cur:PF_CUR, qty:addQty, est:true});
+    state.portfolio.push({s:sym, amt:0, cur:PF_CUR, qty:addQty, est:mode==="amt"});
     if(!quotes[sym]) quotes[sym] = {price:price, chgPct:null, hi52:null, live:false};
     if(!CATALOG.some(function(c){return c.s===sym;}) && !state.custom[sym])
       state.custom[sym] = {s:sym, n:sym, p:null, t:null};
   }
+  state.lastSell = null;
   if(buyForm.ctx==="plan" && state.plan && state.done && state.plan.some(function(p){return p.s===sym;})) state.done[sym] = true;
   buyForm = {sym:null, amt:0, ctx:null};
   pfOpen = sym;
   save();
   if(typeof render==="function") render(); else renderPortfolio();
-  toast("הכסף נוסף ל־"+sym+" — התיק עודכן");
+  toast(mode==="qty" ? ("המניות נוספו ל־"+sym+" — התיק עודכן") : ("הכסף נוסף ל־"+sym+" — התיק עודכן"));
 }
 
 function undoLastBuy(){
   var lb = state.lastBuy; if(!lb) return;
   if(lb.wasNew){ state.portfolio = state.portfolio.filter(function(x){return x.s!==lb.sym;}); }
   else { var ex = state.portfolio.filter(function(x){return x.s===lb.sym;})[0];
-    if(ex) ex.qty = Math.round((Number(lb.prevQty)||0)*10000)/10000; }
+    if(ex) ex.qty = Math.round((Number(lb.prevQty)||0)*1000000)/1000000; }
   if(state.done) state.done[lb.sym] = !!lb.prevDone;
   state.lastBuy = null; save();
   if(typeof render==="function") render(); else renderPortfolio();
@@ -754,6 +1131,123 @@ function undoLastBuy(){
 function undoBar(){
   var lb = state.lastBuy; if(!lb) return "";
   return '<div class="undoline"><button type="button" data-undobuy="1">בטל הוספה אחרונה</button></div>';
+}
+/* ---- Quick sell: remove money from a holding, mirror of quick buy ---- */
+function sellBox(sym){
+  if(sellForm.sym!==sym) return "";
+  var ex = state.portfolio.filter(function(x){return x.s===sym;})[0];
+  if(!ex) return "";
+  var mode = sellForm.mode==="qty" ? "qty" : "amt";
+  var valUsd = pfValueUsd(ex), valIls = valUsd*FX_USDILS;
+  var curQty = Number(ex.qty)>0 ? Number(ex.qty) : pfDeriveQty(ex);
+  var quick;
+  if(mode==="qty"){
+    quick = '<button type="button" data-sellquick="'+(Math.round(curQty*0.25*1000000)/1000000)+'">רבע מהכמות</button>'+
+      '<button type="button" data-sellquick="'+(Math.round(curQty*0.5*1000000)/1000000)+'">חצי מהכמות</button>'+
+      '<button type="button" data-sellquick="all">הכול</button>';
+  } else {
+    quick = [50,100,150,200,350,500].filter(function(a){return a<valIls;})
+      .map(function(a){return '<button type="button" data-sellquick="'+a+'">'+a+' ₪</button>';}).join("")
+      + '<button type="button" data-sellquick="all">הכול</button>';
+  }
+  var fullWarn = sellForm.confirmFull ?
+    '<div class="sellwarn">'+(mode==="qty"
+      ? 'הכמות שהזנת שווה או גדולה מהכמות של '+sym+' בתיק ('+fmtQty(curQty)+' מניות · '+fmtDual(valUsd)+'). '
+      : 'הסכום שהזנת שווה או גדול מהשווי של '+sym+' בתיק ('+fmtDual(valUsd)+'). ')+
+    'אישור יסיר את כל '+sym+' מהתיק. להמשיך?</div>'+
+    '<div class="buyrow"><button type="button" class="sold" data-sellfull="'+sym+'">כן, הסר את כל '+sym+' מהתיק</button>'+
+    '<button type="button" data-sellcancel="1">ביטול</button></div>' : "";
+  var val = mode==="qty" ? (sellForm.qty||"") : (sellForm.amt||"");
+  var label = mode==="qty" ? "כמה מניות של "+sym+" הסרת? כמות מניות" : "כמה כסף הסרת מ־"+sym+"? סכום בשקלים";
+  return '<div class="buybox sellbox"><label for="sellAmt">'+label+'</label>'+
+    '<div class="buyhint" style="margin:0 0 6px">יש לך כרגע ב־'+sym+': <b>'+fmtQty(curQty)+' מניות · '+fmtDual(valUsd)+'</b></div>'+
+    modeToggleHtml("sell", mode)+
+    '<div class="buyrow"><input type="number" id="sellAmt" min="0" step="any" inputmode="decimal" aria-label="'+label+'" value="'+esc(val)+'"></div>'+
+    convHtml("sell", sym, mode, val)+
+    '<div class="buyquick">'+quick+'</div>'+ fullWarn +
+    (sellForm.confirmFull ? "" :
+    '<div class="buyrow"><button type="button" class="sold" data-sellconfirm="'+sym+'">הסר מהתיק</button>'+
+    '<button type="button" data-sellcancel="1">ביטול</button></div>')+
+    '<div class="buyhint">רשום מה שהסרת בבלינק — סכום בשקלים או כמות מניות, והתיק יתעדכן לבד לפי המחיר החי. טעית? אפשר לבטל את ההסרה האחרונה.</div></div>';
+}
+function doSell(sym, full){
+  var ex = state.portfolio.filter(function(x){return x.s===sym;})[0];
+  if(!ex){ toast(sym+" לא בתיק"); return; }
+  var mode = sellForm.mode==="qty" ? "qty" : "amt";
+  var price = formPrice(sym);
+  if(!price || !isFinite(price) || price<=0){ toast("אין מחיר זמין ל"+sym+" כרגע"); return; }
+  var prevQty = Number(ex.qty)>0 ? Number(ex.qty) : pfDeriveQty(ex);
+  var valUsd = prevQty>0 ? prevQty*price : pfValueUsd(ex);
+  var valIls = valUsd*FX_USDILS;
+  if(!(valIls>0) || !(prevQty>0)){ toast("אין שווי ידוע ל"+sym+" — עדכן כמות או שווי קודם"); return; }
+  var inp = document.getElementById("sellAmt");
+  var raw = inp ? Number(inp.value) : Number(mode==="qty" ? sellForm.qty : sellForm.amt);
+  var amtIls, sellQty;
+  if(full){
+    sellQty = prevQty; amtIls = valIls;
+  } else if(mode==="qty"){
+    if(!isFinite(raw) || raw<=0){ toast("הזן כמות מניות חיובית"); return; }
+    sellQty = Math.round(raw*1000000)/1000000;
+    if(!(sellQty>0)){ toast("הכמות קטנה מדי — נסה כמות גדולה יותר"); return; }
+    if(sellQty >= prevQty-0.0000005){
+      sellForm.confirmFull = true; sellForm.qty = raw;
+      if(typeof render==="function") render(); else renderPortfolio();
+      var wb=document.querySelector(".sellbox"); if(wb&&wb.scrollIntoView) wb.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    amtIls = Math.round(sellQty*price*FX_USDILS*100)/100;
+  } else {
+    amtIls = raw;
+    if(!isFinite(amtIls) || amtIls<1){ toast("הזן סכום של 1 ₪ לפחות"); return; }
+    if(amtIls >= valIls-0.005){
+      sellForm.confirmFull = true; sellForm.amt = amtIls;
+      if(typeof render==="function") render(); else renderPortfolio();
+      var wb2=document.querySelector(".sellbox"); if(wb2&&wb2.scrollIntoView) wb2.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    sellQty = Math.round((amtIls/FX_USDILS/price)*1000000)/1000000;
+    if(!(sellQty>0)){ toast("הסכום קטן מדי למניה הזו — נסה סכום גדול יותר"); return; }
+    if(sellQty>prevQty) sellQty = prevQty;
+  }
+  var newQty = Math.round((prevQty-sellQty)*1000000)/1000000;
+  var removed = full || newQty<=0;
+  state.lastSell = {sym:sym, amtIls:Math.round(amtIls*100)/100, qty:sellQty,
+    wasRemoved:removed, prevQty:prevQty, prevAmt:Number(ex.amt)||0,
+    prevCur:ex.cur||PF_CUR, prevEst:!!ex.est,
+    prevIndex:state.portfolio.indexOf(ex)};
+  state.lastBuy = null;
+  if(removed){
+    state.portfolio = state.portfolio.filter(function(x){return x.s!==sym;});
+    pfOpen = null;
+  } else {
+    ex.qty = newQty;
+    if(mode==="amt") ex.est = true;
+    pfOpen = sym;
+  }
+  sellForm = {sym:null, amt:0, confirmFull:false};
+  save();
+  if(typeof render==="function") render(); else renderPortfolio();
+  toast(removed ? (sym+" הוסרה מהתיק") : (mode==="qty" ? ("המניות הוסרו מ־"+sym+" — התיק עודכן") : ("הכסף הוסר מ־"+sym+" — התיק עודכן")));
+}
+function undoLastSell(){
+  var ls = state.lastSell; if(!ls) return;
+  var ex = state.portfolio.filter(function(x){return x.s===ls.sym;})[0];
+  if(ex){
+    ex.qty = Math.round((Number(ls.prevQty)||0)*1000000)/1000000;
+    ex.est = !!ls.prevEst;
+  } else {
+    var item = {s:ls.sym, amt:Number(ls.prevAmt)||0, cur:ls.prevCur||PF_CUR,
+      qty:Math.round((Number(ls.prevQty)||0)*1000000)/1000000, est:!!ls.prevEst};
+    var idx = Math.max(0, Math.min(state.portfolio.length, Number(ls.prevIndex)||0));
+    state.portfolio.splice(idx,0,item);
+  }
+  state.lastSell = null; save();
+  if(typeof render==="function") render(); else renderPortfolio();
+  toast("ההסרה האחרונה בוטלה");
+}
+function undoSellBar(){
+  if(!state.lastSell) return "";
+  return '<div class="undoline"><button type="button" data-undosell="1">בטל הסרה אחרונה</button></div>';
 }
 function renderPortfolio(){
   var body = document.getElementById("pfBody");
@@ -769,6 +1263,7 @@ function renderPortfolio(){
   var emptyIntro = document.getElementById("pfEmptyIntro");
   if(emptyIntro) emptyIntro.style.display = state.portfolio.length ? "none" : "";
   renderDonut();
+  renderPie();
   if(!state.portfolio.length){
     body.innerHTML = '<div class="pfempty">עדיין אין מניות בתיק האישי שלך.<br>העלה צילום מסך מבלינק או הוסף מניה ידנית למטה.</div>';
     return;
@@ -780,22 +1275,23 @@ function renderPortfolio(){
   var dayCur = PF_CUR==="₪" ? dayUsd*FX_USDILS : dayUsd;
   var wUp=0,wSum=0;
   state.portfolio.forEach(function(x){ var u=upside(x.s), v=pfValueUsd(x); if(u!=null&&v>0){wUp+=u*v;wSum+=v;} });
+  var totalUsd = state.portfolio.reduce(function(a,x){ return a+pfValueUsd(x); },0);
   var sumHtml = '<div class="pfsum">'+
-    '<div class="stat"><b>'+fmt(total,PF_CUR==="₪"?0:2)+' '+PF_CUR+'</b><span>שווי תיק חי</span></div>'+
-    '<div class="stat"><b class="'+(dayCur>=0?'up':'down')+'">'+(dayCur>=0?'+':'')+fmt(dayCur,PF_CUR==="₪"?0:2)+' '+PF_CUR+'</b><span>שינוי היום (משוער)</span></div>'+
+    '<div class="stat"><b class="dualval">'+fmtDual(totalUsd)+'</b><span>שווי תיק חי</span></div>'+
+    '<div class="stat"><b class="dualval '+(dayUsd>=0?'up':'down')+'">'+fmtDualSigned(dayUsd)+'</b><span>שינוי היום (משוער)</span></div>'+
     '<div class="stat"><b>'+(wSum?fmtPct(wUp/wSum):"—")+'</b><span>צפי אנליסטים משוקלל*</span></div></div>';
-  body.innerHTML = sumHtml + undoBar() + '<div class="tiles">' + state.portfolio.map(function(x){
+  body.innerHTML = sumHtml + undoBar() + undoSellBar() + '<div class="tiles">' + state.portfolio.map(function(x){
     var m = meta(x.s), q = quotes[x.s] || {}, u = upside(x.s);
     var liveVal = pfValueCur(x);
     var open = pfOpen===x.s;
     var head = '<div class="tilehead" data-tile="'+x.s+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
       '<div><span class="sym">'+esc(x.s)+'</span></div><div class="tname">'+esc(m.n)+'</div>'+
-      '<div class="tval">'+(liveVal?fmt(liveVal,PF_CUR==="₪"?0:2)+' '+PF_CUR:'—')+'</div>'+
+      '<div class="tval">'+(liveVal?fmtDual(pfValueUsd(x)):'—')+'</div>'+
       '<div class="tmeta"><span class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</span>'+
       (u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+(isEtf(x.s)?'קרן':'אין יעד')+'</span>')+'</div>'+
       (open?'':'<div class="hint">לחץ לפרטים ופעולות</div>')+'</div>';
     if(!open) return '<div class="tile">'+head+'</div>';
-    var scenario = (u!=null && liveVal) ? liveVal*(1+u/100) : null;
+    var scenario = (u!=null && liveVal) ? pfValueUsd(x)*(1+u/100) : null;
     var rows =
       '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtUsd(q.price)+'</td></tr>'+
       '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
@@ -803,21 +1299,22 @@ function renderPortfolio(){
              '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
            : '<tr><td>יעד אנליסטים</td><td>אין נתון</td></tr>')+
       (Number(x.qty)>0 ? '<tr><td>כמות מניות'+(x.est?' (משוערת)':'')+'</td><td>'+fmtQty(x.qty)+'</td></tr>' : '')+
-      (liveVal ? '<tr><td>שווי חי (כמות × מחיר)</td><td>'+fmt(liveVal,PF_CUR==="₪"?0:2)+' '+PF_CUR+(PF_CUR==="₪"?' <span class="pct">($'+fmt(pfValueUsd(x),2)+' · דולר '+fmt(FX_USDILS,3)+' ₪)</span>':'')+'</td></tr>' : '')+
-      (scenario!=null ? '<tr><td>תרחיש ביעד האנליסטים*</td><td>כ־'+fmt(scenario,PF_CUR==="₪"?0:2)+' '+PF_CUR+'</td></tr>' : '')+
+      (liveVal ? '<tr><td>שווי חי (כמות × מחיר)</td><td>'+fmtDual(pfValueUsd(x))+' <span class="pct">(דולר '+fmt(FX_USDILS,3)+' ₪)</span></td></tr>' : '')+
+      (scenario!=null ? '<tr><td>תרחיש ביעד האנליסטים*</td><td>כ־'+fmtDual(scenario)+'</td></tr>' : '')+
       earningsRow(x.s)+
       '<tr><td>מה אומרים האנליסטים</td><td>'+recommendation(x.s)+'</td></tr>';
     return '<div class="tile open">'+head+'<div class="tiledetails"><table class="data">'+rows+'</table>'+
       '<div class="qtyedit"><label for="qty-'+x.s+'">כמות נוכחית בתיק (מתעדכנת לבד)</label>'+
-      '<input type="number" id="qty-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfqty="'+x.s+'" value="'+(Number(x.qty)>0?x.qty:"")+'" placeholder="למשל 0.5"><div class="qtyhint">בדרך כלל לא צריך לגעת בזה — הכמות מתעדכנת לבד כשמוסיפים כסף למניה.</div></div>'+
+      '<input type="number" id="qty-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfqty="'+x.s+'" value="'+(Number(x.qty)>0?x.qty:"")+'" placeholder="למשל 0.5"><div class="qtyhint">בדרך כלל לא צריך לגעת בזה — הכמות מתעדכנת לבד כשמוסיפים או מסירים כסף מהמניה.</div></div>'+
       '<div class="actions"><button type="button" class="primary" data-buy="'+x.s+'" data-amt="500">פתח בבלינק את '+x.s+'</button>'+
       '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="500" data-ctx="pf">הוספתי כסף למניה</button>'+
+      '<button type="button" class="sold" data-sold="'+x.s+'">הסרתי כסף מהמניה</button>'+
       '<button type="button" class="small" data-pfremove="'+x.s+'">הסר מהתיק שלי</button></div>'+
-      buyBox(x.s,'pf')+'</div></div>';
+      buyBox(x.s,'pf') + sellBox(x.s) +'</div></div>';
   }).join("") + '</div>' +
   '<div class="actions"><button type="button" class="small" id="pfClear">נקה את התיק שלי</button></div>';
   var clr = document.getElementById("pfClear");
-  if(clr) clr.addEventListener("click", function(){ state.portfolio=[]; pfOpen=null; state.lastBuy=null; buyForm={sym:null,amt:0,ctx:null}; save(); render(); toast("התיק האישי נוקה"); });
+  if(clr) clr.addEventListener("click", function(){ state.portfolio=[]; pfOpen=null; state.lastBuy=null; state.lastSell=null; buyForm={sym:null,amt:0,ctx:null}; sellForm={sym:null,amt:0,confirmFull:false}; save(); render(); toast("התיק האישי נוקה"); });
 }
 function pfAddSymbol(sym, amt, cur, qty, est, quiet){
   sym = (sym||"").trim().toUpperCase();
@@ -850,7 +1347,7 @@ function pfShowPending(list){
   box.innerHTML = '<div class="pfpending"><b>זיהינו '+list.length+' מניות מהצילום — בדוק שכל סמל והשווי שלו נכונים, תקן או הסר אם צריך, ואשר. האישור יחליף את התיק הנוכחי במה שבצילום:</b>'+ warn +
     list.map(function(x,i){
       return '<div class="pfrow"><b style="min-width:70px">'+esc(x.s)+'</b><span class="name">'+esc(meta(x.s).n)+'</span>'+
-        '<span class="pfval">'+(x.amt>0 ? 'שווי '+(x.cur||PF_CUR)+' '+fmt(x.amt,2) : 'שווי לא זוהה')+'</span>'+
+        '<span class="pfval">'+(x.amt>0 ? 'שווי '+fmtDual(((x.cur||PF_CUR)==="₪") ? x.amt/FX_USDILS : x.amt) : 'שווי לא זוהה')+'</span>'+
         '<input type="number" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="כמות מניות" data-pfqtypending="'+i+'" value="'+(x.qty||"")+'" placeholder="כמות מניות'+(x.est?' (משוערת)':'')+'">'+
         '<input type="number" min="0" max="1000000000000" step="10" inputmode="decimal" aria-label="שווי" data-pfamt="'+i+'" value="'+(x.amt||"")+'" placeholder="שווי ב־'+(x.cur||PF_CUR)+'">'+
         (x.pct!=null ? '<span class="pct">'+fmtPct(x.pct)+' מהתיק בצילום</span>' : '')+
@@ -876,7 +1373,7 @@ function pfShowPending(list){
       if(q && q!==it.qty) it.est = false;
       it.qty = q;
     });
-    state.portfolio = []; state.lastBuy = null; pfOpen = null;
+    state.portfolio = []; state.lastBuy = null; state.lastSell = null; pfOpen = null; sellForm={sym:null,amt:0,confirmFull:false};
     pfPendingList.forEach(function(x){
       if(!(x.qty>0) && x.amt>0){ x.qty = pfDeriveQty(x); x.est = x.qty>0; }
       pfAddSymbol(x.s, x.amt, x.cur||PF_CUR, x.qty||0, x.est, true);
@@ -953,6 +1450,19 @@ function pfParseOcr(text){
     prim.forEach(function(tok){ ensure(tok); current = tok; });
     var target = prim.length ? prim[0] : current;
     var val = valueIn(line);
+    if(val && target){
+      /* RTL reading order can put the share price next to שווי instead of the
+         position value: if the picked amount equals the known price and the
+         line holds another $ amount, the other one is the value. */
+      var allAmts = (line.match(/\$\s*([\d,]+(?:\.\d+)?)/g) || [])
+        .map(function(n){ return parseFloat(n.replace(/[$,\s]/g,"")); })
+        .filter(function(n){ return n>0; });
+      var knownPrice = pfPrice(target) || (meta(target) && meta(target).p);
+      if(allAmts.length>=2 && knownPrice && Math.abs(val.amt-knownPrice)/knownPrice <= 0.03){
+        var other = allAmts.filter(function(a){ return Math.abs(a-knownPrice)/knownPrice > 0.03; });
+        if(other.length) val = {amt: Math.round(other[0]*100)/100, cur: "$"};
+      }
+    }
     if(val){
       expectedRows++;
       if(target && !found[target].amt){ found[target].amt = val.amt; found[target].cur = val.cur; }
@@ -960,7 +1470,7 @@ function pfParseOcr(text){
       var amounts = (line.match(/\$\s*([\d,]+(?:\.\d+)?)/g) || [])
         .map(function(n){ return parseFloat(n.replace(/[$,\s]/g,"")); })
         .filter(function(n){ return n>0; });
-      if(amounts.length>=2 && !prim.length){
+      if(amounts.length>=2){
         /* שווי word missed by OCR: value + share price on the line below the
            ticker. The share price matches the known live price; take the other. */
         var price = pfPrice(target) || (meta(target) && meta(target).p);
@@ -1000,11 +1510,83 @@ function pfLoadTesseract(){
     if(window.Tesseract) return resolve(window.Tesseract);
     var sc = document.createElement("script");
     sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-    var to = setTimeout(function(){ reject(new Error("tesseract timeout")); }, 20000);
+    var to = setTimeout(function(){ reject(new Error("tesseract timeout")); }, 30000);
     sc.onload = function(){ clearTimeout(to); resolve(window.Tesseract); };
     sc.onerror = function(e){ clearTimeout(to); reject(e); };
     document.head.appendChild(sc);
   });
+}
+/* Preprocess before OCR: normalize width, grayscale + contrast (or hard
+   threshold). Clean screenshots read far better this way, and a smaller
+   canvas avoids iOS Safari memory failures on full-size photos. */
+function pfPreprocess(file, mode){
+  return new Promise(function(resolve){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      try{
+        var scale = Math.min(1800, Math.max(1200, img.naturalWidth)) / img.naturalWidth;
+        var w = Math.round(img.naturalWidth*scale), h = Math.round(img.naturalHeight*scale);
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        var cx = cv.getContext("2d");
+        cx.fillStyle = "#fff"; cx.fillRect(0,0,w,h);
+        cx.drawImage(img, 0, 0, w, h);
+        var id = cx.getImageData(0,0,w,h), d = id.data;
+        for(var i=0;i<d.length;i+=4){
+          var g = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+          if(mode === "thresh") g = g > 185 ? 255 : 0;
+          else g = Math.max(0, Math.min(255, (g-128)*1.35 + 128));
+          d[i] = d[i+1] = d[i+2] = g;
+        }
+        cx.putImageData(id,0,0);
+        URL.revokeObjectURL(url);
+        resolve(cv);
+      }catch(e){ URL.revokeObjectURL(url); resolve(file); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+function pfOcrAttempt(T, image, lang){
+  /* English first: tickers/amounts are Latin, eng data is smaller/faster to
+     load on a phone, and eng+heb was seen to swallow tickers (JNJ). The
+     parser does not need the word שווי -- it uses the two-$ fallback. */
+  var work = (T.createWorker ? T.createWorker(lang) : Promise.reject(new Error("no worker")))
+    .then(function(w){
+      return w.setParameters({tessedit_pageseg_mode:"6"}).then(function(){
+        return w.recognize(image);
+      }).then(function(res){
+        return w.terminate().then(function(){ return res; });
+      }, function(err){
+        return w.terminate().then(function(){ throw err; });
+      });
+    })
+    .catch(function(){ return T.recognize(image, lang); });
+  return Promise.race([work, new Promise(function(_, reject){
+    setTimeout(function(){ reject(new Error("ocr timeout")); }, 90000);
+  })]).then(function(res){
+    return pfParseOcr(res && res.data ? res.data.text : "");
+  });
+}
+function pfOcrScore(list){
+  var withAmt = list.filter(function(x){ return x.amt>0; }).length;
+  return withAmt*2 + list.length;
+}
+function pfMergeOcr(a, b){
+  var by = {}, order = [];
+  [a,b].forEach(function(list){
+    (list||[]).forEach(function(x){
+      if(!by[x.s]){ by[x.s] = x; order.push(x.s); }
+      else if(!(by[x.s].amt>0) && x.amt>0) by[x.s] = x;
+    });
+  });
+  var out = order.map(function(s){ return by[s]; });
+  out.expectedRows = Math.max(a.expectedRows||0, b.expectedRows||0);
+  return out;
+}
+function pfOcrStrong(list){
+  if(list.length < 3) return false;
+  var withAmt = list.filter(function(x){ return x.amt>0; }).length;
+  return withAmt >= Math.ceil(list.length*0.8);
 }
 document.getElementById("pfShot").addEventListener("change", function(e){
   var file = e.target.files && e.target.files[0];
@@ -1018,14 +1600,30 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   var status = document.getElementById("pfStatus");
   status.textContent = "מנתח את התמונה בדפדפן שלך…";
   pfLoadTesseract().then(function(T){
-    return T.recognize(file, "eng+heb");
-  }).then(function(res){
+    return pfPreprocess(file, "gray").then(function(img){
+      return pfOcrAttempt(T, img, "eng").catch(function(){ return []; });
+    }).then(function(list){
+      if(pfOcrStrong(list)) return list;
+      status.textContent = "הזיהוי הראשון חלש, מנסה שוב בעיבוד אחר…";
+      return pfPreprocess(file, "thresh").then(function(img2){
+        return pfOcrAttempt(T, img2, "eng").catch(function(){ return []; });
+      }).then(function(list2){
+        var merged = pfMergeOcr(list, list2);
+        if(pfOcrStrong(merged)) return merged;
+        status.textContent = "מנסה גם עם עברית…";
+        return pfPreprocess(file, "gray").then(function(img3){
+          return pfOcrAttempt(T, img3, "eng+heb").catch(function(){ return []; });
+        }).then(function(list3){ return pfMergeOcr(merged, list3); });
+      });
+    });
+  }).then(function(list){
     status.textContent = "";
-    pfShowPending(pfParseOcr(res && res.data ? res.data.text : ""));
+    if(!list || !list.length) throw new Error("empty");
+    pfShowPending(list);
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח. אפשר להוסיף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבתחתית הדף כתוב "גרסה 20.12ה" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -1052,7 +1650,14 @@ document.getElementById("pfAddCustom").addEventListener("click", function(){
   pfManualAdd(sym);
 });
 document.body.addEventListener("input", function(e){
-  if(e.target.id==="buyAmt") buyForm.amt = e.target.value;
+  if(e.target.id==="buyAmt"){
+    if(buyForm.mode==="qty") buyForm.qty = e.target.value; else buyForm.amt = e.target.value;
+    updateConv("buy");
+  }
+  if(e.target.id==="sellAmt"){
+    if(sellForm.mode==="qty") sellForm.qty = e.target.value; else sellForm.amt = e.target.value;
+    sellForm.confirmFull=false; updateConv("sell");
+  }
 });
 document.body.addEventListener("change", function(e){
   var d = e.target.dataset || {};
@@ -1066,19 +1671,22 @@ document.body.addEventListener("change", function(e){
       it.qty = clampNum(v,1e9);
       it.est = false;
       if(state.lastBuy && state.lastBuy.sym===it.s) state.lastBuy = null;
+      if(state.lastSell && state.lastSell.sym===it.s) state.lastSell = null;
       save(); render();
       toast(it.qty ? "הכמות עודכנה — השווי יתעדכן לבד עם המחיר" : "הכמות נמחקה");
     }
   }
 });
 document.body.addEventListener("click", function(e){
-  var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
+  var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
   var d = el ? el.dataset : {};
   if(d.pfremove){
     state.portfolio = state.portfolio.filter(function(x){return x.s!==d.pfremove;});
     if(pfOpen===d.pfremove) pfOpen=null;
     if(buyForm.sym===d.pfremove) buyForm={sym:null,amt:0,ctx:null};
     if(state.lastBuy && state.lastBuy.sym===d.pfremove) state.lastBuy=null;
+    if(state.lastSell && state.lastSell.sym===d.pfremove) state.lastSell=null;
+    if(sellForm.sym===d.pfremove) sellForm={sym:null,amt:0,confirmFull:false};
     save(); render();
   }
 });
@@ -1088,13 +1696,21 @@ document.getElementById("refreshBtn").addEventListener("click", function(){
   nextRefreshAt = Date.now()+REFRESH_MS; fetchQuotes(); toast("מרענן מחירים…");
 });
 document.body.addEventListener("click", function(e){
-  var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
+  var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
   var d = el ? el.dataset : {};
   if(d.tile){ pfOpen = (pfOpen===d.tile ? null : d.tile); renderPortfolio(); }
   if(d.plantile){ planOpen = (planOpen===d.plantile ? null : d.plantile); render(); }
-  if(d.bought){ buyForm = {sym:d.bought, amt:Number(d.amt)||500, ctx:d.ctx||'pf'}; pfOpen=d.bought; if(typeof planOpen!=="undefined") planOpen=d.bought; if(typeof render==="function") render(); else renderPortfolio(); var bi=document.getElementById("buyAmt"); if(bi){ var bb=bi.closest(".buybox"); if(bb&&bb.scrollIntoView) bb.scrollIntoView({behavior:"smooth",block:"center"}); bi.focus({preventScroll:true}); bi.select(); } }
-  if(d.buyquick){ var qi=document.getElementById("buyAmt"); if(qi){ qi.value=d.buyquick; qi.focus(); qi.select(); } }
+  if(d.bought){ sellForm={sym:null,amt:0,confirmFull:false}; buyForm = {sym:d.bought, amt:Number(d.amt)||500, qty:"", mode:"amt", ctx:d.ctx||'pf'}; pfOpen=d.bought; if(typeof planOpen!=="undefined") planOpen=d.bought; if(typeof render==="function") render(); else renderPortfolio(); var bi=document.getElementById("buyAmt"); if(bi){ var bb=bi.closest(".buybox"); if(bb&&bb.scrollIntoView) bb.scrollIntoView({behavior:"smooth",block:"center"}); bi.focus({preventScroll:true}); bi.select(); } }
+  if(d.buymode) switchFormMode("buy", d.buymode);
+  if(d.sellmode) switchFormMode("sell", d.sellmode);
+  if(d.buyquick){ var qi=document.getElementById("buyAmt"); if(qi){ qi.value=d.buyquick; if(buyForm.mode==="qty") buyForm.qty=d.buyquick; else buyForm.amt=d.buyquick; updateConv("buy"); qi.focus(); qi.select(); } }
   if(d.undobuy) undoLastBuy();
+  if(d.sold){ sellForm = {sym:d.sold, amt:"", qty:"", mode:"amt", confirmFull:false}; buyForm={sym:null,amt:0,ctx:null}; pfOpen=d.sold; if(typeof render==="function") render(); else renderPortfolio(); var si=document.getElementById("sellAmt"); if(si){ var sb=si.closest(".sellbox"); if(sb&&sb.scrollIntoView) sb.scrollIntoView({behavior:"smooth",block:"center"}); si.focus({preventScroll:true}); } }
+  if(d.sellquick){ var exq = state.portfolio.filter(function(x){return x.s===sellForm.sym;})[0]; var sqi=document.getElementById("sellAmt"); if(sqi){ var allVal = exq ? (sellForm.mode==="qty" ? (Number(exq.qty)>0?Number(exq.qty):pfDeriveQty(exq)) : Math.round(pfValueUsd(exq)*FX_USDILS*100)/100) : d.sellquick; sqi.value = (d.sellquick==="all") ? allVal : d.sellquick; if(sellForm.mode==="qty") sellForm.qty=sqi.value; else sellForm.amt=sqi.value; sellForm.confirmFull=false; updateConv("sell"); sqi.focus(); sqi.select(); } }
+  if(d.undosell) undoLastSell();
+  if(d.sellconfirm) doSell(d.sellconfirm,false);
+  if(d.sellfull) doSell(d.sellfull,true);
+  if(d.sellcancel){ sellForm={sym:null,amt:0,confirmFull:false}; if(typeof render==="function") render(); else renderPortfolio(); }
   if(d.buyconfirm) confirmBuy(d.buyconfirm);
   if(d.buyCancel!==undefined && d.buycancel!==undefined){}
   if(d.buycancel){ buyForm={sym:null,amt:0,ctx:null}; if(typeof render==="function") render(); else renderPortfolio(); }
@@ -1119,6 +1735,7 @@ document.body.addEventListener("keydown", function(e){
   }
   if(e.key!=="Enter") return;
   if(t.id==="buyAmt"){ e.preventDefault(); confirmBuy(buyForm.sym); }
+  else if(t.id==="sellAmt"){ e.preventDefault(); doSell(sellForm.sym,false); }
   else if(t.id==="pfCustomSym"){ e.preventDefault(); document.getElementById("pfAddCustom").click(); }
   else if(t.id==="pfQty" || t.id==="pfAmt"){ e.preventDefault(); document.getElementById("pfAdd").click(); }
   else if(t.id==="customSym"){ e.preventDefault(); document.getElementById("addCustom").click(); }
@@ -1132,7 +1749,7 @@ if(shotLabel) shotLabel.addEventListener("keydown", function(e){
 window.addEventListener("storage", function(e){
   if(e.key!==LS_KEY || !e.newValue) return;
   try{ state = sanitizeState(JSON.parse(e.newValue), IS_NIR); }catch(err){ return; }
-  pfOpen = null; planOpen = null; buyForm = {sym:null, amt:0, ctx:null};
+  pfOpen = null; planOpen = null; buyForm = {sym:null, amt:0, ctx:null}; sellForm = {sym:null, amt:0, confirmFull:false};
   render();
 });
 
