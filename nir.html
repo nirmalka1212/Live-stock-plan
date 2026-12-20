@@ -429,7 +429,7 @@ table.data td:last-child{max-width:none;overflow-wrap:break-word}
 .invrow input{width:100%;min-width:0}
 @media(max-width:430px){.invrow{grid-template-columns:minmax(0,1fr) 104px}.plline,.plsum{font-size:13.5px}}
 
-/* ===== Professional redesign 20.12ח + investment planner ===== */
+/* ===== Professional redesign 20.12ט + investment planner ===== */
 :root{--bg:#edf1f6;--card:#ffffff;--ink:#0e1e33;--muted:#5d6f84;--line:#dfe7f0;--accent:#1455d9;--accent2:#0b3d99;--navy:#081c36;--up:#067647;--down:#c4320a;--chip:#eef3fa;--radius:20px}
 body{background:linear-gradient(180deg,#e7edf5 0,#f2f5f9 320px,#eef1f6 100%);color:var(--ink);font-size:15.5px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:920px;padding:22px 16px calc(52px + env(safe-area-inset-bottom))}
@@ -561,7 +561,7 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
 }
 
 
-/* ===== Device sync code 20.12ח ===== */
+/* ===== Device sync code 20.12ט ===== */
 .syncbox textarea{width:100%;box-sizing:border-box;min-height:78px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;direction:ltr;text-align:left;word-break:break-all;resize:vertical}
 .syncbox h3{margin:16px 0 4px;font-size:15px}
 .syncrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -573,6 +573,34 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
 .syncok{margin-top:12px;border:1px solid #bfe3cf;background:#f0faf4;color:#14532d;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
 @media(max-width:380px){.syncrow button{flex-basis:100%}}
 
+
+/* ===== Bottom tab navigation 20.12ט: separate short screens, no long scroll ===== */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.wrap{padding-bottom:18px}
+header.top{padding:14px 16px 12px;margin-bottom:12px}
+header.top h1{font-size:24px;margin:0 0 4px}
+header.top p{display:none}
+.livebar{margin-top:8px}
+.topnav{display:none!important}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .16s ease-out}
+@keyframes screenIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+#pieCard{display:block}
+body.piemode .wrap>header.top{display:block}
+.pieback{display:none}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(14,30,51,.10);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav button{flex:1;min-width:0;min-height:56px;border:none;background:none;border-radius:14px;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:6px 2px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bottomnav button svg{width:23px;height:23px;flex:none}
+.bottomnav button.active{background:#e8effc;color:var(--navy)}
+.bottomnav button:focus-visible{outline:3px solid #93b8f5;outline-offset:-3px}
+.more-actions{display:grid;gap:10px;margin:12px 0}
+.more-actions button{min-height:48px;font-weight:700}
+.danger-outline{color:#b42318;border:1px solid #f0b8b2;background:#fff}
+@media(max-width:360px){.bottomnav button{font-size:11.5px}.bottomnav button svg{width:21px;height:21px}}
+.livebar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.livebar .pill{font-size:11.5px;padding:6px 8px;justify-content:center;text-align:center}
+.livebar button{min-height:36px}
+#pfChart{display:none!important}
 </style>
 </head>
 <body>
@@ -589,14 +617,10 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
   </div>
 </header>
 
-<nav class="topnav" aria-label="ניווט בדף">
-  <a href="#myPortfolioCard">התיק שלי</a>
-  <a href="#plannerCard">תוכנית השקעה</a>
-  <a href="#analystsCard">אנליסטים</a>
-</nav>
 
 
 
+<div class="screen" id="screen-portfolio">
 <section class="card" id="myPortfolioCard">
   <h2>התיק שלי</h2>
   <p class="sub">לחץ על קובייה לפרטים. <b>קנית בבלינק? לחץ על המניה ואז "הוספתי כסף למניה", רשום סכום — והתיק יתעדכן לבד.</b></p>
@@ -623,31 +647,13 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
   </details>
   <p class="priv">אחרי קנייה בבלינק לא צריך צילום מסך — לחץ "הוספתי כסף למניה", רשום סכום, והתיק יתעדכן מיד. התמונה מנותחת בדפדפן שלך בלבד ולא נשלחת לשום שרת. התיק האישי נשמר רק במכשיר שלך — כל משתמש רואה רק את התיק שלו, ואף אחד אחר לא רואה את שלך.</p>
 
-  <details class="morebox syncbox" id="syncBox">
-    <summary>סנכרון בין מכשירים — קוד אישי</summary>
-    <p class="sub">לכל אדם יש קוד משלו: הקוד שלך מעביר רק את התיק שלך למכשיר אחר שלך, והחבר לא יראה אותו. שום נתון לא נשלח לשרת — הקוד עצמו מכיל את התיק, ולכן מי שיש לו את הקוד יכול לטעון את התיק. שמור אותו לעצמך ואל תשתף אותו עם אף אחד.</p>
-    <h3>במכשיר הזה: צור קוד</h3>
-    <p class="sub">לחץ על הכפתור, העתק את הקוד, ושלח אותו לעצמך (למשל בוואטסאפ לעצמך) או הדבק אותו במכשיר השני שלך.</p>
-    <div class="syncrow"><button type="button" class="primary" id="syncMake">צור קוד סנכרון</button></div>
-    <div id="syncOutWrap" style="display:none">
-      <textarea id="syncOut" readonly aria-label="קוד הסנכרון האישי שלך"></textarea>
-      <p class="syncmeta" id="syncOutMeta"></p>
-      <div class="syncrow">
-        <button type="button" id="syncCopy">העתק את הקוד</button>
-        <button type="button" id="syncShare">שתף לעצמי</button>
-      </div>
-    </div>
-    <h3>במכשיר השני: הדבק קוד</h3>
-    <p class="sub">הדבק כאן קוד שיצרת במכשיר אחר שלך. קודם נבדוק אותו ונראה לך מה יש בו — שום דבר לא יוחלף לפני שתאשר.</p>
-    <textarea id="syncIn" aria-label="הדבק קוד סנכרון" placeholder="הדבק כאן את קוד הסנכרון…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-    <div class="syncrow"><button type="button" id="syncCheck">בדוק את הקוד</button></div>
-    <div id="syncPreview" aria-live="polite"></div>
-    <p class="syncmeta">הסנכרון מעביר את התיק כמו שהוא עכשיו. אם תשנה משהו במכשיר השני ותרצה להחזיר לכאן, צור שם קוד חדש והדבק אותו כאן.</p>
-  </details>
 
 </section>
 
 
+</div>
+
+<div class="screen" id="screen-plan">
 <section class="card planner-card" id="plannerCard" aria-label="תוכנית השקעה">
   <div class="planner-head">
     <h2>תוכנית השקעה</h2>
@@ -704,6 +710,9 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
   </details>
 </section>
 
+</div>
+
+<div class="screen" id="screen-analysts">
 <section class="card" id="analystsCard">
   <h2>הכי כדאי עכשיו לפי צפי האנליסטים</h2>
   <p class="sub">חמש המניות עם צפי העלייה הגבוה ביותר מהמחיר החי ליעד האנליסטים הממוצע.*</p>
@@ -711,13 +720,62 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
 </section>
 
 
+</div>
+
+<div class="screen" id="screen-pie">
 <section class="card" id="pieCard" aria-label="חלוקת התיק">
   <button type="button" class="pieback" id="pieBack">→ חזרה לתיק</button>
   <div id="pieBody"></div>
 </section>
 
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ח</footer>
 </div>
+
+<div class="screen" id="screen-more">
+<section class="card" id="moreCard">
+  <h2>עוד</h2>
+  <p class="sub">סנכרון בין המכשירים שלך, ניקוי התיק והסברים קצרים.</p>
+<details class="morebox syncbox" id="syncBox">
+    <summary>סנכרון בין מכשירים — קוד אישי</summary>
+    <p class="sub">לכל אדם יש קוד משלו: הקוד שלך מעביר רק את התיק שלך למכשיר אחר שלך, והחבר לא יראה אותו. שום נתון לא נשלח לשרת — הקוד עצמו מכיל את התיק, ולכן מי שיש לו את הקוד יכול לטעון את התיק. שמור אותו לעצמך ואל תשתף אותו עם אף אחד.</p>
+    <h3>במכשיר הזה: צור קוד</h3>
+    <p class="sub">לחץ על הכפתור, העתק את הקוד, ושלח אותו לעצמך (למשל בוואטסאפ לעצמך) או הדבק אותו במכשיר השני שלך.</p>
+    <div class="syncrow"><button type="button" class="primary" id="syncMake">צור קוד סנכרון</button></div>
+    <div id="syncOutWrap" style="display:none">
+      <textarea id="syncOut" readonly aria-label="קוד הסנכרון האישי שלך"></textarea>
+      <p class="syncmeta" id="syncOutMeta"></p>
+      <div class="syncrow">
+        <button type="button" id="syncCopy">העתק את הקוד</button>
+        <button type="button" id="syncShare">שתף לעצמי</button>
+      </div>
+    </div>
+    <h3>במכשיר השני: הדבק קוד</h3>
+    <p class="sub">הדבק כאן קוד שיצרת במכשיר אחר שלך. קודם נבדוק אותו ונראה לך מה יש בו — שום דבר לא יוחלף לפני שתאשר.</p>
+    <textarea id="syncIn" aria-label="הדבק קוד סנכרון" placeholder="הדבק כאן את קוד הסנכרון…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="syncrow"><button type="button" id="syncCheck">בדוק את הקוד</button></div>
+    <div id="syncPreview" aria-live="polite"></div>
+    <p class="syncmeta">הסנכרון מעביר את התיק כמו שהוא עכשיו. אם תשנה משהו במכשיר השני ותרצה להחזיר לכאן, צור שם קוד חדש והדבק אותו כאן.</p>
+  </details>
+  <div class="more-actions">
+    <button type="button" class="danger-outline" id="moreClear">נקה את התיק שלי</button>
+  </div>
+  <details class="morebox">
+    <summary>איך זה עובד?</summary>
+    <p class="sub">המחירים מתעדכנים לבד כל 5 דקות. כשקונים או מוכרים בבלינק, מעדכנים כאן ב"הוספתי כסף למניה" או "הסרתי כסף מהמניה" — או מעלים צילום מסך חדש מבלינק. התיק נשמר רק במכשיר שלך, ולכל אדם יש קוד סנכרון משלו.</p>
+    <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
+  </details>
+</section>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ט</footer>
+</div>
+
+</div>
+
+<nav class="bottomnav" aria-label="ניווט ראשי" role="tablist">
+  <button type="button" role="tab" data-screen="portfolio" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>תיק</button>
+  <button type="button" role="tab" data-screen="pie" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 2.5A9 9 0 0 1 21.5 9H15z"/></svg>עוגה</button>
+  <button type="button" role="tab" data-screen="plan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>תוכנית</button>
+  <button type="button" role="tab" data-screen="analysts" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>אנליסטים</button>
+  <button type="button" role="tab" data-screen="more" aria-selected="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>עוד</button>
+</nav>
 <div class="toast" id="toast"><div id="toastText"></div></div>
 
 <script>
@@ -2120,7 +2178,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבתחתית הדף כתוב "גרסה 20.12ח" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12ט" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -2335,7 +2393,7 @@ window.addEventListener("storage", function(e){
 });
 
 
-/* ===== Investment planner 20.12ח: one clear plan, portfolio-aware ===== */
+/* ===== Investment planner 20.12ט: one clear plan, portfolio-aware ===== */
 var PLANNER_STYLES = {
   safe:{label:"בטוח ויציב", small:"בעיקר קרנות רחבות", capStock:15,
     desc:"רוב הכסף בקרנות רחבות שמפזרות סיכון על מאות חברות, ומניה בודדת אחת יציבה בחלק קטן. מתאים למי שרוצה לישון בשקט.",
@@ -2570,7 +2628,7 @@ render = function(){ _renderBeforePlanner(); renderPlanner(); };
 
 
 
-/* ===== Device sync 20.12ח: personal code carries the portfolio, no server =====
+/* ===== Device sync 20.12ט: personal code carries the portfolio, no server =====
    Each person creates their own code on their own device; the code itself
    contains the portfolio (base64url JSON + checksum), so it must stay private.
    Import validates fully and asks before replacing anything. */
@@ -2744,6 +2802,46 @@ function syncParseCode(raw){
   });
 })();
 
+
+
+/* ===== Bottom tabs 20.12ט ===== */
+(function(){
+  var SCREENS = ["portfolio","pie","plan","analysts","more"];
+  var TAB_KEY = LS_KEY + "-tab-v1";
+  function showScreen(name){
+    if(SCREENS.indexOf(name) < 0) name = "portfolio";
+    document.body.classList.remove("piemode");
+    SCREENS.forEach(function(s){
+      var panel = document.getElementById("screen-" + s);
+      if(panel) panel.classList.toggle("active", s === name);
+    });
+    document.querySelectorAll(".bottomnav [data-screen]").forEach(function(b){
+      var on = b.getAttribute("data-screen") === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    try{ localStorage.setItem(TAB_KEY, name); }catch(e){}
+    if(name === "pie" && typeof renderPie === "function"){ pieAutoSel = true; pieSelStock = null; renderPie(); }
+    try{ window.scrollTo(0,0); }catch(e){}
+  }
+  window.showScreen = showScreen;
+  document.body.addEventListener("click", function(e){
+    if(!e.target.closest) return;
+    var tabBtn = e.target.closest(".bottomnav [data-screen]");
+    if(tabBtn){ showScreen(tabBtn.getAttribute("data-screen")); return; }
+    if(e.target.closest("#pieOpen")){ showScreen("pie"); return; }
+    if(e.target.closest("#pieBack")){ showScreen("portfolio"); return; }
+    if(e.target.closest("#moreClear")){
+      var clr = document.getElementById("pfClear");
+      if(!clr){ toast("התיק כבר ריק"); return; }
+      if(window.confirm("לנקות את כל התיק במכשיר הזה?")) clr.click();
+      return;
+    }
+  });
+  var saved = null;
+  try{ saved = localStorage.getItem(TAB_KEY); }catch(e){}
+  showScreen(saved || "portfolio");
+})();
 
 render();
 fetchQuotes();
