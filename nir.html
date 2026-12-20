@@ -971,6 +971,11 @@ textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28);bo
 .hero-empty .hero-amt{font-size:40px}
 #mktStatus{max-width:190px}
 @media(max-width:380px){#mktStatus{max-width:150px}.empty-steps div{font-size:11.5px;padding:8px 4px}}
+/* ===== Live prices every 30s 20.12מ ===== */
+.livebar{flex-wrap:wrap}
+#updatedAt{display:inline-flex!important;font-size:11px;min-height:30px;padding:4px 8px}
+#nextIn{display:none!important}
+@media(max-width:430px){#mktStatus{max-width:170px}#updatedAt{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -981,8 +986,8 @@ textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28);bo
   <p>ההחזקות שלך והתוכנית החודשית — מחירים חיים, יעדי אנליסטים וצפי, בלי בלבול.</p>
   <div class="livebar">
     <span class="pill"><span class="dot" id="mktDot"></span><span id="mktStatus" aria-live="polite">מתחבר למחירים חיים…</span></span>
-    <span class="pill" id="updatedAt">עודכן: —</span>
-    <span class="pill" id="nextIn">רענון הבא בעוד 5:00</span>
+    <span class="pill" id="updatedAt">מחירים חיים · מעדכן…</span>
+    <span class="pill" id="nextIn">רענון בעוד 30 שניות</span>
     <button class="small" id="refreshBtn" type="button">רענן עכשיו</button>
   </div>
 </header>
@@ -1132,7 +1137,7 @@ textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28);bo
   </div>
   <details class="morebox">
     <summary>איך זה עובד?</summary>
-    <p class="sub">המחירים מתעדכנים לבד כל 5 דקות. כשקונים או מוכרים בבלינק, מעדכנים כאן ב"הוספתי כסף למניה" או "הסרתי כסף מהמניה" — או מעלים צילום מסך חדש מבלינק. התיק נשמר רק במכשיר שלך, ולכל אדם יש קוד סנכרון משלו.</p>
+    <p class="sub">המחירים מתעדכנים לבד כל 30 שניות כשהדף פתוח. כשקונים או מוכרים בבלינק, מעדכנים כאן ב"הוספתי כסף למניה" או "הסרתי כסף מהמניה" — או מעלים צילום מסך חדש מבלינק. התיק נשמר רק במכשיר שלך, ולכל אדם יש קוד סנכרון משלו.</p>
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
@@ -1656,15 +1661,21 @@ function amounts(){
 
 function captureFocus(){
   var ae = document.activeElement;
-  if(!ae) return null;
-  if(ae.id==="buyAmt" || ae.id==="sellAmt") return {id:ae.id, value:ae.value};
-  if(ae.dataset && (ae.dataset.pfqty || ae.dataset.pfinv)) return {id:ae.id, value:ae.value};
-  return null;
+  if(!ae || !ae.id) return null;
+  if(ae.tagName!=="INPUT" && ae.tagName!=="TEXTAREA" && ae.tagName!=="SELECT") return null;
+  var cap = {id:ae.id, value:ae.value};
+  try{ cap.selStart = ae.selectionStart; cap.selEnd = ae.selectionEnd; }catch(e){}
+  return cap;
 }
 function restoreFocus(cap){
   if(!cap) return;
   var el = document.getElementById(cap.id);
-  if(el){ el.value = cap.value; try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); } }
+  if(!el) return;
+  if(el.value !== cap.value) el.value = cap.value;
+  try{ el.focus({preventScroll:true}); }catch(e){ try{ el.focus(); }catch(e2){} }
+  if(cap.selStart!=null && el.setSelectionRange){
+    try{ el.setSelectionRange(cap.selStart, cap.selEnd); }catch(e){}
+  }
 }
 function render(){
   var cap = captureFocus();
@@ -1776,19 +1787,53 @@ function copyText(txt, msg){
 }
 
 /* ---- Live quotes: CNBC public quote API (Access-Control-Allow-Origin: *, verified 18.12.2026) ---- */
-var REFRESH_MS = 5*60*1000, nextRefreshAt = Date.now()+REFRESH_MS;
+var REFRESH_MS = 30*1000, nextRefreshAt = Date.now()+REFRESH_MS;
 var fetchInFlight = null, fetchQueued = false;
-function fetchQuotes(){
-  if(fetchInFlight){ fetchQueued = true; return fetchInFlight; }
-  fetchInFlight = doFetchQuotes().then(function(){
+var lastUpdatedAt = 0, marketStatusText = "מתחבר למחירים חיים…", failStreak = 0, currentDelay = REFRESH_MS;
+function scheduleNext(delay){
+  currentDelay = delay;
+  nextRefreshAt = Date.now()+delay;
+}
+function fetchQuotes(manual){
+  if(fetchInFlight){ if(manual) fetchQueued = true; return fetchInFlight; }
+  if(document.hidden && !manual) return Promise.resolve();
+  fetchInFlight = doFetchQuotes().then(function(ok){
     fetchInFlight = null;
-    if(fetchQueued){ fetchQueued = false; return fetchQuotes(); }
-  }, function(){
-    fetchInFlight = null;
-    if(fetchQueued){ fetchQueued = false; return fetchQuotes(); }
+    if(ok){ failStreak = 0; scheduleNext(REFRESH_MS); }
+    else {
+      failStreak++;
+      scheduleNext(Math.min(REFRESH_MS*Math.pow(2,failStreak), 5*60*1000));
+    }
+    updateLiveStatus();
+    if(fetchQueued && !document.hidden){ fetchQueued = false; return fetchQuotes(true); }
+    fetchQueued = false;
   });
   return fetchInFlight;
 }
+function updateLiveStatus(){
+  var ms = document.getElementById("mktStatus");
+  var up = document.getElementById("updatedAt");
+  var nx = document.getElementById("nextIn");
+  if(ms) ms.textContent = marketStatusText;
+  var left = Math.max(0, Math.ceil((nextRefreshAt-Date.now())/1000));
+  if(up){
+    if(document.hidden) up.textContent = "מושהה ברקע · יתעדכן בחזרה";
+    else if(lastUpdatedAt){
+      var ago = Math.max(0, Math.floor((Date.now()-lastUpdatedAt)/1000));
+      up.textContent = "מחירים חיים · עודכן לפני "+ago+" שניות · רענון בעוד "+left;
+    } else up.textContent = "מחירים חיים · מעדכן…";
+  }
+  if(nx) nx.textContent = document.hidden ? "מושהה ברקע" : "רענון בעוד "+left+" שניות";
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){ updateLiveStatus(); return; }
+  /* back in foreground: refresh immediately if stale, otherwise keep countdown */
+  if(!lastUpdatedAt || Date.now()-lastUpdatedAt >= REFRESH_MS || nextRefreshAt <= Date.now()){
+    scheduleNext(REFRESH_MS);
+    fetchQuotes();
+  }
+  updateLiveStatus();
+});
 function doFetchQuotes(){
   var syms = {};
   CATALOG.forEach(function(c){ syms[c.s]=1; });
@@ -1834,22 +1879,22 @@ function doFetchQuotes(){
     if(!parsed) throw new Error("no quotes");
     var open = status==="REG_MKT";
     document.getElementById("mktDot").className = "dot"+(open?"":" closed");
-    document.getElementById("mktStatus").textContent = open ? "השוק פתוח · מחירים חיים" :
-      (status==="PRE_MKT" ? "טרום־מסחר בארה״ב" : status==="POST_MKT" ? "אחרי שעות המסחר בארה״ב" : "השוק סגור · מחירי סגירה");
-    document.getElementById("updatedAt").textContent = "עודכן: "+
-      new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    marketStatusText = open ? "השוק פתוח · מחירים חיים" :
+      (status==="PRE_MKT" ? "טרום־מסחר בארה״ב · מחירים חיים" : status==="POST_MKT" ? "אחרי שעות המסחר בארה״ב" : "השוק סגור · מחירי סגירה");
+    lastUpdatedAt = Date.now();
     render();
+    return true;
   }).catch(function(){
     if(timer) clearTimeout(timer);
-    document.getElementById("mktStatus").textContent = "מחירים לא חיים כרגע";
+    marketStatusText = "מחירים לא חיים כרגע";
     document.getElementById("mktDot").className = "dot closed";
+    return false;
   });
 }
 setInterval(function(){
-  var left = Math.max(0, nextRefreshAt - Date.now());
-  var m = Math.floor(left/60000), s = Math.floor(left%60000/1000);
-  document.getElementById("nextIn").textContent = "רענון הבא בעוד "+m+":"+(s<10?"0":"")+s;
-  if(left<=0){ nextRefreshAt = Date.now()+REFRESH_MS; fetchQuotes(); }
+  if(document.hidden) return; /* paused in background; visibilitychange resumes */
+  if(Date.now() >= nextRefreshAt && !fetchInFlight) fetchQuotes();
+  updateLiveStatus();
 }, 1000);
 
 
@@ -2682,7 +2727,7 @@ document.getElementById("customBudget").addEventListener("change", function(e){
   else { toast("סכום חופשי בין 50 ל־1,000,000 ₪"); e.target.value = ""; }
 });
 document.getElementById("refreshBtn").addEventListener("click", function(){
-  nextRefreshAt = Date.now()+REFRESH_MS; fetchQuotes(); toast("מרענן מחירים…");
+  scheduleNext(REFRESH_MS); fetchQuotes(true); toast("מרענן מחירים…");
 });
 document.body.addEventListener("click", function(e){
   var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
