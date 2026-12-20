@@ -72,6 +72,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
 .progress div{height:100%;background:var(--up);width:0;transition:width .3s}
 .pfempty{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted)}
 .pfpending{border:1px solid var(--line);background:var(--chip);border-radius:14px;padding:14px;margin-top:12px}
+.pfwarn{border:1px solid var(--line);border-inline-start:4px solid var(--accent);background:#fff;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.pfval{font-weight:700;color:var(--accent2);white-space:nowrap}
 .pfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .pfrow input[type=number]{width:130px}
 .priv{font-size:12px;color:var(--muted);margin-top:10px}
@@ -338,7 +340,7 @@ details.morebox summary{cursor:pointer;font-weight:700;font-size:14px;min-height
 </section>
 
 
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות</footer>
 </div>
 <div class="toast" id="toast"><div id="toastText"></div></div>
 
@@ -379,7 +381,11 @@ var CATALOG = [
  {s:"QCOM", n:"קוואלקום", p:168.88, t:185.43},
  {s:"DIS", n:"דיסני", p:129.05, t:138.43},
  {s:"V", n:"ויזה", p:427.91, t:444.60},
- {s:"GEV", n:"GE ורנובה — אנרגיה", p:818.42, t:1143.03}
+ {s:"GEV", n:"GE ורנובה — אנרגיה", p:818.42, t:1143.03},
+ {s:"BRK.B", n:"ברקשייר האת׳וויי B", p:576.17, t:564.67},
+ {s:"ASML", n:"ASML — מכונות שבבים", p:1434.43, t:2161.86},
+ {s:"JNJ", n:"ג׳ונסון אנד ג׳ונסון", p:254.11, t:281.50},
+ {s:"AVUV", n:"קרן מניות ערך קטנות בארה״ב", p:111.42, t:null}
 ];
 var COLORS = ["#0b5cad","#0a7d42","#7d3c98","#c46a00","#b03a5b","#148f77","#5d6d7e","#935116","#1a5276","#6c3483"];
 
@@ -391,7 +397,8 @@ META:"2027-01-27",AAPL:"2027-02-04",AMZN:"2027-02-04",TSLA:"2027-01-27",AMD:"202
 NFLX:"2027-01-21",PLTR:"2027-02-01",ARM:"2027-02-03",SMCI:"2027-02-01",COIN:"2027-02-11",
 JPM:"2027-01-14",COST:"2027-03-04",UNH:"2027-01-26",LLY:"2027-02-03",CRM:"2027-02-23",
 ORCL:"2027-03-08",MU:"2027-03-16",INTC:"2027-01-28",UBER:"2027-02-02",CRWD:"2027-03-01",
-QCOM:"2027-02-02",DIS:"2027-02-01",V:"2027-01-27",GEV:"2027-01-27"};
+QCOM:"2027-02-02",DIS:"2027-02-01",V:"2027-01-27",GEV:"2027-01-27",
+ASML:"2027-01-27",JNJ:"2027-01-26","BRK.B":"2027-02-26"};
 function earningsInfo(sym){
   var iso = EARNINGS[sym];
   if(!iso) return null;
@@ -444,7 +451,7 @@ function renderDonut(){
 var quotes = {}; /* sym -> {price, chgPct, hi52, status, live} */
 CATALOG.forEach(function(c){ quotes[c.s] = {price:c.p, chgPct:null, hi52:null, live:false}; });
 var SYM_RE = /^[A-Z][A-Z0-9.\-]{0,7}$/;
-var ETF_SET = {VOO:1, QQQM:1, SCHD:1, VTI:1, VXUS:1};
+var ETF_SET = {VOO:1, QQQM:1, SCHD:1, VTI:1, VXUS:1, AVUV:1};
 var DEF_PLAN = [], SEED_PORTFOLIO = [];
 var LS_KEY = "live-stock-friend", IS_NIR = false;
 var state = sanitizeState(load(), IS_NIR);
@@ -591,6 +598,7 @@ function doFetchQuotes(){
   var syms = {};
   CATALOG.forEach(function(c){ syms[c.s]=1; });
   state.portfolio.forEach(function(x){ if(SYM_RE.test(x.s)) syms[x.s]=1; });
+  if(syms["BRK.B"]) syms["BRK/B"]=1; /* CNBC alias for Berkshire B */
   syms["ILS="]=1; /* live USD/ILS for shekel values */
   var list = Object.keys(syms).join("|");
   var url = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="+
@@ -605,10 +613,11 @@ function doFetchQuotes(){
     arr.forEach(function(q){
       var price = parseFloat(String(q.last||"").replace(/,/g,""));
       if(q.symbol==="ILS="){ if(isFinite(price) && price>1 && price<10) FX_USDILS = price; return; }
-      if(!q.symbol || !SYM_RE.test(q.symbol) || !isFinite(price) || price<=0) return;
+      var rsym = String(q.symbol||"").replace("/",".").replace(/^BRK-B$/,"BRK.B");
+      if(!rsym || !SYM_RE.test(rsym) || !isFinite(price) || price<=0) return;
       var chg = parseFloat(String(q.change_pct||"").replace("%",""));
       var hi = parseFloat(String(q.yrhiprice||"").replace(/,/g,""));
-      quotes[q.symbol] = {
+      quotes[rsym] = {
         price: price,
         chgPct: isFinite(chg) ? chg : null,
         hi52: (isFinite(hi) && hi>0) ? hi : null,
@@ -616,7 +625,7 @@ function doFetchQuotes(){
       };
       parsed++;
       if(q.curmktstatus) status = q.curmktstatus;
-      if(state.custom[q.symbol] && q.name) state.custom[q.symbol].n = String(q.name).slice(0,80);
+      if(state.custom[rsym] && q.name) state.custom[rsym].n = String(q.name).slice(0,80);
     });
     if(!parsed) throw new Error("no quotes");
     var open = status==="REG_MKT";
@@ -832,9 +841,16 @@ function pfShowPending(list){
     document.getElementById("pfCancel").addEventListener("click", function(){ pfPendingList=null; box.innerHTML=""; });
     return;
   }
-  box.innerHTML = '<div class="pfpending"><b>זיהינו את המניות האלה — בדוק, ערוך כמות/סכום ואשר. עם כמות, השווי יתעדכן לבד מהמחיר החי. האישור יחליף את התיק הנוכחי במה שבצילום:</b>'+
+  var missing = list.filter(function(x){ return !(x.amt>0) && !(x.qty>0); });
+  var warn = "";
+  if(list.expectedRows && list.expectedRows > list.length)
+    warn += '<div class="pfwarn">שימו לב: בצילום נראו '+list.expectedRows+' שורות שווי, אבל זוהו '+list.length+' מניות — ייתכן שמניה אחת לא זוהתה. אפשר להוסיף אותה ידנית אחרי האישור.</div>';
+  if(missing.length)
+    warn += '<div class="pfwarn">למניות '+missing.map(function(x){return esc(x.s);}).join(", ")+' לא זוהה שווי בצילום — הזן שווי ידנית בשורה שלה, או הסר אותה לפני האישור.</div>';
+  box.innerHTML = '<div class="pfpending"><b>זיהינו '+list.length+' מניות מהצילום — בדוק שכל סמל והשווי שלו נכונים, תקן או הסר אם צריך, ואשר. האישור יחליף את התיק הנוכחי במה שבצילום:</b>'+ warn +
     list.map(function(x,i){
       return '<div class="pfrow"><b style="min-width:70px">'+esc(x.s)+'</b><span class="name">'+esc(meta(x.s).n)+'</span>'+
+        '<span class="pfval">'+(x.amt>0 ? 'שווי '+(x.cur||PF_CUR)+' '+fmt(x.amt,2) : 'שווי לא זוהה')+'</span>'+
         '<input type="number" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="כמות מניות" data-pfqtypending="'+i+'" value="'+(x.qty||"")+'" placeholder="כמות מניות'+(x.est?' (משוערת)':'')+'">'+
         '<input type="number" min="0" max="1000000000000" step="10" inputmode="decimal" aria-label="שווי" data-pfamt="'+i+'" value="'+(x.amt||"")+'" placeholder="שווי ב־'+(x.cur||PF_CUR)+'">'+
         (x.pct!=null ? '<span class="pct">'+fmtPct(x.pct)+' מהתיק בצילום</span>' : '')+
@@ -871,41 +887,113 @@ function pfShowPending(list){
   });
 }
 function pfParseOcr(text){
+  /* Blink holdings format (per row): ticker, then on the next line "$28.37 שווי",
+     with the daily % and the share price at the side. The position value is the
+     amount next to the word שווי (either order) -- never the share price. */
   var known = {};
   CATALOG.forEach(function(c){ known[c.s]=1; });
-  var found = {}, order = [];
-  var AMBIG = {COST:1, ARM:1, MU:1, DIS:1, V:1, COIN:1, META:1, UBER:1};
-  String(text||"").split(/\n/).forEach(function(line){
-    var tokens = line.match(/\b[A-Za-z]{1,5}\b/g) || [];
-    tokens.forEach(function(rawTok){
-      var tok = rawTok.toUpperCase();
-      if(rawTok!==tok) return; /* tickers are printed uppercase; words like "cost" are not holdings */
-      if(!known[tok]) return;
-      if(AMBIG[tok] && !/\d/.test(line)) return;
-      if(!found[tok]){ found[tok] = {s:tok, amt:0, pct:null, qty:0, cur:null, est:false}; order.push(tok); }
-      if(/\$|USD/i.test(line)) found[tok].cur = "$";
-      else if(/₪|ILS/i.test(line)) found[tok].cur = "₪";
-      var qtyM = line.match(/(\d+(?:\.\d+)?)\s*(?:shares?|units?|מניות)/i) ||
-                 line.match(/(?:shares?|quantity|qty|units?|כמות|מניות)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
-      if(qtyM && !found[tok].qty) found[tok].qty = parseFloat(qtyM[1]);
-      var pctM = line.match(/(\d+(?:\.\d+)?)\s*%/);
-      if(pctM && found[tok].pct==null) found[tok].pct = parseFloat(pctM[1]);
-      var nums = (line.replace(/(\d+(?:\.\d+)?)\s*%/g," ").match(/\$?\s*\d{1,3}(?:,\d{3})*(?:\.\d+)?/g) || [])
-        .map(function(n){ return parseFloat(n.replace(/[$,\s]/g,"")); })
-        .filter(function(n){ return !isNaN(n) && n>0; });
-      /* largest number on the line is usually the position value; ignore tiny share counts */
-      if(nums.length){
-        var big = Math.max.apply(null, nums);
-        if(big>found[tok].amt) found[tok].amt = Math.round(big);
+  var STOP = {USD:1,ILS:1,ETF:1,CEO:1,AM:1,PM:1,THE:1,AND:1,FOR:1,NEW:1,ALL:1,
+              BUY:1,SELL:1,HOLD:1,VALUE:1,TOTAL:1,SHARES:1,STOCK:1,PRICE:1};
+  var AMBIG = {COST:1, ARM:1, MU:1, DIS:1, COIN:1, META:1, UBER:1};
+  var lines = String(text||"").split(/\n/);
+  function normLine(l){
+    return String(l||"")
+      .replace(/\b([A-Z]{1,5})\s*[\/\-]\s*([A-Z])\b/g, "$1.$2") /* BRK/B, BRK-B -> BRK.B */
+      .replace(/\bBRK\s+B\b/g, "BRK.B");
+  }
+  function valueIn(line){
+    var m = line.match(/([$₪])\s*([\d,]+(?:\.\d+)?)\s*(?:שו[וי]+|value)/i) ||
+            line.match(/(?:שו[וי]+|value)\s*:?\s*([$₪])?\s*([\d,]+(?:\.\d+)?)/i);
+    if(!m) return null;
+    var amt = parseFloat(String(m[2]).replace(/,/g,""));
+    if(!(amt>0)) return null;
+    var cur = m[1]==="₪" ? "₪" : (m[1]==="$" ? "$" : (/₪/.test(line) ? "₪" : "$"));
+    return {amt: Math.round(amt*100)/100, cur: cur};
+  }
+  function candidates(line){
+    /* tickers are printed uppercase; words like "cost" are not holdings */
+    return (line.match(/\b[A-Z]{1,5}(?:\.[A-Z])?\b/g) || [])
+      .filter(function(t){ return !STOP[t]; });
+  }
+  /* Primary ticker(s) per line. A known/dotted ticker on the line wins over
+     logo letters next to it (BH next to BRK.B, GE next to GEV, V next to VXUS). */
+  var primaries = lines.map(function(raw, i){
+    var line = normLine(raw), cands = candidates(line);
+    var strong = cands.filter(function(t){ return known[t] || t.indexOf(".")>0; });
+    var pool = strong.length ? strong : cands;
+    var seen = {};
+    pool = pool.filter(function(t){ if(seen[t]) return false; seen[t]=1; return true; });
+    var next = i+1<lines.length ? normLine(lines[i+1]) : "";
+    var hasVal = !!valueIn(line) || !!valueIn(next);
+    return pool.filter(function(tok){
+      if(tok.length===1){
+        /* Single letter (e.g. Visa "V"): only as its own row with its own שווי.
+           A Vanguard logo "V" beside/above VXUS or VTI must not become Visa. */
+        var nextTicker = candidates(next).some(function(t){ return t.length>1; });
+        return cands.length===1 && hasVal && !nextTicker;
       }
+      if(known[tok] || tok.indexOf(".")>0){
+        if(AMBIG[tok]) return /\d/.test(line+" "+next);
+        return true;
+      }
+      /* Unknown generic ticker (not in catalog): only in a Blink-like row --
+         שווי nearby, or $ amount + %, at the start of the line. */
+      var before = line.slice(0, line.indexOf(tok)).replace(/[^A-Za-z]/g,"");
+      var ctx = line+" "+next;
+      return before.length===0 && (hasVal || (/\$|₪/.test(ctx) && /%/.test(ctx)));
     });
   });
-  return order.map(function(s){
+  var found = {}, order = [], current = null, expectedRows = 0;
+  function ensure(tok){
+    if(!found[tok]){ found[tok] = {s:tok, amt:0, pct:null, qty:0, cur:null, est:false}; order.push(tok); }
+    return found[tok];
+  }
+  lines.forEach(function(raw, i){
+    var line = normLine(raw), prim = primaries[i];
+    prim.forEach(function(tok){ ensure(tok); current = tok; });
+    var target = prim.length ? prim[0] : current;
+    var val = valueIn(line);
+    if(val){
+      expectedRows++;
+      if(target && !found[target].amt){ found[target].amt = val.amt; found[target].cur = val.cur; }
+    } else if(target && !found[target].amt){
+      var amounts = (line.match(/\$\s*([\d,]+(?:\.\d+)?)/g) || [])
+        .map(function(n){ return parseFloat(n.replace(/[$,\s]/g,"")); })
+        .filter(function(n){ return n>0; });
+      if(amounts.length>=2 && !prim.length){
+        /* שווי word missed by OCR: value + share price on the line below the
+           ticker. The share price matches the known live price; take the other. */
+        var price = pfPrice(target) || (meta(target) && meta(target).p);
+        var pick = amounts[0];
+        if(price){
+          var notPrice = amounts.filter(function(a){ return Math.abs(a-price)/price > 0.03; });
+          if(notPrice.length) pick = notPrice[0];
+        }
+        found[target].amt = Math.round(pick*100)/100; found[target].cur = "$";
+      } else if(amounts.length===1 && prim.length && !/[+\-]\s*\d+(?:\.\d+)?\s*%/.test(line)){
+        /* Older same-line format "VOO $359.66 36.6%": single $ is the value.
+           With a signed daily % it would be the share price, so skip that. */
+        found[target].amt = Math.round(amounts[0]*100)/100; found[target].cur = "$";
+      }
+    }
+    if(target){
+      var qtyM = line.match(/(\d+(?:\.\d+)?)\s*(?:shares?|units?|מניות)/i) ||
+                 line.match(/(?:shares?|quantity|qty|units?|כמות|מניות)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
+      if(qtyM && !found[target].qty) found[target].qty = parseFloat(qtyM[1]);
+      /* unsigned % only: a signed % in Blink is the daily change, not portfolio share */
+      var pctM = line.match(/(?:^|[^\d+\-])(\d+(?:\.\d+)?)\s*%/);
+      if(pctM && found[target].pct==null && !val) found[target].pct = parseFloat(pctM[1]);
+      if(!found[target].cur && /₪|ILS/i.test(line)) found[target].cur = "₪";
+    }
+  });
+  var list = order.map(function(s){
     var x = found[s];
     if(!x.cur) x.cur = PF_CUR;
     if(!(x.qty>0) && x.amt>0){ x.qty = pfDeriveQty(x); x.est = x.qty>0; }
     return x;
   });
+  list.expectedRows = expectedRows; /* שווי rows seen, to warn if a row was missed */
+  return list;
 }
 function pfLoadTesseract(){
   return new Promise(function(resolve, reject){
@@ -930,7 +1018,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   var status = document.getElementById("pfStatus");
   status.textContent = "מנתח את התמונה בדפדפן שלך…";
   pfLoadTesseract().then(function(T){
-    return T.recognize(file, "eng");
+    return T.recognize(file, "eng+heb");
   }).then(function(res){
     status.textContent = "";
     pfShowPending(pfParseOcr(res && res.data ? res.data.text : ""));
