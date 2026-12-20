@@ -416,6 +416,18 @@ table.data td:last-child{max-width:none;overflow-wrap:break-word}
   .pielegend button{font-size:14px;padding:9px 4px}
   .pielegend .pamt{font-size:12px}
 }
+
+/* ===== Profit/loss (cost basis) 20.12 ===== */
+.plline{font-weight:700;font-size:14.5px;line-height:1.55;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.plline.up{color:var(--up)} .plline.down{color:var(--down)}
+.plsum{font-weight:700;font-size:14.5px;line-height:1.55;margin:-4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.plsum.up{color:var(--up)} .plsum.down{color:var(--down)}
+.invedit{margin-top:10px;display:grid;gap:8px}
+.invedit label{font-size:13px;color:var(--muted);font-weight:600}
+.invrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.invrow input,.invrow select{min-height:44px;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.invrow input{width:100%;min-width:0}
+@media(max-width:430px){.invrow{grid-template-columns:minmax(0,1fr) 104px}.plline,.plsum{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -520,7 +532,7 @@ table.data td:last-child{max-width:none;overflow-wrap:break-word}
   <div id="pieBody"></div>
 </section>
 
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ה</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ו</footer>
 </div>
 <div class="toast" id="toast"><div id="toastText"></div></div>
 
@@ -688,6 +700,7 @@ function pieSlicePath(cx,cy,r,a0,a1){
 }
 function pieStockDetail(x, total, color, backLabel){
   var pct = total>0 ? x.v/total*100 : 0;
+  var plx = pfPL(x, x.v);
   var chg = (x.chgPct!=null && isFinite(x.chgPct)) ? x.chgPct : null;
   var qtyTxt = x.qty>0 ? fmtQty(x.qty)+(x.est ? " (משוערת)" : "") : "—";
   return '<div class="piedetail" id="pieDetail">'+
@@ -701,11 +714,17 @@ function pieStockDetail(x, total, color, backLabel){
       '<div class="pdrow"><span>אחוז מהתיק</span><b>'+fmt(pct,1)+'%</b></div>'+
       '<div class="pdrow"><span>שינוי יומי</span><b class="'+(chg==null?'':(chg>=0?'up':'down'))+'">'+
         (chg==null ? "—" : fmtPct(chg))+'</b></div>'+
+      (plx ? '<div class="pdrow"><span>הכנסת בסך הכול</span><b>'+fmtDual(plx.inv)+'</b></div>'+
+             '<div class="pdrow"><span>'+plWord(plx.pl)+' מההכנסה</span><b class="'+plClass(plx.pl)+'">'+
+               fmtDualSigned(plx.pl)+' ('+fmtPct(plx.pct)+')</b></div>' : '')+
       '<div class="pdrow"><span>סקטור</span><b>'+esc(sectorOf(x.s))+'</b></div>'+
     '</div></div>';
 }
 function pieGroupDetail(g, total){
   var pct = total>0 ? g.v/total*100 : 0;
+  var gInv=0, gCur=0, gAny=false;
+  g.members.forEach(function(x){ var p=pfPL(x, x.v); if(p){ gInv+=p.inv; gCur+=p.cur; gAny=true; } });
+  var gPl = (gAny && gInv>0) ? {inv:gInv, cur:gCur, pl:gCur-gInv, pct:(gCur-gInv)/gInv*100} : null;
   var rows = g.members.map(function(x){
     var mp = total>0 ? x.v/total*100 : 0;
     return '<button type="button" data-piestock="'+esc(x.s)+'">'+
@@ -718,6 +737,9 @@ function pieGroupDetail(g, total){
     '<div class="pdrows" style="margin-bottom:10px">'+
       '<div class="pdrow"><span>שווי כולל</span><b>'+fmtDual(g.v)+'</b></div>'+
       '<div class="pdrow"><span>אחוז מהתיק</span><b>'+fmt(pct,1)+'%</b></div>'+
+      (gPl ? '<div class="pdrow"><span>הכנסת בסך הכול</span><b>'+fmtDual(gPl.inv)+'</b></div>'+
+             '<div class="pdrow"><span>'+plWord(gPl.pl)+' מההכנסה</span><b class="'+plClass(gPl.pl)+'">'+
+               fmtDualSigned(gPl.pl)+' ('+fmtPct(gPl.pct)+')</b></div>' : '')+
     '</div>'+
     '<div class="pdmembers">'+rows+'</div>'+
     '<div class="piehint" style="margin-top:8px">לחץ על מניה לפרטים שלה</div></div>';
@@ -729,6 +751,7 @@ function renderPie(){
       var q = quotes[x.s] || {};
       return {s:x.s, v:pfValueUsd(x), name:(meta(x.s)||{}).n || x.s,
         qty:Number(x.qty)>0 ? Number(x.qty) : pfDeriveQty(x), est:!!x.est,
+        investedUsd:(pfInvestedUsd(x)),
         price:pfPrice(x.s), chgPct:(q.chgPct!=null ? q.chgPct : null)};
     }).filter(function(x){ return x.v>0; });
   var total = items.reduce(function(a,x){ return a+x.v; },0);
@@ -793,6 +816,7 @@ function renderPie(){
     '<div class="pietotal"><b>$'+fmt(total,2)+'</b><span class="ils">₪'+fmt(total*FX_USDILS,0)+'</span></div>'+
     '<div class="pieday '+(dayUsd>=0?'up':'down')+'">שינוי יומי (משוער): '+fmtDualSigned(dayUsd)+
       (dayPct!=null ? ' ('+fmtPct(dayPct)+')' : '')+'</div>'+
+    plSumHtml()+
     '<div class="pietabs" role="group" aria-label="תצוגת חלוקה">'+tabs+'</div>'+
     '<div class="pietitle" style="cursor:default">'+PIE_VIEWS[pieView].title+'</div>'+
     '<div class="piehint">לחץ על פרוסה לפרטים</div>'+
@@ -865,7 +889,8 @@ function sanitizeState(raw, isNir){
       if(!SYM_RE.test(s) || seen[s]) return;
       seen[s] = 1;
       st.portfolio.push({s:s, amt:clampNum(x.amt,1e12), qty:clampNum(x.qty,1e9),
-        cur:(x.cur==="$"||x.cur==="₪") ? x.cur : (isNir?"$":"₪"), est:!!x.est});
+        cur:(x.cur==="$"||x.cur==="₪") ? x.cur : (isNir?"$":"₪"), est:!!x.est,
+        investedUsd:clampNum(x.investedUsd,1e12)||null});
     });
   }
   if(raw.custom && typeof raw.custom==="object" && !Array.isArray(raw.custom)){
@@ -900,7 +925,8 @@ function sanitizeState(raw, isNir){
      isFinite(Number(lb.amtIls)) && Number(lb.amtIls)>0 && Number(lb.amtIls)<=1000000){
     st.lastBuy = {sym:String(lb.sym), amtIls:Number(lb.amtIls),
       qty:clampNum(lb.qty,1e9), wasNew:!!lb.wasNew,
-      prevQty:clampNum(lb.prevQty,1e9), prevDone:!!lb.prevDone};
+      prevQty:clampNum(lb.prevQty,1e9), prevDone:!!lb.prevDone,
+      prevInvestedUsd:(lb.prevInvestedUsd==null?null:(clampNum(lb.prevInvestedUsd,1e12)||null))};
   }
   var ls = raw.lastSell;
   if(ls && typeof ls==="object" && SYM_RE.test(String(ls.sym||"")) &&
@@ -910,7 +936,8 @@ function sanitizeState(raw, isNir){
       prevQty:clampNum(ls.prevQty,1e9),
       prevAmt:clampNum(ls.prevAmt,1e12),
       prevCur:(ls.prevCur==="$"||ls.prevCur==="₪")?ls.prevCur:"₪",
-      prevEst:!!ls.prevEst, prevIndex:Math.max(0,Math.min(999,Math.floor(Number(ls.prevIndex)||0)))};
+      prevEst:!!ls.prevEst, prevIndex:Math.max(0,Math.min(999,Math.floor(Number(ls.prevIndex)||0))),
+      prevInvestedUsd:(ls.prevInvestedUsd==null?null:(clampNum(ls.prevInvestedUsd,1e12)||null))};
   }
   return st;
 }
@@ -968,7 +995,7 @@ function captureFocus(){
   var ae = document.activeElement;
   if(!ae) return null;
   if(ae.id==="buyAmt" || ae.id==="sellAmt") return {id:ae.id, value:ae.value};
-  if(ae.dataset && ae.dataset.pfqty) return {id:ae.id, value:ae.value};
+  if(ae.dataset && (ae.dataset.pfqty || ae.dataset.pfinv)) return {id:ae.id, value:ae.value};
   return null;
 }
 function restoreFocus(cap){
@@ -1194,6 +1221,47 @@ function pfValueCur(x){
   var usd = pfValueUsd(x);
   return PF_CUR==="₪" ? usd*FX_USDILS : usd;
 }
+/* ---- Cost basis: investedUsd = total money put into the holding.
+   Profit/loss = live value - invested. Legacy/imported holdings start
+   at their value when first seen (profit 0), editable by hand. ---- */
+function pfInvestedUsd(x){ var v=Number(x&&x.investedUsd); return (isFinite(v)&&v>0)?v:null; }
+function pfEnsureInvested(x){
+  if(pfInvestedUsd(x)==null){
+    /* Imported value (amt) is the truest baseline; else live value. */
+    var v = (Number(x.amt)>0)
+      ? ((x.cur==="₪") ? Number(x.amt)/FX_USDILS : Number(x.amt))
+      : pfValueUsd(x);
+    if(v>0){ x.investedUsd=Math.round(v*100)/100; return true; } }
+  return false;
+}
+function pfPL(x, curOverride){
+  var inv=pfInvestedUsd(x); if(inv==null) return null;
+  var cur=(curOverride!=null && isFinite(Number(curOverride))) ? Number(curOverride) : pfValueUsd(x);
+  var pl=cur-inv;
+  return {inv:inv, cur:cur, pl:pl, pct:inv>0?pl/inv*100:null};
+}
+function plWord(pl){ return pl>0.004?"רווח":(pl<-0.004?"הפסד":"בלי שינוי"); }
+function plClass(pl){ return pl>0.004?"up":(pl<-0.004?"down":""); }
+function plText(p){
+  if(!p) return "";
+  return "הכנסת "+fmtDual(p.inv)+" · עכשיו "+fmtDual(p.cur)+" · "+
+    plWord(p.pl)+" "+fmtDualSigned(p.pl)+(p.pct!=null?" ("+fmtPct(p.pct)+")":"");
+}
+function plLineHtml(x){
+  var p=pfPL(x); if(!p) return "";
+  return '<div class="plline '+plClass(p.pl)+'">'+plText(p)+'</div>';
+}
+function pfTotalsPL(){
+  var inv=0, cur=0, any=false;
+  state.portfolio.forEach(function(x){ var p=pfPL(x); if(p){ inv+=p.inv; cur+=p.cur; any=true; } });
+  if(!any || !(inv>0)) return null;
+  var pl=cur-inv;
+  return {inv:inv, cur:cur, pl:pl, pct:pl/inv*100};
+}
+function plSumHtml(){
+  var p=pfTotalsPL(); if(!p) return "";
+  return '<div class="plsum '+plClass(p.pl)+'">סך הכול בתיק: '+plText(p)+'</div>';
+}
 function fmtQty(q){
   if(!(Number(q)>0)) return "";
   return Number(q).toLocaleString("he-IL",{minimumFractionDigits:0,maximumFractionDigits:6});
@@ -1213,6 +1281,7 @@ function pfDeriveQty(x){
       var q=pfDeriveQty(x);
       if(q>0){ x.qty=q; x.est=true; changed=true; }
     }
+    if(pfEnsureInvested(x)) changed=true;
   });
   if(changed) save();
 })();
@@ -1315,15 +1384,20 @@ function confirmBuy(sym){
     if(!(addQty>0)){ toast("הסכום קטן מדי למניה הזו — נסה סכום גדול יותר"); return; }
   }
   var ex = state.portfolio.filter(function(x){return x.s===sym;})[0];
+  var addUsd = (mode==="qty") ? addQty*price : amtIls/FX_USDILS;
+  var prevInvested = null;
+  if(ex){ pfEnsureInvested(ex); prevInvested = pfInvestedUsd(ex); }
   state.lastBuy = {sym:sym, amtIls:amtIls, qty:addQty, wasNew:!ex,
     prevQty: ex ? (Number(ex.qty)>0?Number(ex.qty):(Number(ex.amt)>0?pfDeriveQty(ex):0)) : 0,
-    prevDone: !!(state.done && state.done[sym])};
+    prevDone: !!(state.done && state.done[sym]), prevInvestedUsd:prevInvested};
   if(ex){
     if(!(Number(ex.qty)>0) && Number(ex.amt)>0){ ex.qty = pfDeriveQty(ex); }
     ex.qty = Math.round(((Number(ex.qty)||0)+addQty)*1000000)/1000000;
+    ex.investedUsd = Math.round(((prevInvested||0)+addUsd)*100)/100;
     if(mode==="amt") ex.est = true;
   } else {
-    state.portfolio.push({s:sym, amt:0, cur:PF_CUR, qty:addQty, est:mode==="amt"});
+    state.portfolio.push({s:sym, amt:0, cur:PF_CUR, qty:addQty, est:mode==="amt",
+      investedUsd:Math.round(addUsd*100)/100});
     if(!quotes[sym]) quotes[sym] = {price:price, chgPct:null, hi52:null, live:false};
     if(!CATALOG.some(function(c){return c.s===sym;}) && !state.custom[sym])
       state.custom[sym] = {s:sym, n:sym, p:null, t:null};
@@ -1341,7 +1415,8 @@ function undoLastBuy(){
   var lb = state.lastBuy; if(!lb) return;
   if(lb.wasNew){ state.portfolio = state.portfolio.filter(function(x){return x.s!==lb.sym;}); }
   else { var ex = state.portfolio.filter(function(x){return x.s===lb.sym;})[0];
-    if(ex) ex.qty = Math.round((Number(lb.prevQty)||0)*1000000)/1000000; }
+    if(ex){ ex.qty = Math.round((Number(lb.prevQty)||0)*1000000)/1000000;
+      ex.investedUsd = (lb.prevInvestedUsd==null?null:lb.prevInvestedUsd); } }
   if(state.done) state.done[lb.sym] = !!lb.prevDone;
   state.lastBuy = null; save();
   if(typeof render==="function") render(); else renderPortfolio();
@@ -1430,16 +1505,20 @@ function doSell(sym, full){
   }
   var newQty = Math.round((prevQty-sellQty)*1000000)/1000000;
   var removed = full || newQty<=0;
+  pfEnsureInvested(ex);
+  var prevInvestedS = pfInvestedUsd(ex);
   state.lastSell = {sym:sym, amtIls:Math.round(amtIls*100)/100, qty:sellQty,
     wasRemoved:removed, prevQty:prevQty, prevAmt:Number(ex.amt)||0,
     prevCur:ex.cur||PF_CUR, prevEst:!!ex.est,
-    prevIndex:state.portfolio.indexOf(ex)};
+    prevIndex:state.portfolio.indexOf(ex), prevInvestedUsd:prevInvestedS};
   state.lastBuy = null;
   if(removed){
     state.portfolio = state.portfolio.filter(function(x){return x.s!==sym;});
     pfOpen = null;
   } else {
     ex.qty = newQty;
+    if(prevInvestedS!=null && prevQty>0)
+      ex.investedUsd = Math.round(prevInvestedS*(newQty/prevQty)*100)/100;
     if(mode==="amt") ex.est = true;
     pfOpen = sym;
   }
@@ -1454,9 +1533,11 @@ function undoLastSell(){
   if(ex){
     ex.qty = Math.round((Number(ls.prevQty)||0)*1000000)/1000000;
     ex.est = !!ls.prevEst;
+    ex.investedUsd = (ls.prevInvestedUsd==null?null:ls.prevInvestedUsd);
   } else {
     var item = {s:ls.sym, amt:Number(ls.prevAmt)||0, cur:ls.prevCur||PF_CUR,
-      qty:Math.round((Number(ls.prevQty)||0)*1000000)/1000000, est:!!ls.prevEst};
+      qty:Math.round((Number(ls.prevQty)||0)*1000000)/1000000, est:!!ls.prevEst,
+      investedUsd:(ls.prevInvestedUsd==null?null:ls.prevInvestedUsd)};
     var idx = Math.max(0, Math.min(state.portfolio.length, Number(ls.prevIndex)||0));
     state.portfolio.splice(idx,0,item);
   }
@@ -1487,6 +1568,9 @@ function renderPortfolio(){
     body.innerHTML = '<div class="pfempty">עדיין אין מניות בתיק האישי שלך.<br>העלה צילום מסך מבלינק או הוסף מניה ידנית למטה.</div>';
     return;
   }
+  var plChanged=false;
+  state.portfolio.forEach(function(x){ if(pfEnsureInvested(x)) plChanged=true; });
+  if(plChanged) save();
   var total = state.portfolio.reduce(function(a,x){ return a+pfValueCur(x); },0);
   var dayUsd = state.portfolio.reduce(function(a,x){
     var q=quotes[x.s]||{}; return a + ((q.chgPct!=null && q.chgPct>-100) ? pfValueUsd(x)*q.chgPct/(100+q.chgPct) : 0);
@@ -1499,15 +1583,17 @@ function renderPortfolio(){
     '<div class="stat"><b class="dualval">'+fmtDual(totalUsd)+'</b><span>שווי תיק חי</span></div>'+
     '<div class="stat"><b class="dualval '+(dayUsd>=0?'up':'down')+'">'+fmtDualSigned(dayUsd)+'</b><span>שינוי היום (משוער)</span></div>'+
     '<div class="stat"><b>'+(wSum?fmtPct(wUp/wSum):"—")+'</b><span>צפי אנליסטים משוקלל*</span></div></div>';
-  body.innerHTML = sumHtml + undoBar() + undoSellBar() + '<div class="tiles">' + state.portfolio.map(function(x){
+  body.innerHTML = sumHtml + plSumHtml() + undoBar() + undoSellBar() + '<div class="tiles">' + state.portfolio.map(function(x){
     var m = meta(x.s), q = quotes[x.s] || {}, u = upside(x.s);
     var liveVal = pfValueCur(x);
+    var plx = pfPL(x);
     var open = pfOpen===x.s;
     var head = '<div class="tilehead" data-tile="'+x.s+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
       '<div><span class="sym">'+esc(x.s)+'</span></div><div class="tname">'+esc(m.n)+'</div>'+
       '<div class="tval">'+(liveVal?fmtDual(pfValueUsd(x)):'—')+'</div>'+
       '<div class="tmeta"><span class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</span>'+
-      (u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+(isEtf(x.s)?'קרן':'אין יעד')+'</span>')+'</div>'+
+      (u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+(isEtf(x.s)?'קרן':'אין יעד')+'</span>')+
+      (plx?'<span class="chip '+plClass(plx.pl)+'">'+plWord(plx.pl)+' '+fmtPct(plx.pct)+'</span>':'')+'</div>'+
       (open?'':'<div class="hint">לחץ לפרטים ופעולות</div>')+'</div>';
     if(!open) return '<div class="tile">'+head+'</div>';
     var scenario = (u!=null && liveVal) ? pfValueUsd(x)*(1+u/100) : null;
@@ -1519,12 +1605,18 @@ function renderPortfolio(){
            : '<tr><td>יעד אנליסטים</td><td>אין נתון</td></tr>')+
       (Number(x.qty)>0 ? '<tr><td>כמות מניות'+(x.est?' (משוערת)':'')+'</td><td>'+fmtQty(x.qty)+'</td></tr>' : '')+
       (liveVal ? '<tr><td>שווי חי (כמות × מחיר)</td><td>'+fmtDual(pfValueUsd(x))+' <span class="pct">(דולר '+fmt(FX_USDILS,3)+' ₪)</span></td></tr>' : '')+
+      (plx ? '<tr><td>הכנסת בסך הכול</td><td>'+fmtDual(plx.inv)+'</td></tr>'+
+             '<tr><td>'+plWord(plx.pl)+' מההכנסה</td><td class="'+plClass(plx.pl)+'">'+fmtDualSigned(plx.pl)+' ('+fmtPct(plx.pct)+')</td></tr>' : '')+
       (scenario!=null ? '<tr><td>תרחיש ביעד האנליסטים*</td><td>כ־'+fmtDual(scenario)+'</td></tr>' : '')+
       earningsRow(x.s)+
       '<tr><td>מה אומרים האנליסטים</td><td>'+recommendation(x.s)+'</td></tr>';
-    return '<div class="tile open">'+head+'<div class="tiledetails"><table class="data">'+rows+'</table>'+
+    return '<div class="tile open">'+head+'<div class="tiledetails">'+plLineHtml(x)+'<table class="data">'+rows+'</table>'+
       '<div class="qtyedit"><label for="qty-'+x.s+'">כמות נוכחית בתיק (מתעדכנת לבד)</label>'+
       '<input type="number" id="qty-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfqty="'+x.s+'" value="'+(Number(x.qty)>0?x.qty:"")+'" placeholder="למשל 0.5"><div class="qtyhint">בדרך כלל לא צריך לגעת בזה — הכמות מתעדכנת לבד כשמוסיפים או מסירים כסף מהמניה.</div></div>'+
+      '<div class="invedit"><label for="inv-'+x.s+'">כמה הכנסת למניה הזו בסך הכול?</label>'+
+      '<div class="invrow"><input type="number" id="inv-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfinv="'+x.s+'" value="'+(plx?fmt(plx.inv,2).replace(/,/g,""):"")+'" placeholder="למשל 100" aria-label="כמה הכנסת ל'+x.s+' בסך הכול">'+
+      '<select data-pfinvcur="'+x.s+'" aria-label="מטבע סכום ההשקעה"><option value="$" selected>$ דולר</option><option value="₪">₪ שקל</option></select></div>'+
+      '<div class="qtyhint">לפי הסכום הזה מחושב הרווח/הפסד של המניה. אם לא תשנה אותו, החישוב מתחיל מהשווי כשהמניה נוספה לכאן. אפשר לרשום בשקלים ולבחור ₪, ומחיקה של הסכום מאפסת את החישוב מהשווי של עכשיו.</div></div>'+
       '<div class="actions"><button type="button" class="primary" data-buy="'+x.s+'" data-amt="500">פתח בבלינק את '+x.s+'</button>'+
       '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="500" data-ctx="pf">הוספתי כסף למניה</button>'+
       '<button type="button" class="sold" data-sold="'+x.s+'">הסרתי כסף מהמניה</button>'+
@@ -1541,7 +1633,9 @@ function pfAddSymbol(sym, amt, cur, qty, est, quiet){
   amt = clampNum(amt, 1e12); qty = clampNum(qty, 1e9);
   var ex = state.portfolio.filter(function(x){return x.s===sym;})[0];
   if(ex){ if(amt) ex.amt = amt; if(cur) ex.cur = cur; if(qty) { ex.qty = qty; ex.est = !!est; } }
-  else state.portfolio.push({s:sym, amt: amt||0, cur: cur||PF_CUR, qty: qty||0, est: !!est});
+  else { ex = {s:sym, amt: amt||0, cur: cur||PF_CUR, qty: qty||0, est: !!est, investedUsd:null};
+    state.portfolio.push(ex); }
+  if(amt || qty){ ex.investedUsd = null; pfEnsureInvested(ex); }
   if(!quotes[sym]) quotes[sym] = {price:null, chgPct:null, hi52:null, live:false};
   if(!CATALOG.some(function(c){return c.s===sym;}) && !state.custom[sym])
     state.custom[sym] = {s:sym, n:sym, p:null, t:null};
@@ -1842,7 +1936,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבתחתית הדף כתוב "גרסה 20.12ה" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבתחתית הדף כתוב "גרסה 20.12ו" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -1878,8 +1972,42 @@ document.body.addEventListener("input", function(e){
     sellForm.confirmFull=false; updateConv("sell");
   }
 });
+function applyInvested(sym, fromCurChange){
+  var it = state.portfolio.filter(function(x){return x.s===sym;})[0];
+  var inp = document.getElementById("inv-"+sym);
+  if(!it || !inp) return;
+  var sel = document.querySelector('[data-pfinvcur="'+sym+'"]');
+  var cur = sel ? sel.value : "$";
+  /* Currency switched before typing: just convert the displayed baseline. */
+  if(fromCurChange && inp.value!==""){
+    var curInv = pfInvestedUsd(it), shown = Number(inp.value);
+    if(curInv!=null && isFinite(shown)){
+      if(cur==="₪" && Math.abs(shown-curInv)<0.011){
+        inp.value = Math.round(curInv*FX_USDILS*100)/100; inp.focus(); inp.select(); return;
+      }
+      if(cur==="$" && Math.abs(shown-curInv*FX_USDILS)<0.05){
+        inp.value = Math.round(curInv*100)/100; inp.focus(); inp.select(); return;
+      }
+    }
+  }
+  if(inp.value===""){
+    it.investedUsd = null; pfEnsureInvested(it);
+    if(state.lastBuy && state.lastBuy.sym===sym) state.lastBuy = null;
+    if(state.lastSell && state.lastSell.sym===sym) state.lastSell = null;
+    save(); render(); toast("החישוב אופס — הרווח/הפסד מתחיל מהשווי של עכשיו"); return;
+  }
+  var v = Number(inp.value);
+  if(!isFinite(v) || v<=0 || v>1e12){ toast("סכום לא תקין — הזן מספר חיובי"); render(); return; }
+  var usd = (cur==="₪") ? v/FX_USDILS : v;
+  it.investedUsd = Math.round(usd*100)/100;
+  if(state.lastBuy && state.lastBuy.sym===sym) state.lastBuy = null;
+  if(state.lastSell && state.lastSell.sym===sym) state.lastSell = null;
+  save(); render(); toast("סכום ההשקעה עודכן — הרווח/הפסד חושב מחדש");
+}
 document.body.addEventListener("change", function(e){
   var d = e.target.dataset || {};
+  if(d.pfinv){ applyInvested(d.pfinv); return; }
+  if(d.pfinvcur){ applyInvested(d.pfinvcur, true); return; }
   if(d.pfqty){
     var it = state.portfolio.filter(function(x){return x.s===d.pfqty;})[0];
     if(it){
