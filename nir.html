@@ -429,7 +429,7 @@ table.data td:last-child{max-width:none;overflow-wrap:break-word}
 .invrow input{width:100%;min-width:0}
 @media(max-width:430px){.invrow{grid-template-columns:minmax(0,1fr) 104px}.plline,.plsum{font-size:13.5px}}
 
-/* ===== Professional redesign 20.12ז + investment planner ===== */
+/* ===== Professional redesign 20.12ח + investment planner ===== */
 :root{--bg:#edf1f6;--card:#ffffff;--ink:#0e1e33;--muted:#5d6f84;--line:#dfe7f0;--accent:#1455d9;--accent2:#0b3d99;--navy:#081c36;--up:#067647;--down:#c4320a;--chip:#eef3fa;--radius:20px}
 body{background:linear-gradient(180deg,#e7edf5 0,#f2f5f9 320px,#eef1f6 100%);color:var(--ink);font-size:15.5px;-webkit-font-smoothing:antialiased}
 .wrap{max-width:920px;padding:22px 16px calc(52px + env(safe-area-inset-bottom))}
@@ -560,6 +560,19 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
   header.top h1{font-size:23px}
 }
 
+
+/* ===== Device sync code 20.12ח ===== */
+.syncbox textarea{width:100%;box-sizing:border-box;min-height:78px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;direction:ltr;text-align:left;word-break:break-all;resize:vertical}
+.syncbox h3{margin:16px 0 4px;font-size:15px}
+.syncrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.syncrow button{flex:1 1 140px;min-height:44px}
+.syncmeta{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+.syncpreview{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.syncpreview .syncwarn{margin-top:8px;border:1px solid #f3c2c2;background:#fdf2f2;color:#7a1f1f;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.syncerr{margin-top:12px;border:1px solid #f3c2c2;background:#fdf2f2;color:#7a1f1f;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.syncok{margin-top:12px;border:1px solid #bfe3cf;background:#f0faf4;color:#14532d;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+@media(max-width:380px){.syncrow button{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -609,6 +622,29 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
   </div>
   </details>
   <p class="priv">אחרי קנייה בבלינק לא צריך צילום מסך — לחץ "הוספתי כסף למניה", רשום סכום, והתיק יתעדכן מיד. התמונה מנותחת בדפדפן שלך בלבד ולא נשלחת לשום שרת. התיק האישי נשמר רק במכשיר שלך — כל משתמש רואה רק את התיק שלו, ואף אחד אחר לא רואה את שלך.</p>
+
+  <details class="morebox syncbox" id="syncBox">
+    <summary>סנכרון בין מכשירים — קוד אישי</summary>
+    <p class="sub">לכל אדם יש קוד משלו: הקוד שלך מעביר רק את התיק שלך למכשיר אחר שלך, והחבר לא יראה אותו. שום נתון לא נשלח לשרת — הקוד עצמו מכיל את התיק, ולכן מי שיש לו את הקוד יכול לטעון את התיק. שמור אותו לעצמך ואל תשתף אותו עם אף אחד.</p>
+    <h3>במכשיר הזה: צור קוד</h3>
+    <p class="sub">לחץ על הכפתור, העתק את הקוד, ושלח אותו לעצמך (למשל בוואטסאפ לעצמך) או הדבק אותו במכשיר השני שלך.</p>
+    <div class="syncrow"><button type="button" class="primary" id="syncMake">צור קוד סנכרון</button></div>
+    <div id="syncOutWrap" style="display:none">
+      <textarea id="syncOut" readonly aria-label="קוד הסנכרון האישי שלך"></textarea>
+      <p class="syncmeta" id="syncOutMeta"></p>
+      <div class="syncrow">
+        <button type="button" id="syncCopy">העתק את הקוד</button>
+        <button type="button" id="syncShare">שתף לעצמי</button>
+      </div>
+    </div>
+    <h3>במכשיר השני: הדבק קוד</h3>
+    <p class="sub">הדבק כאן קוד שיצרת במכשיר אחר שלך. קודם נבדוק אותו ונראה לך מה יש בו — שום דבר לא יוחלף לפני שתאשר.</p>
+    <textarea id="syncIn" aria-label="הדבק קוד סנכרון" placeholder="הדבק כאן את קוד הסנכרון…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <div class="syncrow"><button type="button" id="syncCheck">בדוק את הקוד</button></div>
+    <div id="syncPreview" aria-live="polite"></div>
+    <p class="syncmeta">הסנכרון מעביר את התיק כמו שהוא עכשיו. אם תשנה משהו במכשיר השני ותרצה להחזיר לכאן, צור שם קוד חדש והדבק אותו כאן.</p>
+  </details>
+
 </section>
 
 
@@ -680,7 +716,7 @@ footer{font-size:12.5px;line-height:1.7;padding:0 8px}
   <div id="pieBody"></div>
 </section>
 
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ז</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ח</footer>
 </div>
 <div class="toast" id="toast"><div id="toastText"></div></div>
 
@@ -2084,7 +2120,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבתחתית הדף כתוב "גרסה 20.12ז" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבתחתית הדף כתוב "גרסה 20.12ח" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -2299,7 +2335,7 @@ window.addEventListener("storage", function(e){
 });
 
 
-/* ===== Investment planner 20.12ז: one clear plan, portfolio-aware ===== */
+/* ===== Investment planner 20.12ח: one clear plan, portfolio-aware ===== */
 var PLANNER_STYLES = {
   safe:{label:"בטוח ויציב", small:"בעיקר קרנות רחבות", capStock:15,
     desc:"רוב הכסף בקרנות רחבות שמפזרות סיכון על מאות חברות, ומניה בודדת אחת יציבה בחלק קטן. מתאים למי שרוצה לישון בשקט.",
@@ -2531,6 +2567,182 @@ document.body.addEventListener("input", function(e){
 });
 var _renderBeforePlanner = render;
 render = function(){ _renderBeforePlanner(); renderPlanner(); };
+
+
+
+/* ===== Device sync 20.12ח: personal code carries the portfolio, no server =====
+   Each person creates their own code on their own device; the code itself
+   contains the portfolio (base64url JSON + checksum), so it must stay private.
+   Import validates fully and asks before replacing anything. */
+var pendingSync = null;
+function syncChecksum(str){
+  var h = 0x811c9dc5;
+  for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ("0000000"+h.toString(16)).slice(-8);
+}
+function syncB64Enc(str){
+  return btoa(unescape(encodeURIComponent(str)))
+    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function syncB64Dec(b64){
+  var s = b64.replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length % 4) s += "=";
+  return decodeURIComponent(escape(atob(s)));
+}
+function syncRandomId(){
+  try{
+    var a = new Uint8Array(9);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function(b){
+      return ("0"+b.toString(16)).slice(-2); }).join("");
+  }catch(e){
+    return Math.random().toString(16).slice(2,10) + Date.now().toString(16);
+  }
+}
+function syncMakeCode(){
+  var payload = {
+    v:1, page:(IS_NIR ? "nir" : "friend"), id:syncRandomId(), t:Date.now(),
+    pf:state.portfolio.map(function(x){
+      return [x.s, x.amt||0, x.qty||0, x.cur, x.est?1:0,
+              (x.investedUsd==null ? null : x.investedUsd)]; }),
+    custom:state.custom, budget:state.budget,
+    plan:state.plan.map(function(x){ return [x.s, x.w]; }),
+    done:state.done,
+    planner:{amount:plannerState.amount, style:plannerState.style,
+             done:plannerState.done, doneKey:plannerState.doneKey}
+  };
+  var json = JSON.stringify(payload);
+  return "SYNC1." + syncB64Enc(json) + "." + syncChecksum(json);
+}
+function syncParseCode(raw){
+  var code = String(raw||"").replace(/\s+/g,"");
+  var m = /^SYNC1\.([A-Za-z0-9_-]+)\.([0-9a-f]{8})$/.exec(code);
+  if(!m) throw new Error("format");
+  var json;
+  try{ json = syncB64Dec(m[1]); }catch(e){ throw new Error("decode"); }
+  if(syncChecksum(json) !== m[2]) throw new Error("checksum");
+  var p;
+  try{ p = JSON.parse(json); }catch(e){ throw new Error("json"); }
+  if(!p || typeof p!=="object" || Array.isArray(p) || p.v!==1) throw new Error("version");
+  if(p.page!=="friend" && p.page!=="nir") throw new Error("page");
+  if(!Array.isArray(p.pf) || p.pf.length>200) throw new Error("portfolio");
+  var portfolio = p.pf.map(function(x){
+    if(!Array.isArray(x) || x.length<3) throw new Error("holding");
+    var s = String(x[0]||"").trim().toUpperCase();
+    var amt = Number(x[1]), qty = Number(x[2]);
+    var inv = (x[5]==null ? null : Number(x[5]));
+    if(!SYM_RE.test(s)) throw new Error("symbol");
+    if(!isFinite(amt) || amt<0 || amt>1e12) throw new Error("amt");
+    if(!isFinite(qty) || qty<0 || qty>1e9) throw new Error("qty");
+    if(inv!=null && (!isFinite(inv) || inv<0 || inv>1e12)) throw new Error("invested");
+    return {s:s, amt:amt, qty:qty,
+            cur:(x[3]==="$"||x[3]==="₪") ? x[3] : "₪",
+            est:!!x[4], investedUsd:(inv>0 ? inv : null)};
+  });
+  var plan = [];
+  if(p.plan!=null){
+    if(!Array.isArray(p.plan) || p.plan.length>100) throw new Error("plan");
+    plan = p.plan.map(function(x){
+      if(!Array.isArray(x)) throw new Error("planitem");
+      var s = String(x[0]||"").trim().toUpperCase(), w = Number(x[1]);
+      if(!SYM_RE.test(s) || !isFinite(w) || w<=0 || w>1000) throw new Error("planitem");
+      return {s:s, w:w};
+    });
+  }
+  var clean = sanitizeState({portfolio:portfolio, custom:p.custom,
+    budget:p.budget, plan:plan, done:p.done, lastBuy:null, lastSell:null}, IS_NIR);
+  if(clean.portfolio.length !== portfolio.length) throw new Error("duplicate");
+  var planner = {amount:1000, style:"balanced", done:{}, doneKey:""};
+  if(p.planner && typeof p.planner==="object" && !Array.isArray(p.planner)){
+    var a = Number(p.planner.amount);
+    if(isFinite(a) && a>=100 && a<=1000000) planner.amount = Math.round(a);
+    if(PLANNER_STYLES[p.planner.style]) planner.style = p.planner.style;
+    if(p.planner.done && typeof p.planner.done==="object" && !Array.isArray(p.planner.done)){
+      Object.keys(p.planner.done).forEach(function(k){
+        if(SYM_RE.test(k) && Number(p.planner.done[k])>0) planner.done[k] = Number(p.planner.done[k]);
+      });
+    }
+    planner.doneKey = String(p.planner.doneKey||"").slice(0,80);
+  }
+  return {payload:p, state:clean, planner:planner};
+}
+(function(){
+  var makeBtn = document.getElementById("syncMake");
+  if(!makeBtn) return;
+  var outWrap = document.getElementById("syncOutWrap"),
+      out = document.getElementById("syncOut"),
+      outMeta = document.getElementById("syncOutMeta"),
+      inBox = document.getElementById("syncIn"),
+      preview = document.getElementById("syncPreview");
+  makeBtn.addEventListener("click", function(){
+    var code = syncMakeCode();
+    out.value = code;
+    outWrap.style.display = "";
+    outMeta.textContent = "הקוד באורך " + fmt(code.length,0) +
+      " תווים — הוא ארוך כי הוא מכיל את כל התיק שלך. לא צריך להקליד אותו: העתק והדבק, או שלח אותו לעצמך בוואטסאפ ופתח במכשיר השני. אל תשלח אותו לאף אחד אחר.";
+    out.focus(); out.select();
+    toast("קוד הסנכרון האישי שלך מוכן");
+  });
+  document.getElementById("syncCopy").addEventListener("click", function(){
+    if(out.value) copyText(out.value, "הקוד הועתק — הדבק אותו במכשיר השני שלך");
+  });
+  document.getElementById("syncShare").addEventListener("click", function(){
+    if(!out.value) return;
+    if(navigator.share){
+      navigator.share({title:"קוד סנכרון אישי", text:out.value}).catch(function(){});
+    } else {
+      copyText(out.value, "הקוד הועתק — שלח אותו לעצמך ופתח במכשיר השני");
+    }
+  });
+  document.getElementById("syncCheck").addEventListener("click", function(){
+    pendingSync = null;
+    var parsed;
+    try{ parsed = syncParseCode(inBox.value); }
+    catch(e){
+      preview.innerHTML = '<div class="syncerr">הקוד לא תקין או חסר חלק ממנו, ולא שינינו כלום בתיק. ודא שהעתקת את כל הקוד מההתחלה ועד הסוף, ונסה שוב.</div>';
+      return;
+    }
+    pendingSync = parsed;
+    var p = parsed.payload, pf = parsed.state.portfolio;
+    var when = "";
+    try{ when = new Date(Number(p.t)).toLocaleString("he-IL",
+      {day:"numeric", month:"numeric", year:"numeric", hour:"2-digit", minute:"2-digit"}); }catch(e){}
+    var fromPage = (p.page==="nir") ? "הדף האישי" : "דף החבר";
+    var mismatch = (p.page !== (IS_NIR ? "nir" : "friend"));
+    var syms = pf.map(function(x){ return esc(x.s); }).join(", ") || "אין מניות";
+    preview.innerHTML = '<div class="syncpreview">' +
+      '<b>מצאנו קוד תקין</b> מ' + fromPage + (when ? " · נוצר ב־" + esc(when) : "") + '<br>' +
+      'בתיק שבקוד יש ' + fmt(pf.length,0) + ' מניות: ' + syms +
+      '<div class="syncwarn">' +
+        (mismatch ? 'שים לב: הקוד נוצר ב' + fromPage + ', ואתה מדביק אותו בדף אחר. ' : '') +
+        'אישור יחליף את התיק שיש במכשיר הזה עכשיו בתיק שבקוד. אם זה לא התיק שלך — בטל ואל תאשר.' +
+      '</div>' +
+      '<div class="syncrow">' +
+        '<button type="button" class="primary" id="syncConfirm">כן, החלף את התיק במכשיר הזה</button>' +
+        '<button type="button" id="syncCancel">ביטול</button>' +
+      '</div></div>';
+  });
+  preview.addEventListener("click", function(e){
+    var id = e.target && e.target.id;
+    if(id==="syncCancel"){
+      pendingSync = null;
+      preview.innerHTML = '<div class="syncok">בוטל — התיק במכשיר הזה לא השתנה.</div>';
+    } else if(id==="syncConfirm" && pendingSync){
+      state = pendingSync.state;
+      plannerState = pendingSync.planner;
+      pendingSync = null;
+      pfOpen = null;
+      buyForm = {sym:null, amt:0, ctx:null};
+      sellForm = {sym:null, amt:0, confirmFull:false};
+      save(); plannerSave(); render();
+      inBox.value = "";
+      preview.innerHTML = '<div class="syncok">התיק סונכרן למכשיר הזה. מעכשיו שני המכשירים שלך רואים את אותו תיק — עד השינוי הבא, שאחריו יוצרים קוד חדש.</div>';
+      toast("התיק סונכרן למכשיר הזה");
+      var card = document.getElementById("myPortfolioCard");
+      if(card) card.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  });
+})();
 
 
 render();
