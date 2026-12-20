@@ -1079,6 +1079,35 @@ html[data-theme="light"] .earn.soon{color:#b45309}
 html[data-theme="light"] .searchhit{background:#f8f5fe;border-color:#e2d9f2;color:#1d1233}
 html[data-theme="light"] .searchdid{color:#067647}
 html[data-theme="light"] .stocksearch input{border-color:rgba(10,125,66,.55)}
+
+/* ===== Search UI fix 20.12ע: in-flow list, max 5, keyboard-safe ===== */
+:root{--vvh:100dvh}
+.stocksearch{position:static;scroll-margin-top:12px;min-width:0}
+.stocksearch input{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.searchresults{margin-top:8px;display:grid;gap:7px;max-height:min(340px,calc(var(--vvh)*.44));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1px;scrollbar-width:thin}
+.searchresults:empty{display:none}
+.searchhit{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;max-width:100%;box-sizing:border-box;text-align:right;height:62px;min-height:62px;padding:8px 10px;border-radius:14px;overflow:hidden}
+.searchhit .logo.sm{width:40px;height:40px;font-size:12px}
+.searchhit .s-main{flex:none;min-width:0;overflow:hidden}
+.searchhit .s-line{display:flex;align-items:baseline;gap:6px;min-width:0;white-space:nowrap;overflow:hidden}
+.searchhit .s-sym{font-weight:900;font-size:16px;flex:none;direction:ltr;unicode-bidi:isolate}
+.searchhit .s-name{display:inline;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.searchhit .s-status{display:block;color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchhit .s-status.already{color:#2ee66b;font-weight:700}
+.searchhit .s-meta{text-align:left;font-size:12.5px;white-space:nowrap;line-height:1.4;min-width:74px;max-width:96px;overflow:hidden;text-overflow:ellipsis;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.searchhit .s-meta b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchhit .s-meta .s-up{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchdid{margin-top:2px}
+.bottomnav{transition:transform .18s ease,opacity .18s ease}
+body.kb-open .bottomnav{transform:translateY(115%);opacity:0;pointer-events:none}
+body.kb-open{padding-bottom:12px}
+html[data-theme="light"] .searchhit .s-status.already{color:#067647}
+@media(max-width:360px){
+  .searchhit{grid-template-columns:36px minmax(0,1fr) auto;gap:8px;padding:8px;height:60px;min-height:60px}
+  .searchhit .logo.sm{width:36px;height:36px}
+  .searchhit .s-meta{min-width:66px;max-width:84px;font-size:12px}
+  .searchhit .s-sym{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -1115,7 +1144,7 @@ html[data-theme="light"] .stocksearch input{border-color:rgba(10,125,66,.55)}
   <div id="pfPending"></div>
   <details class="morebox manualbox"><summary>הוספה ידנית של מניות</summary>
   <div class="addgrid" style="margin-top:10px">
-    <div class="stocksearch" data-search="pf"><label for="pfSearch">חפש מניה להוספה לתיק</label><input type="text" class="stocksearch-input" id="pfSearch" autocomplete="off" autocapitalize="characters" aria-label="חפש מניה להוספה לתיק" placeholder="הקלד סמל או שם — למשל WMT, וולמארט, אנבידיה"><div class="searchresults" aria-live="polite"></div></div>
+    <div class="stocksearch" data-search="pf"><label for="pfSearch">חפש מניה להוספה לתיק</label><input type="text" class="stocksearch-input" id="pfSearch" autocomplete="off" autocapitalize="characters" aria-label="חפש מניה להוספה לתיק" placeholder="סמל או שם — WMT / וולמארט"><div class="searchresults" aria-live="polite"></div></div>
     <input type="number" id="pfQty" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="כמות נוכחית בתיק" placeholder="כמות נוכחית בתיק (אופציונלי)">
     <input type="number" id="pfAmt" min="0" max="1000000000000" step="10" inputmode="decimal" aria-label="שווי ידני בשקלים" placeholder="או שווי ידני בשקלים (אופציונלי)">
     <p class="searchhint">אפשר למלא קודם כמות או שווי, ואז ללחוץ על המניה בהצעות — היא תתווסף מיד.</p>
@@ -1139,7 +1168,7 @@ html[data-theme="light"] .stocksearch input{border-color:rgba(10,125,66,.55)}
     <p class="sub">שים סכום, בחר סגנון — ותקבל תוכנית אחת ברורה: איפה לשים, כמה בשקלים ובדולרים, וכמה מניות זה יוצא.</p>
   </div>
   <div class="planner-body" id="plannerBody"></div>
-  <div style="padding:0 14px 14px"><div class="stocksearch" data-search="planner"><label for="plannerSearch">רוצה מניה אחרת? חפש והוסף לתוכנית החודשית</label><input type="text" class="stocksearch-input" id="plannerSearch" autocomplete="off" autocapitalize="characters" aria-label="רוצה מניה אחרת? חפש והוסף לתוכנית החודשית" placeholder="הקלד סמל או שם — למשל WMT, וולמארט"><div class="searchresults" aria-live="polite"></div></div></div>
+  <div style="padding:0 14px 14px"><div class="stocksearch" data-search="planner"><label for="plannerSearch">רוצה מניה אחרת? חפש והוסף לתוכנית החודשית</label><input type="text" class="stocksearch-input" id="plannerSearch" autocomplete="off" autocapitalize="characters" aria-label="רוצה מניה אחרת? חפש והוסף לתוכנית החודשית" placeholder="סמל או שם — WMT / וולמארט"><div class="searchresults" aria-live="polite"></div></div></div>
 </section>
 
 <div id="monthlyWrap" style="display:none">
@@ -1179,7 +1208,7 @@ html[data-theme="light"] .stocksearch input{border-color:rgba(10,125,66,.55)}
 <section class="card">
   <details class="morebox" style="margin-top:0;border:none;padding:0;background:none"><summary style="font-size:17px">יש לך מניות אחרות? שנה את התוכנית</summary>
   <p class="sub">חפש מניה לפי סמל או שם — ההצעות יופיעו מיד. המחיר החי, יעד האנליסטים וצפי העלייה יופיעו מיד, והסכומים יתאזנו אוטומטית ל־100%.</p>
-  <div class="stocksearch" data-search="plan"><label for="planSearch">חפש מניה להוספה לתוכנית</label><input type="text" class="stocksearch-input" id="planSearch" autocomplete="off" autocapitalize="characters" aria-label="חפש מניה להוספה לתוכנית" placeholder="הקלד סמל או שם — למשל WLMT, וולמארט, אפל"><div class="searchresults" aria-live="polite"></div></div>
+  <div class="stocksearch" data-search="plan"><label for="planSearch">חפש מניה להוספה לתוכנית</label><input type="text" class="stocksearch-input" id="planSearch" autocomplete="off" autocapitalize="characters" aria-label="חפש מניה להוספה לתוכנית" placeholder="סמל או שם — WMT / וולמארט"><div class="searchresults" aria-live="polite"></div></div>
   <p class="searchhint">ההצעות מופיעות מיד מתחת לשדה. לחיצה על מניה מוסיפה אותה לתוכנית עם מחיר חי וצפי אנליסטים.</p>
   <p class="sub" id="addMsg" style="margin-top:10px"></p>
   </details>
@@ -1263,7 +1292,7 @@ html[data-theme="light"] .stocksearch input{border-color:rgba(10,125,66,.55)}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ס</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ע</footer>
 </div>
 
 </div>
@@ -2748,7 +2777,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12ס" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12ע" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -3012,20 +3041,23 @@ function searchStocks(q){
     if(score) scored.push({c:c, score:score, fuzzy:fuzzy});
   });
   scored.sort(function(a,b){ return b.score-a.score || a.c.s.localeCompare(b.c.s); });
-  return scored.slice(0,7);
+  return scored.slice(0,5);
 }
-var SEARCH_POPULAR = ["VOO","NVDA","MSFT","AAPL","WMT","QQQM"];
+var SEARCH_POPULAR = ["VOO","NVDA","MSFT","AAPL","WMT"];
 function searchHitHtml(c, ctx, note){
   var q = quotes[c.s]||{}, u = upside(c.s);
   var price = q.price || c.p;
   var already = ctx==="pf" ? state.portfolio.some(function(p){return p.s===c.s;})
               : state.plan.some(function(p){return p.s===c.s;});
-  var metaLine = already ? (ctx==="pf" ? "כבר בתיק שלך" : "כבר בתוכנית")
-    : (u!=null ? "צפי אנליסטים "+fmtPct(u) : (c.t ? "יעד "+fmtUsd(c.t) : "לחץ להוספה"));
+  var status = already ? (ctx==="pf" ? "כבר בתיק שלך" : "כבר בתוכנית")
+    : (note ? note+" · לחץ להוספה" : "לחץ להוספה");
+  var upLine = u!=null ? "צפי "+fmtPct(u) : (c.t ? "יעד "+fmtUsd(c.t) : "");
   return '<button type="button" class="searchhit" data-searchadd="'+esc(c.s)+'" data-searchctx="'+ctx+'" aria-label="הוסף את '+esc(c.s)+' '+esc(c.n)+'">'+
     logoHtml(c.s,true)+
-    '<span class="s-main"><span class="s-sym">'+esc(c.s)+'</span><span class="s-name">'+esc(c.n)+(note?' · '+esc(note):'')+'</span></span>'+
-    '<span class="s-meta"><b>'+(price?fmtUsd(price):"מחיר חי…")+'</b><span class="'+(u!=null?(u>=0?"up":"down"):"")+'">'+esc(metaLine)+'</span></span></button>';
+    '<span class="s-main"><span class="s-line"><span class="s-sym">'+esc(c.s)+'</span><span class="s-name">'+esc(c.n)+'</span></span>'+
+    '<span class="s-status'+(already?" already":"")+'">'+esc(status)+'</span></span>'+
+    '<span class="s-meta"><b class="s-price">'+(price?fmtUsd(price):"מחיר חי…")+'</b>'+
+    '<span class="s-up '+(u!=null?(u>=0?"up":"down"):"")+'">'+esc(upLine)+'</span></span></button>';
 }
 function renderSearchResults(box){
   if(!box) return;
@@ -3047,17 +3079,30 @@ function renderSearchResults(box){
   var fuzzyTop = hits.length && hits[0].fuzzy && !exact;
   if(fuzzyTop)
     html += '<div class="searchdid">התכוונת ל־'+esc(hits[0].c.s)+' '+esc(hits[0].c.n)+'?</div>';
-  html += hits.map(function(h){ return searchHitHtml(h.c, ctx, h.fuzzy?"הצעה קרובה":""); }).join("");
-  if(!exact && SYM_RE.test(uq) && uq.length>=2 && /^[A-Z]/.test(uq)){
+  var seen = {}, uniq = [];
+  hits.forEach(function(h){ if(!seen[h.c.s]){ seen[h.c.s]=1; uniq.push(h); } });
+  var freeSym = (!exact && SYM_RE.test(uq) && uq.length>=2 && /^[A-Z]/.test(uq) && !seen[uq]);
+  uniq = uniq.slice(0, freeSym ? 4 : 5);
+  html += uniq.map(function(h){ return searchHitHtml(h.c, ctx, h.fuzzy?"הצעה קרובה":""); }).join("");
+  if(freeSym){
     html += searchHitHtml({s:uq, n:"סימול חופשי — נבדוק מחיר חי", p:null, t:null}, ctx, "לא בקטלוג");
   }
   if(!html) html = '<div class="searchhint">לא מצאנו מניה כזו. נסה סמל באנגלית, למשל WMT, או שם כמו וולמארט / אנבידיה / אפל.</div>';
   out.innerHTML = html;
 }
 function refreshSearchResults(){
-  document.querySelectorAll(".stocksearch").forEach(function(box){
-    var input = box.querySelector(".stocksearch-input");
-    if(input && input.value.trim()) renderSearchResults(box);
+  /* price refresh updates numbers in place only: no re-render, no flicker, no focus theft */
+  document.querySelectorAll(".searchhit[data-searchadd]").forEach(function(hit){
+    var sym = hit.getAttribute("data-searchadd");
+    var c = meta(sym), q = quotes[sym]||{}, u = upside(sym);
+    var price = q.price || (c && c.p);
+    var pb = hit.querySelector(".s-price");
+    if(pb && price && pb.textContent !== fmtUsd(price)) pb.textContent = fmtUsd(price);
+    var ub = hit.querySelector(".s-up");
+    if(ub){
+      var txt = u!=null ? "צפי "+fmtPct(u) : (c && c.t ? "יעד "+fmtUsd(c.t) : "");
+      if(ub.textContent !== txt){ ub.textContent = txt; ub.className = "s-up "+(u!=null?(u>=0?"up":"down"):""); }
+    }
   });
 }
 function searchAdd(sym, ctx, box){
@@ -3091,16 +3136,39 @@ document.body.addEventListener("input", function(e){
   if(e.target.classList && e.target.classList.contains("stocksearch-input")){
     var box = e.target.closest(".stocksearch");
     renderSearchResults(box);
-    if(box) box.scrollIntoView({block:"nearest"});
   }
 });
 document.body.addEventListener("focusin", function(e){
   if(e.target.classList && e.target.classList.contains("stocksearch-input")){
     var box = e.target.closest(".stocksearch");
+    document.body.classList.add("kb-open");
     renderSearchResults(box);
-    setTimeout(function(){ if(box) box.scrollIntoView({block:"start"}); }, 250);
+    setTimeout(function(){
+      if(document.activeElement===e.target)
+        e.target.scrollIntoView({block:"start", behavior:"smooth"});
+    }, 300);
   }
 });
+document.body.addEventListener("focusout", function(e){
+  if(e.target.classList && e.target.classList.contains("stocksearch-input")){
+    var box = e.target.closest(".stocksearch");
+    var next = e.relatedTarget;
+    if(next && box && box.contains(next)) return; /* tapping a suggestion */
+    setTimeout(function(){
+      var ae = document.activeElement;
+      if(ae && ae.classList && ae.classList.contains("stocksearch-input")) return;
+      document.body.classList.remove("kb-open");
+      if(box){ var out = box.querySelector(".searchresults"); if(out) out.innerHTML = ""; }
+    }, 180);
+  }
+});
+if(window.visualViewport){
+  var vvSync = function(){
+    document.documentElement.style.setProperty("--vvh", window.visualViewport.height+"px");
+  };
+  window.visualViewport.addEventListener("resize", vvSync);
+  vvSync();
+}
 document.body.addEventListener("click", function(e){
   var hit = e.target.closest ? e.target.closest("[data-searchadd]") : null;
   if(hit) searchAdd(hit.getAttribute("data-searchadd"), hit.getAttribute("data-searchctx"), hit.closest(".stocksearch"));
