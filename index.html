@@ -1080,7 +1080,7 @@ html[data-theme="light"] .searchhit{background:#f8f5fe;border-color:#e2d9f2;colo
 html[data-theme="light"] .searchdid{color:#067647}
 html[data-theme="light"] .stocksearch input{border-color:rgba(10,125,66,.55)}
 
-/* ===== Search UI fix 20.12ע: in-flow list, max 5, keyboard-safe ===== */
+/* ===== Search UI fix 20.12פ: in-flow list, max 5, keyboard-safe ===== */
 :root{--vvh:100dvh}
 .stocksearch{position:static;scroll-margin-top:12px;min-width:0}
 .stocksearch input{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
@@ -1107,6 +1107,43 @@ html[data-theme="light"] .searchhit .s-status.already{color:#067647}
   .searchhit .logo.sm{width:36px;height:36px}
   .searchhit .s-meta{min-width:66px;max-width:84px;font-size:12px}
   .searchhit .s-sym{font-size:15px}
+}
+
+/* ===== Analysts tap-to-details + compact rows 20.12פ ===== */
+#analystsCard .sub{margin-bottom:8px}
+.top5{display:grid;gap:7px}
+.top5 .t.anrow{display:grid;grid-template-columns:42px minmax(0,1fr) auto 18px;grid-template-areas:"logo main up chev";align-items:center;gap:10px;padding:9px 12px;min-height:64px;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top5 .t.anrow:active{transform:scale(.995)}
+.top5 .t.anrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.anrow .logo{grid-area:logo;width:42px;height:42px}
+.anrow .an-main{grid-area:main;min-width:0}
+.anrow .an-line{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden}
+.anrow .an-sym{font-size:17px;font-weight:900;direction:ltr;unicode-bidi:isolate}
+.anrow .an-badge{font-size:10.5px;font-weight:800;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:1px 7px;white-space:nowrap}
+html[data-theme="light"] .anrow .an-badge{color:#067647}
+.anrow .an-sub{display:block;margin-top:2px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anrow .an-up{grid-area:up;text-align:left;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.anrow .an-up .big{display:block;font-size:19px;font-weight:900;line-height:1.1}
+.anrow .an-up small{display:block;font-size:10.5px;color:var(--muted);direction:rtl;text-align:left}
+.anrow .an-chev{grid-area:chev;font-size:22px;color:var(--muted);text-align:center}
+.an-hero{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.an-hero .logo{width:54px;height:54px;font-size:17px}
+.an-hero-main{flex:1;min-width:0}
+.an-hero-sym{display:block;font-size:24px;font-weight:900;line-height:1.15;direction:ltr;unicode-bidi:isolate;text-align:right}
+.an-hero-name{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-hero-up{text-align:left;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.an-hero-up .big{display:block;font-size:30px;font-weight:900;line-height:1.05}
+.an-hero-up small{display:block;font-size:11px;color:var(--muted);direction:rtl;text-align:left;margin-top:2px}
+.an-say{border:1px solid var(--line);background:rgba(127,90,240,.14);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.65;margin:0 0 12px}
+.sheet .an-actions2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sheet .an-actions2 button{min-height:50px;font-size:14.5px;padding-inline:8px}
+.sheet .an-actions2 .primary{grid-column:1/-1}
+.an-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px}
+@media(max-width:360px){
+  .top5 .t.anrow{grid-template-columns:38px minmax(0,1fr) auto 14px;gap:8px;padding:8px 10px;min-height:60px}
+  .anrow .logo{width:38px;height:38px}
+  .anrow .an-up .big{font-size:17px}
+  .an-hero-up .big{font-size:25px}
 }
 </style>
 </head>
@@ -1220,7 +1257,7 @@ html[data-theme="light"] .searchhit .s-status.already{color:#067647}
 <div class="screen" id="screen-analysts">
 <section class="card" id="analystsCard">
   <h2>הכי כדאי עכשיו</h2>
-  <p class="sub">צפי העלייה הגבוה ביותר ליעד האנליסטים הממוצע.*</p>
+  <p class="sub">לחץ על מניה כדי לראות מה האנליסטים אומרים. הצפי הגבוה ביותר ליעד הממוצע.*</p>
   <div class="top5" id="top5"></div>
 </section>
 
@@ -1292,7 +1329,7 @@ html[data-theme="light"] .searchhit .s-status.already{color:#067647}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ע</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12פ</footer>
 </div>
 
 </div>
@@ -1877,12 +1914,17 @@ function render(){
     .sort(function(a,b){ return b.u-a.u; }).slice(0,5);
   document.getElementById("top5").innerHTML = ranked.map(function(x){
     var inPf = state.portfolio.some(function(p){return p.s===x.s;});
-    return '<div class="t"><div class="an-main">'+logoHtml(x.s,true)+' <b>'+esc(x.s)+'</b> <span class="earn">'+earningsLine(x.s).replace(/<[^>]+>/g,"")+'</span><span class="name">'+esc(x.n)+'</span></div>'+
-      '<span class="big '+(x.u>=0?'up':'down')+'">'+fmtPct(x.u)+'</span>'+
-      '<div class="an-actions">'+
-      (inPf ? '<span class="pct">בתיק שלך</span>' : '<button type="button" class="small" data-pfadd="'+x.s+'" aria-label="הוסף את '+x.s+'">הוסף לתיק</button>')+
-      '<button type="button" class="small bought" data-bought="'+x.s+'" data-amt="500" data-ctx="top" aria-label="הוספתי כסף ל'+x.s+'">הוספתי ₪</button>'+
-      '</div></div>';
+    var inPlan = state.plan.some(function(p){return p.s===x.s;});
+    var e = earningsInfo(x.s);
+    var ed = "";
+    if(e && EARNINGS[x.s]){ var dp = EARNINGS[x.s].split("-"); ed = " · דוח "+Number(dp[2])+"."+Number(dp[1]); }
+    var badge = inPf ? '<span class="an-badge">בתיק שלך</span>' : (inPlan ? '<span class="an-badge">בתוכנית</span>' : '');
+    return '<div class="t anrow" data-analyst="'+x.s+'" role="button" tabindex="0" aria-label="'+esc(x.s)+' '+esc(x.n)+' — לחץ לפרטי אנליסטים">'+
+      logoHtml(x.s)+
+      '<span class="an-main"><span class="an-line"><b class="an-sym">'+esc(x.s)+'</b>'+badge+'</span>'+
+      '<span class="an-sub">'+esc(x.n)+ed+'</span></span>'+
+      '<span class="an-up"><span class="big '+(x.u>=0?'up':'down')+'">'+fmtPct(x.u)+'</span><small>צפי אנליסטים</small></span>'+
+      '<span class="an-chev" aria-hidden="true">‹</span></div>';
   }).join("");
   var sel = document.getElementById("catalog");
   if(sel){
@@ -2777,7 +2819,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12ע" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12פ" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -2859,7 +2901,7 @@ document.body.addEventListener("change", function(e){
   }
 });
 document.body.addEventListener("click", function(e){
-  var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
+  var el = e.target.closest ? e.target.closest("[data-analyst],[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
   var d = el ? el.dataset : {};
   if(d.pfremove){
     state.portfolio = state.portfolio.filter(function(x){return x.s!==d.pfremove;});
@@ -2890,11 +2932,12 @@ document.getElementById("refreshBtn").addEventListener("click", function(){
   scheduleNext(REFRESH_MS); fetchQuotes(true); toast("מרענן מחירים…");
 });
 document.body.addEventListener("click", function(e){
-  var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
+  var el = e.target.closest ? e.target.closest("[data-analyst],[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
   var d = el ? el.dataset : {};
+  if(d.analyst){ sheetMode="analyst"; analystSym=d.analyst; pfOpen=d.analyst; planOpen=null; render(); }
   if(d.tile){ if(sheetMode==="pf" && pfOpen===d.tile){ closeSheet(); } else { sheetMode="pf"; pfOpen=d.tile; planOpen=null; renderPortfolio(); } }
   if(d.plantile){ if(sheetMode==="plan" && planOpen===d.plantile){ closeSheet(); } else { sheetMode="plan"; planOpen=d.plantile; pfOpen=d.plantile; render(); } }
-  if(d.bought){ sellForm={sym:null,amt:0,confirmFull:false}; buyForm = {sym:d.bought, amt:Number(d.amt)||500, qty:"", mode:"amt", ctx:d.ctx||'pf'}; pfOpen=d.bought; sheetMode = (d.ctx==="plan" ? "plan" : "pf"); if(typeof planOpen!=="undefined") planOpen=d.bought; if(typeof render==="function") render(); else renderPortfolio(); var bi=document.getElementById("buyAmt"); if(bi){ bi.focus({preventScroll:true}); bi.select(); } }
+  if(d.bought){ sellForm={sym:null,amt:0,confirmFull:false}; buyForm = {sym:d.bought, amt:Number(d.amt)||500, qty:"", mode:"amt", ctx:d.ctx||'pf'}; pfOpen=d.bought; sheetMode = (d.ctx==="plan" ? "plan" : (d.ctx==="top" ? "analyst" : "pf")); if(d.ctx==="top") analystSym=d.bought; if(typeof planOpen!=="undefined") planOpen=d.bought; if(typeof render==="function") render(); else renderPortfolio(); var bi=document.getElementById("buyAmt"); if(bi){ bi.focus({preventScroll:true}); bi.select(); } }
   if(d.buymode) switchFormMode("buy", d.buymode);
   if(d.sellmode) switchFormMode("sell", d.sellmode);
   if(d.buyquick){ var qi=document.getElementById("buyAmt"); if(qi){ qi.value=d.buyquick; if(buyForm.mode==="qty") buyForm.qty=d.buyquick; else buyForm.amt=d.buyquick; updateConv("buy"); qi.focus(); qi.select(); } }
@@ -2957,7 +3000,7 @@ document.getElementById("shareWa").addEventListener("click", function(){
 /* ---- Keyboard access ---- */
 document.body.addEventListener("keydown", function(e){
   var t = e.target;
-  if((e.key==="Enter" || e.key===" ") && t.dataset && (t.dataset.tile || t.dataset.plantile)){
+  if((e.key==="Enter" || e.key===" ") && t.dataset && (t.dataset.tile || t.dataset.plantile || t.dataset.analyst)){
     e.preventDefault(); t.click(); return;
   }
   if(e.key!=="Enter") return;
@@ -3665,6 +3708,52 @@ function planSheetDetailsHtml(sym){
       '<button type="button" class="small" data-remove="'+x.s+'">הסר מהתוכנית</button>'+
     '</div>'+buyBox(x.s,'plan');
 }
+var analystSym = null;
+function analystSay(sym){
+  var m = meta(sym), u = upside(sym);
+  if(!m.t) return isEtf(sym) ? "קרן מפוזרת — לאנליסטים אין יעד מחיר לקרן כזו, הפיזור הוא היתרון שלה."
+                              : "אין יעד אנליסטים בנתונים שלנו למניה הזו.";
+  if(u==null) return "יעד האנליסטים הממוצע הוא "+fmtUsd(m.t)+", אבל אין מחיר זמין כרגע כדי לחשב את הצפי.";
+  if(u>=20) return "האנליסטים אופטימיים: היעד הממוצע שלהם גבוה מהמחיר הנוכחי ב־"+fmt(u,1)+"%. צפי כזה גבוה מגיע בדרך כלל עם סיכון גבוה יותר, והוא לא הבטחה.";
+  if(u>=5) return "האנליסטים חיוביים בזהירות: היעד הממוצע שלהם גבוה מהמחיר הנוכחי ב־"+fmt(u,1)+"%.";
+  if(u>=-3) return "המחיר כבר קרוב ליעד האנליסטים הממוצע ("+fmtPct(u)+"), אז הצפי מכאן צנוע.";
+  return "המחיר גבוה מהיעד האנליסטים הממוצע ב־"+fmt(Math.abs(u),1)+"% — האנליסטים זהירים כאן.";
+}
+function analystSheetHtml(sym){
+  var m = meta(sym), q = quotes[sym] || {}, u = upside(sym);
+  var fromHigh = (q.hi52 && q.price) ? (q.price/q.hi52-1)*100 : null;
+  var held = state.portfolio.filter(function(p){return p.s===sym;})[0];
+  var inPlan = state.plan.some(function(p){return p.s===sym;});
+  var status = held ? "כבר בתיק שלך"+(pfValueUsd(held)>0 ? " · שווי "+fmtDual(pfValueUsd(held)) : "")
+             : (inPlan ? "בתוכנית החודשית שלך" : "עדיין לא בתיק ולא בתוכנית");
+  var rows =
+    '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtDual(q.price)+'</td></tr>'+
+    '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
+    (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtDual(m.t)+'</td></tr>'+
+           '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
+         : '<tr><td>יעד אנליסטים</td><td>'+(isEtf(sym)?'קרן — אין יעד':'אין נתון')+'</td></tr>')+
+    (fromHigh!=null ? '<tr><td>מרחק מהשיא השנתי</td><td>'+fmtPct(fromHigh)+'</td></tr>' : '')+
+    earningsRow(sym)+
+    '<tr><td>סקטור</td><td>'+esc(sectorOf(sym))+'</td></tr>'+
+    '<tr><td>אצלך</td><td>'+status+'</td></tr>'+
+    (u!=null ? '<tr><td>תרחיש פשוט*</td><td>אם תגיע ליעד, 500 ₪ יהיו כ־'+fmt(500*(1+u/100))+' ₪</td></tr>' : '')+
+    '<tr><td>המשמעות לתיק</td><td>'+recommendation(sym)+'</td></tr>';
+  return '<div class="an-hero">'+logoHtml(sym)+
+    '<span class="an-hero-main"><span class="an-hero-sym">'+esc(sym)+'</span>'+
+    '<span class="an-hero-name">'+esc(m.n)+' · '+esc(sectorOf(sym))+'</span></span>'+
+    (u!=null ? '<span class="an-hero-up"><span class="big '+(u>=0?'up':'down')+'">'+fmtPct(u)+'</span><small>צפי ליעד האנליסטים</small></span>' : '')+
+    '</div>'+
+    '<p class="an-say"><b>מה אומרים האנליסטים:</b> '+analystSay(sym)+'</p>'+
+    '<table class="data">'+rows+'</table>'+
+    '<div class="an-actions2">'+
+      (inPlan ? '<button type="button" disabled>כבר בתוכנית ✓</button>'
+              : '<button type="button" data-add="'+sym+'">הוסף לתוכנית</button>')+
+      '<button type="button" class="bought" data-bought="'+sym+'" data-amt="500" data-ctx="top">הוספתי כסף</button>'+
+      '<button type="button" class="primary" data-buy="'+sym+'">פתח בבלינק את '+sym+'</button>'+
+    '</div>'+
+    buyBox(sym, (buyForm.sym===sym && buyForm.ctx) ? buyForm.ctx : 'top')+
+    '<p class="an-note">*יעד האנליסטים הוא ממוצע של תחזיות, מתעדכן בימי שני. הצפי והתרחיש הם חישוב מהיעד — לא הבטחה לרווח, והמניה יכולה גם לרדת.</p>';
+}
 function sheetContent(){
   if(sheetMode==="why" && whySym && lastPlannerPlan){
     var wx = null;
@@ -3688,6 +3777,9 @@ function sheetContent(){
             : '<button type="button" class="plan-done-btn" data-plandone="'+esc(wx.s)+'" data-amt="'+wx.ils+'">בוצע — הוסף לתיק</button>')+
           '</div>'};
     }
+  }
+  if(sheetMode==="analyst" && analystSym){
+    return {title: "מה אומרים האנליסטים", html: analystSheetHtml(analystSym)};
   }
   if(sheetMode==="pie"){
     if(!lastPieDetailHtml) return null;
@@ -3735,7 +3827,7 @@ function renderSheet(){
   if(sh && prevScroll) sh.scrollTop = prevScroll;
 }
 function closeSheet(){
-  sheetMode = null; pfOpen = null; planOpen = null;
+  sheetMode = null; pfOpen = null; planOpen = null; analystSym = null;
   buyForm = {sym:null, amt:0, ctx:null};
   sellForm = {sym:null, amt:0, confirmFull:false};
   render();
