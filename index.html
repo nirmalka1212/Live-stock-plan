@@ -1080,7 +1080,7 @@ html[data-theme="light"] .searchhit{background:#f8f5fe;border-color:#e2d9f2;colo
 html[data-theme="light"] .searchdid{color:#067647}
 html[data-theme="light"] .stocksearch input{border-color:rgba(10,125,66,.55)}
 
-/* ===== Search UI fix 20.12פ: in-flow list, max 5, keyboard-safe ===== */
+/* ===== Search UI fix 20.12צ: in-flow list, max 5, keyboard-safe ===== */
 :root{--vvh:100dvh}
 .stocksearch{position:static;scroll-margin-top:12px;min-width:0}
 .stocksearch input{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
@@ -1109,7 +1109,7 @@ html[data-theme="light"] .searchhit .s-status.already{color:#067647}
   .searchhit .s-sym{font-size:15px}
 }
 
-/* ===== Analysts tap-to-details + compact rows 20.12פ ===== */
+/* ===== Analysts tap-to-details + compact rows 20.12צ ===== */
 #analystsCard .sub{margin-bottom:8px}
 .top5{display:grid;gap:7px}
 .top5 .t.anrow{display:grid;grid-template-columns:42px minmax(0,1fr) auto 18px;grid-template-areas:"logo main up chev";align-items:center;gap:10px;padding:9px 12px;min-height:64px;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -1145,6 +1145,34 @@ html[data-theme="light"] .anrow .an-badge{color:#067647}
   .anrow .an-up .big{font-size:17px}
   .an-hero-up .big{font-size:25px}
 }
+
+/* ===== Balance control 20.12צ: over / balanced / missing per holding ===== */
+.baltag{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;line-height:1.55;white-space:nowrap;border:1px solid transparent;max-width:100%}
+.baltag.over{background:rgba(255,77,109,.16);color:#ff8fa5;border-color:rgba(255,77,109,.45)}
+.baltag.ok{background:rgba(46,230,107,.13);color:#2ee66b;border-color:rgba(46,230,107,.4)}
+.baltag.missing{background:rgba(56,160,255,.15);color:#7cc4ff;border-color:rgba(56,160,255,.45)}
+.movecard .baltag{display:flex;justify-content:center;margin:5px 2px 0;font-size:10.5px;padding:1px 4px;overflow:hidden;text-overflow:ellipsis}
+.movecard{min-height:128px}
+.balsum{display:flex;flex-direction:column;gap:1px;border:1px solid rgba(255,255,255,.18);background:rgba(58,20,112,.55);border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.5}
+.balsum b{font-size:14px}
+.balsum .balact{color:var(--muted);font-size:12.5px}
+.piebody .balsum{max-width:460px;margin:8px auto 4px;text-align:right}
+.balbox{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14px;line-height:1.65;background:rgba(127,90,240,.12)}
+.balbox.over{border-color:rgba(255,77,109,.5)}
+.balbox.ok{border-color:rgba(46,230,107,.45)}
+.balbox.missing{border-color:rgba(56,160,255,.5)}
+.balbox .baltag{margin-inline-end:6px;font-size:12px}
+.pdmembers button{flex-wrap:wrap}
+.pdmembers .pmbal{flex-basis:100%;display:flex}
+.pielegend button{flex-wrap:wrap}
+.pielegend .plbal{flex-basis:100%;display:flex;padding-inline-start:21px}
+.piedetailbar{flex-wrap:wrap}
+html[data-theme="light"] .baltag.over{background:#fde8ec;color:#b3123f;border-color:#f3b8c6}
+html[data-theme="light"] .baltag.ok{background:#e2f6ea;color:#067647;border-color:#a9dfc0}
+html[data-theme="light"] .baltag.missing{background:#e3f0fe;color:#0b5cad;border-color:#aecdf3}
+html[data-theme="light"] .balsum{background:#f8f5fe;border-color:#e2d9f2;color:#1d1233}
+html[data-theme="light"] .balbox{background:#f8f5fe}
+@media(max-width:360px){.movecard{min-height:122px}.movecard .baltag{font-size:10px}}
 </style>
 </head>
 <body>
@@ -1329,7 +1357,7 @@ html[data-theme="light"] .anrow .an-badge{color:#067647}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12פ</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12צ</footer>
 </div>
 
 </div>
@@ -1574,7 +1602,7 @@ function pieStockDetail(x, total, color, backLabel){
              '<div class="pdrow"><span>'+plWord(plx.pl)+' מההכנסה</span><b class="'+plClass(plx.pl)+'">'+
                fmtDualSigned(plx.pl)+' ('+fmtPct(plx.pct)+')</b></div>' : '')+
       '<div class="pdrow"><span>סקטור</span><b>'+esc(sectorOf(x.s))+'</b></div>'+
-    '</div></div>';
+    '</div>'+balanceBoxHtml(x.s)+'</div>';
 }
 function pieGroupDetail(g, total){
   var pct = total>0 ? g.v/total*100 : 0;
@@ -1586,7 +1614,8 @@ function pieGroupDetail(g, total){
     return '<button type="button" data-piestock="'+esc(x.s)+'">'+
       '<span class="pmsym">'+esc(x.s)+'</span><span class="pmname">'+esc(x.name)+'</span>'+
       '<span class="pmamt">'+fmtDual(x.v)+'</span>'+
-      '<span class="pmpct">'+fmt(mp,mp<10?1:0)+'%</span></button>';
+      '<span class="pmpct">'+fmt(mp,mp<10?1:0)+'%</span>'+
+      '<span class="pmbal">'+balanceTagHtml(x.s,true)+'</span></button>';
   }).join("");
   return '<div class="piedetail" id="pieDetail">'+
     '<h3><i style="background:'+g.color+'"></i>'+esc(g.label)+'</h3>'+
@@ -1661,7 +1690,7 @@ function renderPie(){
     detailTitle = selStock.s+" — "+selStock.name;
     detailBar = '<button type="button" class="piedetailbar" data-piedetailopen="1">'+
       '<i style="background:'+(selGroup?selGroup.color:"#64748b")+'"></i><span>'+esc(selStock.s)+'</span>'+
-      '<span class="db-amt">'+fmtDual(selStock.v)+' · '+fmt(selStock.v/total*100,1)+'%</span>'+
+      '<span class="db-amt">'+fmtDual(selStock.v)+' · '+fmt(selStock.v/total*100,1)+'%</span>'+balanceTagHtml(selStock.s,false)+
       '<span class="db-more">פרטים ›</span></button>';
   } else if(selGroup){
     var single = (PIE_VIEWS[pieView].key==="stock" && selGroup.members.length===1);
@@ -1680,14 +1709,15 @@ function renderPie(){
     var pct = g.v/total*100;
     return '<button type="button" data-piesel="'+esc(g.label)+'" class="'+(pieSel===g.label?'sel':'')+'" aria-pressed="'+(pieSel===g.label)+'">'+
       '<i style="background:'+g.color+'"></i><span class="plabel">'+esc(g.label)+'</span>'+
-      '<span class="ppct">'+fmt(pct,pct<10?1:0)+'%</span></button>';
+      '<span class="ppct">'+fmt(pct,pct<10?1:0)+'%</span>'+
+      (PIE_VIEWS[pieView].key==="stock" ? '<span class="plbal">'+balanceTagHtml(g.label,false)+'</span>' : '')+'</button>';
   }).join("");
   var totPl = pfTotalsPL();
   box.innerHTML =
     '<div class="pietotal"><b>$'+fmt(total,2)+'</b><span class="ils">₪'+fmt(total*FX_USDILS,0)+'</span></div>'+
     '<div class="pieday"><span class="'+(dayUsd>=0?'up':'down')+'">היום '+fmtDualSigned(dayUsd)+
       (dayPct!=null ? ' ('+fmtPct(dayPct)+')' : '')+'</span>'+
-      (totPl ? ' · <span class="'+plClass(totPl.pl)+'">'+plWord(totPl.pl)+' '+fmtDualSigned(totPl.pl)+' ('+fmtPct(totPl.pct)+')</span>' : '')+'</div>'+
+      (totPl ? ' · <span class="'+plClass(totPl.pl)+'">'+plWord(totPl.pl)+' '+fmtDualSigned(totPl.pl)+' ('+fmtPct(totPl.pct)+')</span>' : '')+'</div>'+balanceSummaryHtml()+
     '<div class="pietabs" role="group" aria-label="תצוגת חלוקה">'+tabs+'</div>'+
     '<div class="piehint">'+PIE_VIEWS[pieView].title+' · לחץ על פרוסה לפרטים</div>'+
     '<div class="piewrap"><svg id="pieSvg" viewBox="0 0 260 260" role="group" aria-label="'+
@@ -2168,6 +2198,119 @@ function fmtQty(q){
   if(!(Number(q)>0)) return "";
   return Number(q).toLocaleString("he-IL",{minimumFractionDigits:0,maximumFractionDigits:6});
 }
+
+/* ===== Balance control 20.12צ: is each holding too big, balanced, or missing? =====
+   Target = monthly-plan weight when the stock is in the plan. Otherwise caps:
+   broad ETF 40%, other ETF 20% (QQQM 25%), single stock 20% (soft guide 15%).
+   A tiny holding under ~3.5% is "missing" — too small to matter. */
+var BROAD_ETF = {VOO:1, VTI:1};
+function balanceTarget(sym){
+  var totW = state.plan.reduce(function(a,x){ return a+(isFinite(x.w)&&x.w>0?x.w:0); },0);
+  for(var i=0;i<state.plan.length;i++){
+    if(state.plan[i].s===sym && totW>0)
+      return {target: state.plan[i].w/totW*100, cap:null, source:"plan"};
+  }
+  if(BROAD_ETF[sym]) return {target:null, cap:40, source:"cap", kind:"קרן סל רחבה"};
+  if(isEtf(sym)) return {target:null, cap:(sym==="QQQM"?25:20), source:"cap", kind:"קרן סל"};
+  return {target:null, cap:20, source:"cap", kind:"מניה בודדת"};
+}
+function balanceInfo(sym){
+  var held = null, total = 0;
+  state.portfolio.forEach(function(x){
+    var v = pfValueUsd(x); if(v>0) total += v;
+    if(x.s===sym) held = x;
+  });
+  if(!held || total<=0) return null;
+  var val = pfValueUsd(held);
+  if(!(val>0)) return null;
+  var pct = val/total*100;
+  var t = balanceTarget(sym);
+  var deposit = (isFinite(state.budget) && state.budget>0) ? state.budget : 1000;
+  var status, addIls = null, addTarget = null;
+  var onlyEtf = state.portfolio.filter(function(x){return pfValueUsd(x)>0;}).length===1 && isEtf(sym);
+  if(onlyEtf){ status = "ok"; }
+  else if(t.source==="plan"){
+    if(pct > t.target+5) status = "over";
+    else if(pct < t.target-5){ status = "missing"; addTarget = t.target; }
+    else status = "ok";
+  } else {
+    if(pct > t.cap) status = "over";
+    else if(pct < 3.5){ status = "missing"; addTarget = 5; }
+    else status = "ok";
+  }
+  if(status==="missing" && addTarget!=null){
+    var need = addTarget/100*(total*FX_USDILS + deposit) - val*FX_USDILS;
+    addIls = Math.max(10, Math.ceil(need/10)*10);
+    var capDep = Math.max(10, Math.floor(deposit/10)*10);
+    if(addIls > capDep) addIls = capDep;
+  }
+  var pctTxt = fmt(pct, pct<10?1:0)+"%";
+  var label, short, explain;
+  if(status==="over"){
+    label = "🔴 יותר מדי — אל תוסיף כרגע";
+    short = "🔴 יותר מדי";
+    explain = t.source==="plan"
+      ? "היא "+pctTxt+" מהתיק, והיעד שלך בתוכנית הוא "+fmt(t.target,0)+"%. השקעת בה יותר מדי — אל תוסיף לה כרגע, עד שהתיק יגדל והחלק שלה ירד."
+      : "היא "+pctTxt+" מהתיק, מעל התקרה של "+fmt(t.cap,0)+"% ל"+t.kind+". השקעת בה יותר מדי — אל תוסיף לה כרגע, עד שהתיק יגדל והחלק שלה ירד.";
+  } else if(status==="missing"){
+    label = "🔵 חסר — הוסף כ־"+fmt(addIls)+" ₪";
+    short = "🔵 חסר +"+fmt(addIls)+" ₪";
+    explain = t.source==="plan"
+      ? "היא "+pctTxt+" מהתיק, והיעד שלך בתוכנית הוא "+fmt(t.target,0)+"%. בהפקדה הבאה הוסף לה כ־"+fmt(addIls)+" ₪ כדי להתקרב ליעד."
+      : "היא רק "+pctTxt+" מהתיק — קטנה מדי כדי להשפיע באמת. בהפקדה הבאה הוסף לה כ־"+fmt(addIls)+" ₪ כדי להגיע לכ־5% מהתיק.";
+    var proj = (val*FX_USDILS + addIls)/(total*FX_USDILS + deposit)*100;
+    if(addTarget!=null && proj < addTarget-2)
+      explain += " גם אחרי ההוספה היא תהיה כ־"+fmt(proj,0)+"% — ממשיכים להשלים בהפקדות הבאות.";
+  } else {
+    label = "🟢 מאוזן";
+    short = "🟢 מאוזן";
+    explain = onlyEtf
+      ? "כל התיק בקרן מפוזרת אחת — זה מאוזן ומפוזר בפני עצמו."
+      : (t.source==="plan"
+        ? "היא "+pctTxt+" מהתיק, קרוב ליעד של "+fmt(t.target,0)+"% בתוכנית שלך — מאוזן, המשך לפי התוכנית."
+        : "היא "+pctTxt+" מהתיק, מתחת לתקרה של "+fmt(t.cap,0)+"% ל"+t.kind+" — מאוזן.");
+  }
+  return {sym:sym, pct:pct, target:t.target, cap:t.cap, source:t.source,
+          status:status, addIls:addIls, label:label, short:short, explain:explain};
+}
+function balanceTagHtml(sym, full){
+  var b = balanceInfo(sym);
+  if(!b) return "";
+  return '<span class="baltag '+b.status+'" title="'+esc(b.explain)+'">'+esc(full?b.label:b.short)+'</span>';
+}
+function balanceBoxHtml(sym){
+  var b = balanceInfo(sym);
+  if(!b) return "";
+  return '<div class="balbox '+b.status+'"><span class="baltag '+b.status+'">'+esc(b.label)+'</span>'+
+    '<b>בקרת איזון:</b> '+esc(b.explain)+'</div>';
+}
+function balanceAll(){
+  return state.portfolio.map(function(x){ return balanceInfo(x.s); })
+    .filter(function(b){ return !!b; });
+}
+function balanceSummaryHtml(){
+  var all = balanceAll();
+  if(!all.length) return "";
+  var over = all.filter(function(b){return b.status==="over";});
+  var missing = all.filter(function(b){return b.status==="missing";})
+    .sort(function(a,b){ return (b.addIls||0)-(a.addIls||0); });
+  if(!over.length && !missing.length)
+    return '<div class="balsum"><b>⚖️ התיק מאוזן</b>'+
+      '<span class="balact">כל מניה קרובה ליעד שלה — המשך לפי התוכנית החודשית.</span></div>';
+  var parts = [];
+  if(over.length) parts.push(over.length===1 ? "מניה אחת יותר מדי" : over.length+" מניות יותר מדי");
+  if(missing.length) parts.push(missing.length===1 ? "מניה אחת חסרה" : missing.length+" מניות חסרות");
+  var act = "";
+  if(missing.length)
+    act = "בהפקדה הבאה: הוסף כ־"+fmt(missing[0].addIls)+" ₪ ל־"+missing[0].sym+
+      (over.length ? ", ואל תוסיף ל־"+over.map(function(b){return b.sym;}).join(", ") : "")+".";
+  else
+    act = "בהפקדה הבאה אל תוסיף ל־"+over.map(function(b){return b.sym;}).join(", ")+
+      " — חלק את הסכום בין שאר המניות בתוכנית.";
+  return '<div class="balsum"><b>⚖️ בקרת איזון: '+parts.join(" · ")+'</b>'+
+    '<span class="balact">'+esc(act)+'</span></div>';
+}
+
 function pfDeriveQty(x){
   var price = pfPrice(x.s) || (meta(x.s)&&meta(x.s).p);
   if(!(Number(x.amt)>0) || !price) return 0;
@@ -2498,7 +2641,7 @@ function renderPortfolio(){
       (totPl ? heroCol("שינוי מעלות", totPl.pl, totPl.pct)
              : '<div><span>שינוי מעלות</span><b>—</b></div>')+
       '<div><span>שווי בדולרים</span><b>$'+fmt(totalUsd,2)+'</b></div>'+
-    '</div></div><h3 class="movetitle">תנודות בתיק ובמעקב</h3>';
+    '</div></div>'+balanceSummaryHtml()+'<h3 class="movetitle">תנודות בתיק ובמעקב</h3>';
   body.innerHTML = sumHtml + undoBar() + undoSellBar() + '<div class="movegrid">' + state.portfolio.map(function(x){
     var m = meta(x.s), q = quotes[x.s] || {};
     var price = pfPrice(x.s);
@@ -2506,7 +2649,7 @@ function renderPortfolio(){
       logoHtml(x.s)+
       '<span class="m-sym">'+esc(x.s)+'</span>'+
       '<span class="m-price">'+(price ? "$"+fmt(price,2) : "—")+'</span>'+
-      '<span class="m-chg '+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</span></div>';
+      '<span class="m-chg '+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</span>'+balanceTagHtml(x.s,false)+'</div>';
   }).join("") + '</div>' + marketHtml();
   renderSheet();
 }
@@ -2819,7 +2962,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12פ" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12צ" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -3664,7 +3807,7 @@ function pfSheetDetailsHtml(x){
     earningsRow(x.s)+
     '<tr><td>מה אומרים האנליסטים</td><td>'+recommendation(x.s)+'</td></tr>';
   var buyCtx = (buyForm.sym===x.s && buyForm.ctx) ? buyForm.ctx : 'pf';
-  return plLineHtml(x)+'<table class="data">'+rows+'</table>'+
+  return balanceBoxHtml(x.s)+plLineHtml(x)+'<table class="data">'+rows+'</table>'+
     '<div class="actions"><button type="button" class="primary" data-buy="'+x.s+'" data-amt="500">פתח בבלינק את '+x.s+'</button>'+
     '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="500" data-ctx="pf">הוספתי כסף למניה</button>'+
     '<button type="button" class="sold" data-sold="'+x.s+'">הסרתי כסף מהמניה</button></div>'+
@@ -3697,7 +3840,7 @@ function planSheetDetailsHtml(sym){
     (fromHigh!=null ? '<tr><td>מרחק מהשיא השנתי</td><td>'+fmtPct(fromHigh)+'</td></tr>' : '')+
     (scenario!=null ? '<tr><td>תרחיש: '+fmt(amts[idx])+' ₪ ביעד*</td><td>כ־'+fmt(scenario)+' ₪ · $'+fmt(scenario/FX_USDILS,0)+'</td></tr>' : '')+
     earningsRow(x.s);
-  return '<table class="data">'+rows+'</table>'+
+  return balanceBoxHtml(x.s)+'<table class="data">'+rows+'</table>'+
     '<div class="actions">'+
       '<button type="button" class="primary" data-buy="'+x.s+'" data-amt="'+amts[idx]+'">פתח בבלינק וקנה '+x.s+' ב־'+fmt(amts[idx])+' ₪</button>'+
       '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="'+amts[idx]+'" data-ctx="plan">הוספתי כסף למניה</button>'+
@@ -3743,7 +3886,7 @@ function analystSheetHtml(sym){
     '<span class="an-hero-name">'+esc(m.n)+' · '+esc(sectorOf(sym))+'</span></span>'+
     (u!=null ? '<span class="an-hero-up"><span class="big '+(u>=0?'up':'down')+'">'+fmtPct(u)+'</span><small>צפי ליעד האנליסטים</small></span>' : '')+
     '</div>'+
-    '<p class="an-say"><b>מה אומרים האנליסטים:</b> '+analystSay(sym)+'</p>'+
+    '<p class="an-say"><b>מה אומרים האנליסטים:</b> '+analystSay(sym)+'</p>'+balanceBoxHtml(sym)+
     '<table class="data">'+rows+'</table>'+
     '<div class="an-actions2">'+
       (inPlan ? '<button type="button" disabled>כבר בתוכנית ✓</button>'
