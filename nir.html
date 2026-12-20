@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>התיק של ניר — מניות בלייב</title>
 <meta name="description" content="תוכנית השקעה חודשית אחת וברורה לבלינק, עם מחירים חיים שמתעדכנים אוטומטית.">
-<meta name="theme-color" content="#0d2c4d">
+<meta name="theme-color" content="#2a0657">
 <meta property="og:type" content="website">
 <meta property="og:title" content="מניות בלייב — תוכנית חודשית">
 <meta property="og:description" content="תוכנית השקעה חודשית אחת וברורה לבלינק, עם מחירים חיים ויעדי אנליסטים.">
@@ -829,6 +829,129 @@ header.top h1{font-size:18px;display:inline-block;vertical-align:middle}
 .pfrow2{overflow:hidden}
 .sheet table.data tr{grid-template-columns:minmax(104px,36%) minmax(0,1fr)}
 .sheet table.data td:first-child{overflow-wrap:break-word}
+
+/* ===== Dark purple home like M TRADE 20.12כ ===== */
+:root{--bg:#1c043c;--card:#2b0a55;--ink:#ffffff;--muted:#cdbcf0;--line:rgba(255,255,255,.16);
+--accent:#2ee66b;--accent2:#25c95a;--navy:#ffffff;--up:#2ee66b;--down:#ff5c7a;--chip:#3a1470}
+body{background:linear-gradient(180deg,#4a0e8f 0,#2a0657 360px,#1c043c 720px);color:#fff;min-height:100dvh}
+header.top{background:transparent;box-shadow:none;border-radius:0;padding:10px 4px 4px;margin-bottom:2px}
+header.top::after{display:none}
+header.top h1{color:#fff}
+.pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+#refreshBtn{background:#2ee66b;color:#062b14;border-color:#2ee66b}
+.card{background:rgba(43,10,85,.72);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.28);color:#fff}
+.card h2{color:#fff}
+.card h2::before{background:linear-gradient(180deg,#2ee66b,#7c3aed)}
+.sub,.name,.priv,.note,footer{color:var(--muted)}
+button{background:#3a1470;color:#fff;border-color:rgba(255,255,255,.20)}
+button:hover{background:#471b85;border-color:rgba(255,255,255,.35)}
+button.sel,button.primary,label.primary{background:#2ee66b;border-color:#2ee66b;color:#062b14;font-weight:800}
+button.primary:hover{background:#25c95a;border-color:#25c95a}
+input,select,textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28)}
+input::placeholder,textarea::placeholder{color:#a98fd6}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(46,230,107,.45);border-color:#2ee66b}
+.stat,.sumstrip,.plan-strip{background:#341163;border:1px solid rgba(255,255,255,.14)}
+.stat b,.sum-main b{color:#fff}
+.row,.tile,.pfrow2,.top5 .t,.pdrow,.pdmembers button,.plline,.plsum{background:#341163;border-color:rgba(255,255,255,.16);color:#fff}
+.pfrow2:active{background:#3f1780}
+.pfrow2 .r-sym,.top5 .t .an-main b,.tile .sym,.tile .tval,.amount{color:#fff}
+.pfrow2 .r-chev{color:#a98fd6}
+.chip{background:#3a1470;color:#e9defc}
+.chip.up{background:rgba(46,230,107,.16);color:#2ee66b}
+.chip.down{background:rgba(255,92,122,.16);color:#ff8fa5}
+details.morebox{background:rgba(34,6,74,.65);border-color:rgba(255,255,255,.16);color:#fff}
+.pfempty{background:rgba(34,6,74,.55);border-color:rgba(255,255,255,.25);color:var(--muted)}
+.pfpending{background:#341163;border-color:rgba(255,255,255,.18);color:#fff}
+.pfwarn{background:#3a1470;border-color:rgba(255,255,255,.2);color:#fff}
+table.data td{border-bottom-color:rgba(255,255,255,.10)}
+table.data td:first-child{color:var(--muted)}
+.bottomnav{background:rgba(24,3,52,.96);border-top:1px solid rgba(255,255,255,.16);box-shadow:0 -8px 28px rgba(0,0,0,.4)}
+.bottomnav button{color:#b7a3e0;background:none;border:none}
+.bottomnav button.active{background:rgba(46,230,107,.16);color:#2ee66b}
+.sheet{background:#2b0a55;color:#fff;box-shadow:0 -14px 44px rgba(0,0,0,.55)}
+.sheet-head{background:#2b0a55}
+.sheet-head h3{color:#fff}
+.sheet-handle{background:#5b34a3}
+.sheet-backdrop{background:rgba(8,0,24,.62)}
+.toast div{background:#12022b;border:1px solid rgba(255,255,255,.25)}
+.pietabs button,.planmode button{background:#341163;color:var(--muted);border-color:rgba(255,255,255,.16)}
+.pietabs button.on{background:#2ee66b;border-color:#2ee66b;color:#062b14}
+.planmode{background:#22064a}
+.planmode button.on{background:#3a1470;color:#fff;box-shadow:none}
+.pielegend button{color:#fff;border-color:rgba(255,255,255,.10)}
+.pielegend button.sel{color:#fff;border-color:rgba(46,230,107,.6);background:rgba(46,230,107,.10)}
+.piedetail{background:#341163;border-color:rgba(255,255,255,.16)}
+.piedetailbar{background:#341163;border-color:rgba(255,255,255,.16);color:#fff}
+.piedetailbar .db-amt{color:var(--muted)}
+.piedetailbar .db-more{color:#2ee66b}
+.plan-amount-box,.plan-usd,.plan-styles{background:#341163;border-color:rgba(255,255,255,.16);color:#fff}
+.plan-amount-box input{background:transparent;border:none;color:#fff}
+.plan-styles button{background:transparent;color:var(--muted);border:none}
+.plan-styles button.on{background:#2ee66b;color:#062b14}
+.plan-row,.plan-row2{background:#341163;border-color:rgba(255,255,255,.16);color:#fff}
+.plan-line{color:#e9defc}.plan-line b{color:#fff}
+details.plan-note-d{background:#341163;border-color:rgba(255,255,255,.16)}
+details.plan-note-d summary{color:#fff}
+.danger-outline{color:#ff8fa5;border-color:rgba(255,92,122,.55);background:transparent}
+.syncbox textarea{background:#22064a;color:#fff}
+.buybox,.sellbox{background:#341163;border-color:rgba(255,255,255,.18);color:#fff}
+.convbox{background:#22064a;border-color:rgba(255,255,255,.16);color:#fff}
+.mode-switch{background:#22064a}
+.mode-switch button{background:transparent;color:var(--muted);border:none}
+.mode-switch button.on{background:#2ee66b;color:#062b14}
+/* home hero */
+#myPortfolioCard{background:transparent;border:none;box-shadow:none;padding:4px 2px}
+#myPortfolioCard>h2{display:none}
+.hero{text-align:center;padding:14px 6px 10px}
+.hero-lbl{font-size:17px;font-weight:700;color:#fff}
+.hero-amt{font-size:46px;font-weight:800;color:#2ee66b;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.hero-cols{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px}
+.hero-cols>div{padding:2px 6px;min-width:0}
+.hero-cols>div+div{border-inline-start:1px solid rgba(255,255,255,.22)}
+.hero-cols span{display:block;font-size:13.5px;font-weight:700;color:#fff;margin-bottom:3px}
+.hero-cols b{display:block;font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-cols small{display:block;font-size:12.5px;font-variant-numeric:tabular-nums}
+.movetitle{text-align:center;font-size:16.5px;font-weight:800;margin:14px 0 10px;color:#fff}
+.movegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.movecard{background:rgba(58,20,112,.85);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:10px 4px 9px;text-align:center;cursor:pointer;min-height:104px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.movecard:active{background:#471b85}
+.movecard .m-sym{display:block;font-weight:800;font-size:14px;color:#fff;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movecard .m-price{display:block;font-size:13px;color:#e9defc;font-variant-numeric:tabular-nums;white-space:nowrap}
+.movecard .m-chg{display:block;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.logo{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--lc,#5b34a3);color:#fff;font-weight:800;font-size:14px;overflow:hidden;flex:none}
+.logo i{font-style:normal}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.logo.sm{width:34px;height:34px;font-size:12px}
+.marketbox{margin-top:14px;background:rgba(58,20,112,.72);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:10px 14px 6px}
+.marketbox h3{text-align:center;font-size:15.5px;margin:2px 0 6px;color:#fff}
+.mktrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.10);font-variant-numeric:tabular-nums}
+.mktrow .mk-ic{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.mktrow .mk-name{flex:1;font-weight:700;font-size:14.5px}
+.mktrow .mk-val{font-weight:700;white-space:nowrap}
+.mktrow .mk-chg{font-weight:700;white-space:nowrap;min-width:64px;text-align:end}
+@media(max-width:360px){.hero-amt{font-size:38px}.movegrid{gap:6px}.movecard{min-height:98px}.logo{width:38px;height:38px}}
+@media(min-width:640px){.movegrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.tile{background:#341163}
+.buyrow input{background:#22064a;color:#fff;border-color:#2ee66b}
+.sellwarn{background:#3a1470;border-color:rgba(255,92,122,.5);color:#fff}
+.modetoggle,.sellbox .modetoggle{background:#22064a}
+.modetoggle button{background:transparent;color:var(--muted);border:none}
+.modetoggle button.on{background:#2ee66b;color:#062b14;box-shadow:none}
+.plan-meta div{background:#22064a;border:1px solid rgba(255,255,255,.12)}
+.plan-meta span{color:var(--muted)}
+.invrow input,.invrow select{background:#22064a;color:#fff}
+.earn{color:var(--muted)} .earn.soon{color:#ffd166}
+.pdback{background:#3a1470;color:#fff}
+.syncmeta{color:var(--muted)}
+textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:12px}
+
+.plan-quick button{background:#3a1470;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.plan-quick button.sel{background:#2ee66b;color:#062b14;border-color:#2ee66b}
+.plan-styles button.on,.plan-styles button.sel{background:#2ee66b;color:#062b14;box-shadow:none}
+.budgets button{background:#3a1470;color:#fff;border-color:rgba(255,255,255,.22)}
+.budgets button.sel{background:#2ee66b;color:#062b14;border-color:#2ee66b}
+.planmode button.on{background:#2ee66b;color:#062b14}
 </style>
 </head>
 <body>
@@ -996,7 +1119,7 @@ header.top h1{font-size:18px;display:inline-block;vertical-align:middle}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12י</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12כ</footer>
 </div>
 
 </div>
@@ -1146,6 +1269,39 @@ function fmtDualSigned(usd){
   if(usd==null || !isFinite(Number(usd))) return "—";
   var s = Number(usd)>=0 ? "+" : "−", a = Math.abs(Number(usd));
   return s+"$"+fmt(a,2)+" · "+s+"₪"+fmt(a*FX_USDILS,0);
+}
+
+/* ===== Company logos + market strip 20.12כ ===== */
+var LOGO_DOMAINS = {VOO:"vanguard.com",QQQM:"invesco.com",SCHD:"schwab.com",VTI:"vanguard.com",VXUS:"vanguard.com",
+AVUV:"avantisinvestors.com",MSFT:"microsoft.com",NVDA:"nvidia.com",AVGO:"broadcom.com",GOOGL:"abc.xyz",
+META:"meta.com",AAPL:"apple.com",AMZN:"amazon.com",TSLA:"tesla.com",AMD:"amd.com",NFLX:"netflix.com",
+PLTR:"palantir.com",ARM:"arm.com",SMCI:"supermicro.com",COIN:"coinbase.com",JPM:"jpmorganchase.com",
+COST:"costco.com",UNH:"unitedhealthgroup.com",LLY:"lilly.com",CRM:"salesforce.com",ORCL:"oracle.com",
+MU:"micron.com",INTC:"intel.com",UBER:"uber.com",CRWD:"crowdstrike.com",QCOM:"qualcomm.com",
+DIS:"thewaltdisneycompany.com",V:"visa.com",GEV:"gevernova.com","BRK.B":"berkshirehathaway.com",
+ASML:"asml.com",JNJ:"jnj.com"};
+var LOGO_COLORS = ["#6d28ff","#0ea5e9","#16a34a","#ec4899","#f59e0b","#14b8a6","#b3123f","#2563eb"];
+function logoHtml(sym, small){
+  var s = String(sym||"");
+  var init = s.replace(/[^A-Z]/g,"").slice(0,2) || "?";
+  var h = 0; for(var i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 997;
+  var col = LOGO_COLORS[h % LOGO_COLORS.length];
+  var dom = LOGO_DOMAINS[s];
+  var img = dom ? '<img src="https://logo.clearbit.com/'+dom+'" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'https://www.google.com/s2/favicons?domain='+dom+'&sz=128\'}else{this.remove()}">' : "";
+  return '<span class="logo'+(small?" sm":"")+'" style="--lc:'+col+'" aria-hidden="true"><i>'+esc(init)+'</i>'+img+'</span>';
+}
+function marketHtml(){
+  function row(ic, bg, name, val, chg){
+    return '<div class="mktrow"><span class="mk-ic" style="background:'+bg+'">'+ic+'</span>'+
+      '<span class="mk-name">'+name+'</span><span class="mk-val">'+val+'</span>'+
+      (chg!=null && isFinite(chg) ? '<span class="mk-chg '+(chg>=0?"up":"down")+'">'+fmtPct(chg)+'</span>' : '')+'</div>';
+  }
+  var html = '<div class="marketbox"><h3>מבט על השוק</h3>';
+  html += row("$", "#0f9d63", "דולר/שקל", "₪"+fmt(FX_USDILS,3), null);
+  var sp = quotes[".SPX"], nq = quotes[".IXIC"];
+  if(sp && sp.price) html += row("S", "#6d28ff", "S&P 500", fmt(sp.price,0), sp.chgPct);
+  if(nq && nq.price) html += row("N", "#0ea5e9", "נאסד״ק", fmt(nq.price,0), nq.chgPct);
+  return html + '</div>';
 }
 function pieGroups(items){
   var mode = PIE_VIEWS[pieView].key, map = {}, order = [];
@@ -1529,7 +1685,7 @@ function render(){
     .sort(function(a,b){ return b.u-a.u; }).slice(0,5);
   document.getElementById("top5").innerHTML = ranked.map(function(x){
     var inPlan = state.plan.some(function(p){return p.s===x.s;});
-    return '<div class="t"><div class="an-main"><b>'+esc(x.s)+'</b> <span class="earn">'+earningsLine(x.s).replace(/<[^>]+>/g,"")+'</span><span class="name">'+esc(x.n)+'</span></div>'+
+    return '<div class="t"><div class="an-main">'+logoHtml(x.s,true)+' <b>'+esc(x.s)+'</b> <span class="earn">'+earningsLine(x.s).replace(/<[^>]+>/g,"")+'</span><span class="name">'+esc(x.n)+'</span></div>'+
       '<span class="big '+(x.u>=0?'up':'down')+'">'+fmtPct(x.u)+'</span>'+
       '<div class="an-actions">'+
       (inPlan ? '<span class="pct">בתוכנית</span>' : '<button type="button" class="small" data-add="'+x.s+'" aria-label="הוסף את '+x.s+'">הוסף לתוכנית</button>')+
@@ -1623,6 +1779,7 @@ function doFetchQuotes(){
   state.portfolio.forEach(function(x){ if(SYM_RE.test(x.s)) syms[x.s]=1; });
   if(syms["BRK.B"]) syms["BRK/B"]=1; /* CNBC alias for Berkshire B */
   syms["ILS="]=1; /* live USD/ILS for shekel values */
+  syms[".SPX"]=1; syms[".IXIC"]=1; /* market strip indices */
   var list = Object.keys(syms).join("|");
   var url = "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="+
     encodeURIComponent(list)+"&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json";
@@ -1637,6 +1794,13 @@ function doFetchQuotes(){
       var price = parseFloat(String(q.last||"").replace(/,/g,""));
       if(q.symbol==="ILS="){ if(isFinite(price) && price>1 && price<10) FX_USDILS = price; return; }
       var rsym = String(q.symbol||"").replace("/",".").replace(/^BRK-B$/,"BRK.B");
+      if(rsym===".SPX" || rsym===".IXIC"){
+        if(isFinite(price) && price>0){
+          var ichg = parseFloat(String(q.change_pct||"").replace("%",""));
+          quotes[rsym] = {price:price, chgPct:isFinite(ichg)?ichg:null, hi52:null, live:true};
+        }
+        return;
+      }
       if(!rsym || !SYM_RE.test(rsym) || !isFinite(price) || price<=0) return;
       var chg = parseFloat(String(q.change_pct||"").replace("%",""));
       var hi = parseFloat(String(q.yrhiprice||"").replace(/,/g,""));
@@ -2028,11 +2192,12 @@ function renderPortfolio(){
   }
   if(!body) return;
   var emptyIntro = document.getElementById("pfEmptyIntro");
-  if(emptyIntro) emptyIntro.style.display = state.portfolio.length ? "none" : "";
+  if(emptyIntro) emptyIntro.style.display = "none";
   renderDonut();
   renderPie();
   if(!state.portfolio.length){
-    body.innerHTML = '<div class="pfempty">עדיין אין מניות בתיק שלך.<br>העלה צילום מסך מבלינק למטה — והתיק ייבנה לבד.</div>';
+    body.innerHTML = '<div class="hero"><div class="hero-lbl">שווי התיק שלי</div><div class="hero-amt">₪0</div></div>'+
+      '<div class="pfempty">עדיין אין מניות בתיק שלך.<br>העלה צילום מסך מבלינק למטה — והתיק ייבנה לבד.</div>' + marketHtml();
     renderSheet();
     return;
   }
@@ -2045,21 +2210,28 @@ function renderPortfolio(){
   var totalUsd = state.portfolio.reduce(function(a,x){ return a+pfValueUsd(x); },0);
   var dayPct = (totalUsd-dayUsd)>0 ? dayUsd/(totalUsd-dayUsd)*100 : null;
   var totPl = pfTotalsPL();
-  var sumHtml = '<div class="sumstrip"><div class="sum-main"><span>שווי תיק חי</span><b>'+fmtDual(totalUsd)+'</b></div>'+
-    '<div class="sum-side"><span class="'+(dayUsd>=0?'up':'down')+'"><span class="lbl">היום</span> '+(dayUsd>=0?'+':'−')+'$'+fmt(Math.abs(dayUsd),2)+(dayPct!=null?' ('+fmtPct(dayPct)+')':'')+'</span>'+
-    (totPl ? '<span class="'+plClass(totPl.pl)+'"><span class="lbl">'+plWord(totPl.pl)+'</span> '+(totPl.pl>=0?'+':'−')+'$'+fmt(Math.abs(totPl.pl),2)+' ('+fmtPct(totPl.pct)+')</span>' : '')+
-    '</div></div>';
-  body.innerHTML = sumHtml + undoBar() + undoSellBar() + '<div class="pfrows">' + state.portfolio.map(function(x){
+  function heroCol(lbl, usd, pct){
+    var cls = usd>=0 ? "up" : "down", sign = usd>=0 ? "+" : "−";
+    return '<div><span>'+lbl+'</span><b class="'+cls+'">'+sign+'₪'+fmt(Math.abs(usd)*FX_USDILS,0)+'</b>'+
+      (pct!=null && isFinite(pct) ? '<small class="'+cls+'">('+fmtPct(pct)+')</small>' : '')+'</div>';
+  }
+  var sumHtml = '<div class="hero"><div class="hero-lbl">שווי התיק שלי</div>'+
+    '<div class="hero-amt">₪'+fmt(totalUsd*FX_USDILS,0)+'</div>'+
+    '<div class="hero-cols">'+
+      heroCol("שינוי יומי", dayUsd, dayPct)+
+      (totPl ? heroCol("שינוי מעלות", totPl.pl, totPl.pct)
+             : '<div><span>שינוי מעלות</span><b>—</b></div>')+
+      '<div><span>שווי בדולרים</span><b>$'+fmt(totalUsd,2)+'</b></div>'+
+    '</div></div><h3 class="movetitle">תנודות בתיק ובמעקב</h3>';
+  body.innerHTML = sumHtml + undoBar() + undoSellBar() + '<div class="movegrid">' + state.portfolio.map(function(x){
     var m = meta(x.s), q = quotes[x.s] || {};
-    var liveVal = pfValueCur(x);
-    var plx = pfPL(x);
-    return '<div class="pfrow2" data-tile="'+x.s+'" role="button" tabindex="0" aria-label="'+esc(x.s)+' — לחץ לפרטים ופעולות">'+
-      '<span class="r-sym">'+esc(x.s)+'</span>'+
-      '<span class="r-main"><b>'+(liveVal?fmtDual(pfValueUsd(x)):'—')+'</b><small>'+esc(m.n)+'</small></span>'+
-      '<span class="r-meta"><span class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</span>'+
-      (plx ? '<small class="'+plClass(plx.pl)+'">'+plWord(plx.pl)+' '+fmtPct(plx.pct)+'</small>' : '')+'</span>'+
-      '<span class="r-chev" aria-hidden="true">‹</span></div>';
-  }).join("") + '</div>';
+    var price = pfPrice(x.s);
+    return '<div class="movecard" data-tile="'+x.s+'" role="button" tabindex="0" aria-label="'+esc(x.s)+' '+esc(m.n)+' — לחץ לפרטים ופעולות">'+
+      logoHtml(x.s)+
+      '<span class="m-sym">'+esc(x.s)+'</span>'+
+      '<span class="m-price">'+(price ? "$"+fmt(price,2) : "—")+'</span>'+
+      '<span class="m-chg '+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</span></div>';
+  }).join("") + '</div>' + marketHtml();
   renderSheet();
 }
 function pfAddSymbol(sym, amt, cur, qty, est, quiet){
@@ -2371,7 +2543,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12י" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12כ" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
