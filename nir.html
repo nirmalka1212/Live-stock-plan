@@ -830,7 +830,7 @@ header.top h1{font-size:18px;display:inline-block;vertical-align:middle}
 .sheet table.data tr{grid-template-columns:minmax(104px,36%) minmax(0,1fr)}
 .sheet table.data td:first-child{overflow-wrap:break-word}
 
-/* ===== Dark purple home like M TRADE 20.12כ ===== */
+/* ===== Dark purple home like M TRADE 20.12ל ===== */
 :root{--bg:#1c043c;--card:#2b0a55;--ink:#ffffff;--muted:#cdbcf0;--line:rgba(255,255,255,.16);
 --accent:#2ee66b;--accent2:#25c95a;--navy:#ffffff;--up:#2ee66b;--down:#ff5c7a;--chip:#3a1470}
 body{background:linear-gradient(180deg,#4a0e8f 0,#2a0657 360px,#1c043c 720px);color:#fff;min-height:100dvh}
@@ -952,6 +952,25 @@ textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28);bo
 .budgets button{background:#3a1470;color:#fff;border-color:rgba(255,255,255,.22)}
 .budgets button.sel{background:#2ee66b;color:#062b14;border-color:#2ee66b}
 .planmode button.on{background:#2ee66b;color:#062b14}
+
+/* ===== Friend empty-state fix 20.12ל: inviting home, real upload button ===== */
+.srfile{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pftools{flex-direction:column;align-items:stretch}
+.pftools .addgrid{flex:none;width:100%}
+.pftools details.morebox{flex:none;width:100%}
+.shotbtn{width:100%;min-height:56px;font-size:17px;font-weight:800;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.shotbtn:active{transform:scale(.99)}
+#pfStatus{display:block;text-align:center;margin-top:8px!important;font-size:13.5px;color:var(--muted)}
+.emptywelcome{background:rgba(58,20,112,.72);border:1px solid rgba(255,255,255,.20);border-radius:20px;padding:18px 16px 14px;text-align:center;margin-top:6px}
+.emptywelcome h3{margin:0 0 6px;font-size:19px;color:#fff}
+.emptywelcome p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.55}
+.empty-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 4px}
+.empty-steps div{background:rgba(34,6,74,.65);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 6px;font-size:12.5px;line-height:1.45;color:#e9defc}
+.empty-steps b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#2ee66b;color:#062b14;font-size:14px}
+.empty-note{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 4px 0;line-height:1.5}
+.hero-empty .hero-amt{font-size:40px}
+#mktStatus{max-width:190px}
+@media(max-width:380px){#mktStatus{max-width:150px}.empty-steps div{font-size:11.5px;padding:8px 4px}}
 </style>
 </head>
 <body>
@@ -978,14 +997,12 @@ textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28);bo
   <div id="pfBody"></div>
   <div class="pftools">
   <div class="addgrid" style="margin-top:12px">
-    <label class="primary shotbtn" tabindex="0" role="button" id="pfShotLabel" aria-label="העלה צילום מסך מבלינק">
-      צילום מסך מבלינק
-      <input type="file" id="pfShot" accept="image/*" style="display:none">
-    </label>
+    <button type="button" class="primary shotbtn" id="pfShotLabel" aria-label="העלה צילום מסך מבלינק">📷 העלה צילום מסך מבלינק</button>
+      <input type="file" id="pfShot" accept="image/*" class="srfile" tabindex="-1" aria-hidden="true">
     <span class="sub" id="pfStatus" style="margin:0" aria-live="polite"></span>
   </div>
   <div id="pfPending"></div>
-  <details class="morebox manualbox"><summary>הוספה ידנית / ניקוי תיק</summary>
+  <details class="morebox manualbox"><summary>הוספה ידנית של מניות</summary>
   <div class="addgrid" style="margin-top:10px">
     <select id="pfCatalog" aria-label="בחר מניה מהרשימה"></select>
     <input type="number" id="pfQty" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="כמות נוכחית בתיק" placeholder="כמות נוכחית בתיק (אופציונלי)">
@@ -1119,7 +1136,7 @@ textarea{background:#22064a;color:#fff;border:1px solid rgba(255,255,255,.28);bo
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12כ</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ל</footer>
 </div>
 
 </div>
@@ -1271,7 +1288,7 @@ function fmtDualSigned(usd){
   return s+"$"+fmt(a,2)+" · "+s+"₪"+fmt(a*FX_USDILS,0);
 }
 
-/* ===== Company logos + market strip 20.12כ ===== */
+/* ===== Company logos + market strip 20.12ל ===== */
 var LOGO_DOMAINS = {VOO:"vanguard.com",QQQM:"invesco.com",SCHD:"schwab.com",VTI:"vanguard.com",VXUS:"vanguard.com",
 AVUV:"avantisinvestors.com",MSFT:"microsoft.com",NVDA:"nvidia.com",AVGO:"broadcom.com",GOOGL:"abc.xyz",
 META:"meta.com",AAPL:"apple.com",AMZN:"amazon.com",TSLA:"tesla.com",AMD:"amd.com",NFLX:"netflix.com",
@@ -1817,14 +1834,14 @@ function doFetchQuotes(){
     if(!parsed) throw new Error("no quotes");
     var open = status==="REG_MKT";
     document.getElementById("mktDot").className = "dot"+(open?"":" closed");
-    document.getElementById("mktStatus").textContent = open ? "השוק האמריקאי פתוח — מחירים חיים" :
-      (status==="PRE_MKT" ? "טרום־מסחר בארה״ב" : status==="POST_MKT" ? "אחרי שעות המסחר בארה״ב" : "השוק האמריקאי סגור — מחירי סגירה אחרונים");
+    document.getElementById("mktStatus").textContent = open ? "השוק פתוח · מחירים חיים" :
+      (status==="PRE_MKT" ? "טרום־מסחר בארה״ב" : status==="POST_MKT" ? "אחרי שעות המסחר בארה״ב" : "השוק סגור · מחירי סגירה");
     document.getElementById("updatedAt").textContent = "עודכן: "+
       new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
     render();
   }).catch(function(){
     if(timer) clearTimeout(timer);
-    document.getElementById("mktStatus").textContent = "לא הצלחנו למשוך מחירים חיים — מוצג מחיר אחרון ידוע";
+    document.getElementById("mktStatus").textContent = "מחירים לא חיים כרגע";
     document.getElementById("mktDot").className = "dot closed";
   });
 }
@@ -2196,8 +2213,13 @@ function renderPortfolio(){
   renderDonut();
   renderPie();
   if(!state.portfolio.length){
-    body.innerHTML = '<div class="hero"><div class="hero-lbl">שווי התיק שלי</div><div class="hero-amt">₪0</div></div>'+
-      '<div class="pfempty">עדיין אין מניות בתיק שלך.<br>העלה צילום מסך מבלינק למטה — והתיק ייבנה לבד.</div>' + marketHtml();
+    body.innerHTML = '<div class="hero hero-empty"><div class="hero-lbl">שווי התיק שלי</div><div class="hero-amt">₪0</div></div>'+
+      '<div class="emptywelcome"><h3>ברוך הבא 👋</h3>'+
+      '<p>עדיין אין מניות בתיק שלך כאן. העלה צילום מסך של ההחזקות מבלינק — והתיק ייבנה לבד, עם מחירים חיים, עוגת חלוקה וצפי אנליסטים.</p>'+
+      '<div class="empty-steps"><div><b>1</b>פתח את בלינק וצלם את ההחזקות</div>'+
+      '<div><b>2</b>לחץ על הכפתור הירוק למטה והעלה</div>'+
+      '<div><b>3</b>אשר את המניות שזוהו — וזהו</div></div>'+
+      '<p class="empty-note">התמונה מנותחת במכשיר שלך בלבד ולא נשלחת לשום שרת. התיק נשמר רק אצלך.</p></div>';
     renderSheet();
     return;
   }
@@ -2543,7 +2565,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12כ" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12ל" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -2746,8 +2768,9 @@ document.body.addEventListener("keydown", function(e){
   else if(t.id==="customBudget"){ e.preventDefault(); t.blur(); }
 });
 var shotLabel = document.getElementById("pfShotLabel");
-if(shotLabel) shotLabel.addEventListener("keydown", function(e){
-  if(e.key==="Enter" || e.key===" "){ e.preventDefault(); document.getElementById("pfShot").click(); }
+if(shotLabel) shotLabel.addEventListener("click", function(){
+  var inp = document.getElementById("pfShot");
+  if(inp) inp.click();
 });
 /* ---- Cross-tab sync ---- */
 window.addEventListener("storage", function(e){
