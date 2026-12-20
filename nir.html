@@ -601,6 +601,234 @@ body.piemode .wrap>header.top{display:block}
 .livebar .pill{font-size:11.5px;padding:6px 8px;justify-content:center;text-align:center}
 .livebar button{min-height:36px}
 #pfChart{display:none!important}
+
+/* ===== Compact one-screen tabs + bottom sheet 20.12י ===== */
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+body.sheetopen{overflow:hidden}
+.wrap{padding:8px 10px 10px}
+header.top{padding:10px 14px 9px;margin-bottom:8px;border-radius:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top h1{font-size:19px;margin:0;flex:none}
+.livebar{margin:0;flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:flex-end}
+.livebar .pill{flex:none;font-size:11px;padding:4px 8px;min-height:30px;white-space:nowrap}
+#nextIn{display:none}
+#refreshBtn{min-height:36px;padding:6px 12px;font-size:13px;flex:none}
+.card{padding:12px;margin-bottom:8px;border-radius:16px}
+.card h2{font-size:16.5px;margin:0 0 4px}
+.card h2::before{height:17px}
+.card .sub{font-size:12.5px;line-height:1.45;margin:0 0 8px}
+.bottomnav{padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.bottomnav button{min-height:52px;font-size:12px;gap:2px}
+.bottomnav button svg{width:21px;height:21px}
+/* portfolio compact */
+.pftools{margin-top:8px}
+.pftools .addgrid{display:flex;gap:8px;align-items:center}
+.shotbtn{flex:1;min-height:44px;font-size:14.5px;padding:8px 12px}
+#pfStatus{flex:1;font-size:12px}
+details.morebox{margin-top:8px;padding:2px 12px;border-radius:12px}
+details.morebox summary{min-height:44px;font-size:14px}
+.sumstrip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f3f7fc;border:1px solid #e4edf7;border-radius:14px;padding:9px 12px;margin-bottom:8px}
+.sum-main span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.sum-main b{font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum-side{text-align:end;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.5;min-width:0}
+.sum-side span{display:block;white-space:nowrap}
+.sum-side .lbl{color:var(--muted);font-weight:600}
+.pfrows{display:grid;gap:6px}
+.pfrow2{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:7px 12px;min-height:54px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pfrow2:active{background:#f3f7fc}
+.pfrow2 .r-sym{font-size:16.5px;font-weight:800;color:var(--navy);min-width:58px;white-space:nowrap}
+.pfrow2 .r-main{flex:1;min-width:0}
+.pfrow2 .r-main b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfrow2 .r-main small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfrow2 .r-meta{text-align:end;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.45;flex:none}
+.pfrow2 .r-meta small{display:block;font-size:11.5px}
+.pfrow2 .r-chev{color:#9db2c8;font-size:20px;flex:none;line-height:1}
+.pfempty{padding:14px 12px;font-size:13.5px;line-height:1.6}
+.undoline{margin:0 0 6px}
+.undoline button{min-height:38px}
+/* bottom sheet */
+.sheet-backdrop{position:fixed;inset:0;background:rgba(6,24,49,.48);z-index:80;animation:fadeIn .16s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:#fff;border-radius:22px 22px 0 0;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -14px 44px rgba(6,24,49,.30);animation:sheetUp .22s ease-out;max-width:640px;margin:0 auto}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-handle{width:44px;height:5px;border-radius:3px;background:#d3dde9;margin:6px auto 4px}
+.sheet-head{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#fff;padding:6px 0 8px;z-index:2}
+.sheet-head h3{margin:0;font-size:19px;font-weight:800;color:var(--navy);flex:1;min-width:0;overflow-wrap:break-word}
+.sheet-head h3 .pdname{color:var(--muted);font-size:13px;font-weight:600}
+.sheet-close{flex:none;width:44px;height:44px;border-radius:50%;font-size:17px;line-height:1;padding:0}
+.sheet table.data td{height:auto;padding:7px 2px;font-size:13.5px}
+.sheet .actions button{min-height:48px}
+.sheet .piedetail{border:none;padding:0;margin:0;max-width:none;background:none}
+/* pie compact */
+.pietotal{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 0}
+.pietotal b{font-size:26px}
+.pietotal .ils{display:inline;font-size:15px}
+.pieday{font-size:13px;margin-bottom:2px}
+.pietabs{grid-template-columns:repeat(4,1fr);gap:5px;margin:6px auto 2px}
+.pietabs button{min-height:44px;font-size:12.5px;padding:4px 1px;border-radius:10px}
+.pietitle{font-size:15px;padding:6px 4px 0;min-height:0}
+.piehint{font-size:11.5px;margin-bottom:0}
+.piewrap{padding:2px 0 6px}
+.piewrap svg{width:min(205px,60vw)}
+.piedetailbar{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border:1px solid var(--line);background:#f8fafc;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--ink);margin:0 auto 8px;max-width:460px;text-align:right}
+.piedetailbar i{width:12px;height:12px;border-radius:50%;flex:none}
+.piedetailbar .db-amt{margin-inline-start:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+.piedetailbar .db-more{color:var(--accent);white-space:nowrap;font-size:12.5px}
+.pielegend{grid-template-columns:1fr 1fr;gap:4px 10px}
+.pielegend button{min-height:44px;padding:6px 8px;font-size:13.5px;border:1px solid #eef2f6;border-radius:12px}
+.pielegend .plabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pielegend .ppct{margin-inline-start:auto}
+/* planner compact */
+.planner-head{padding:12px 14px 10px}
+.planner-head h2{font-size:17px;margin:0}
+.planner-head .sub{display:none}
+.planner-body{padding:12px 12px 14px}
+.plan-controls{gap:8px}
+.plan-amount-box{min-height:50px;padding:4px 12px;border-radius:14px}
+.plan-amount-box input{font-size:22px}
+.plan-usd{min-width:104px;border-radius:14px;padding:6px 12px}
+.plan-usd b{font-size:17px}
+.plan-quick{gap:6px}
+.plan-quick button{min-height:44px;font-size:13.5px}
+.plan-styles{gap:4px;padding:4px;border-radius:14px}
+.plan-styles button{min-height:46px;font-size:13.5px}
+.plan-style-desc{display:none}
+.plan-strip{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;background:#f3f7fc;border:1px solid #e4edf7;border-radius:12px;padding:8px 10px;margin:10px 0 8px;font-size:13px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;text-align:center}
+.plan-strip span{white-space:nowrap}
+.plan-bar{height:10px;margin:0 0 10px}
+.plan-rows{gap:7px}
+.plan-row{padding:10px 12px;border-radius:14px}
+.plan-rank{width:28px;height:28px;border-radius:9px;font-size:13px;margin-top:1px}
+.plan-sym .sym{font-size:17px}
+.plan-sym .name{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-put b{font-size:17px}
+.plan-put span{font-size:11.5px}
+.plan-meta{gap:6px;margin-top:8px}
+.plan-meta div{padding:6px 8px;border-radius:10px}
+.plan-meta span{font-size:10.5px}
+.plan-meta b{font-size:12.5px}
+details.plan-why-d{margin-top:6px}
+details.plan-why-d summary{cursor:pointer;color:var(--accent);font-size:12.5px;font-weight:700;min-height:36px;display:flex;align-items:center;list-style:none}
+details.plan-why-d summary::-webkit-details-marker{display:none}
+.plan-why{margin:2px 0 0;font-size:13px}
+.plan-actions{gap:6px;margin-top:8px;flex-wrap:nowrap}
+.plan-actions button{flex:1;min-height:44px;font-size:13.5px;padding-inline:6px}
+.plan-progress{margin-top:10px;font-size:12.5px}
+details.plan-note-d{margin-top:10px;border:1px solid #e0eaf6;background:#f3f7fc;border-radius:14px;padding:2px 14px}
+details.plan-note-d summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:14px;min-height:46px;display:flex;align-items:center}
+.plan-note{margin:0 0 10px;border:none;background:none;padding:0}
+.plan-disclaimer{font-size:11px;line-height:1.5;margin-top:8px}
+/* analysts compact */
+.top5{gap:6px}
+.top5 .t{padding:8px 12px;border-radius:14px;min-height:56px;flex-wrap:nowrap}
+.top5 .t .an-main{flex:1;min-width:0}
+.top5 .t .an-main b{font-size:16px;color:var(--navy)}
+.top5 .t .name{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top5 .t .earn{display:inline;font-size:11px}
+.top5 .big{font-size:17px}
+.top5 .t .an-actions{display:flex;gap:6px;align-items:center;flex:none}
+.top5 .t .an-actions button{min-height:44px;padding:6px 10px;font-size:12.5px;white-space:nowrap}
+/* monthly plan (nir) compact */
+.planmode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e2eaf4;border-radius:14px;padding:4px;margin-bottom:8px}
+.planmode button{min-height:46px;border:none;background:transparent;border-radius:11px;font-weight:800;color:var(--muted);font-size:14.5px}
+.planmode button.on{background:#fff;color:var(--navy);box-shadow:0 2px 10px rgba(14,30,51,.12)}
+.budgets{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.budgets button{min-height:44px;font-size:13px;padding-inline:2px}
+.budgets input{grid-column:1/-1;min-height:44px}
+.summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.summary .stat{padding:7px 6px;border-radius:12px;text-align:center}
+.summary .stat b{font-size:13.5px;white-space:normal;overflow-wrap:break-word}
+.summary .stat span{font-size:10.5px}
+.allocbar{height:10px;margin:8px 0 4px}
+.progress{height:7px;margin-top:5px}
+#planSub{font-size:12px;line-height:1.5}
+#plan .actions button{min-height:44px;font-size:13px}
+@media(max-width:380px){
+  .plan-amount-row{grid-template-columns:minmax(0,1fr) auto}
+  .plan-quick{grid-template-columns:repeat(4,1fr)}
+  .plan-actions button{flex-basis:auto}
+  .pfrow2 .r-sym{min-width:50px;font-size:15px}
+  .sum-main b{font-size:17px}
+  #updatedAt{display:none}
+}
+@media(max-width:340px){
+  .pielegend{grid-template-columns:1fr 1fr}
+  .top5 .t .an-actions button{padding-inline:7px}
+}
+
+/* ===== Compact pass 2 20.12י: header, planner rows, analysts grid ===== */
+header.top{display:block;padding:9px 14px 8px}
+header.top h1{font-size:18px;display:inline-block;vertical-align:middle}
+.livebar{display:inline-flex;width:auto;max-width:calc(100% - 118px);vertical-align:middle;margin-inline-start:8px}
+.livebar .pill{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#mktStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:150px;vertical-align:middle}
+#updatedAt{display:none}
+#refreshBtn{min-height:34px;padding:5px 11px}
+.pftools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.pftools .addgrid{flex:1 1 150px}
+.pftools details.morebox{flex:1 1 130px;margin-top:0}
+.pftools details.morebox[open]{flex-basis:100%}
+.pftools #pfPending{flex-basis:100%}
+.sum-side{font-size:12px}
+.pielegend button.sel{color:var(--navy);border-color:#b9cbe2;font-weight:800}
+.pietabs button{font-size:12px;white-space:nowrap}
+.planner-head{display:none}
+.plan-strip{flex-wrap:nowrap;overflow:hidden;font-size:12px;gap:4px 10px;padding:7px 8px}
+.plan-line{margin-top:7px;font-size:12.5px;color:#33506f;font-variant-numeric:tabular-nums;line-height:1.5;overflow-wrap:break-word}
+.plan-line b{color:var(--navy)}
+.plan-actions button{font-size:13px}
+.plan-row-top{min-width:0}
+.plan-sym{overflow:hidden}
+.plan-put{flex:none}
+.top5 .t{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main big" "actions actions";gap:4px 10px;align-items:center;padding:8px 12px;min-height:0}
+.top5 .t .an-main{grid-area:main;min-width:0}
+.top5 .t .big{grid-area:big}
+.top5 .t .an-actions{grid-area:actions;display:flex;gap:6px}
+.top5 .t .an-actions button{flex:1;min-height:44px}
+.top5 .t .an-actions .pct{flex:1;text-align:center;align-self:center}
+.budgets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.budgets input{grid-column:auto;min-height:44px}
+#planSub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:380px){
+  .livebar{max-width:calc(100% - 104px)}
+  #mktStatus{max-width:104px}
+  .plan-quick{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ===== Compact pass 3 20.12י ===== */
+.plan-actions button{flex:1 1 0;min-width:0}
+.plan-strip{font-size:11.5px;gap:4px 9px}
+.plan-styles button small{display:none}
+.plan-styles button{min-height:44px}
+.plan-sym .name{display:inline;margin-inline-start:6px}
+.plan-put b{display:inline;font-size:16.5px}
+.plan-put span{display:block;font-size:11px}
+.plan-row{padding:9px 11px}
+.plan-line{margin-top:5px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-actions{margin-top:7px}
+.top5 .t{padding:7px 11px;gap:3px 10px}
+.top5 .big{font-size:16px}
+#monthlyWrap .card{padding:11px 12px}
+#monthlyWrap .card .sub{display:none}
+#monthlyWrap #planSub{display:block}
+@media(max-width:430px){.summary .stat b{font-size:12.5px}}
+
+/* ===== Compact pass 4 20.12י: planner rows tap-to-sheet ===== */
+.plan-row2{cursor:pointer}
+.plan-row2.done{opacity:.65}
+.plan-row2 .r-rank{flex:none;width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12.5px}
+#plan + .actions{flex-wrap:nowrap}
+#plan + .actions button{flex:1 1 0;min-width:0;font-size:12px;padding-inline:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){
+  .top5 .t .earn{display:none}
+  .pfrow2{padding:6px 10px;min-height:52px;gap:8px}
+  .pfrow2 .r-sym{min-width:48px;font-size:15px}
+}
+
+/* ===== Compact pass 5 20.12י: grid min-width fixes ===== */
+.plan-rows>*,.pfrows>*,.top5>*{min-width:0}
+.pfrow2{overflow:hidden}
+.sheet table.data tr{grid-template-columns:minmax(104px,36%) minmax(0,1fr)}
+.sheet table.data td:first-child{overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -623,20 +851,19 @@ body.piemode .wrap>header.top{display:block}
 <div class="screen" id="screen-portfolio">
 <section class="card" id="myPortfolioCard">
   <h2>התיק שלי</h2>
-  <p class="sub">לחץ על קובייה לפרטים. <b>קנית בבלינק? לחץ על המניה ואז "הוספתי כסף למניה", רשום סכום — והתיק יתעדכן לבד.</b></p>
-  <div class="pieopenrow"><button type="button" class="primary pieopen" id="pieOpen">חלוקת התיק — עוגה לפי סקטורים</button></div>
   <div class="pfchart" id="pfChart" style="display:none"></div>
   <div id="pfBody"></div>
-  <details class="morebox"><summary>עדכון בצילום מסך / הוספה ידנית</summary>
+  <div class="pftools">
   <div class="addgrid" style="margin-top:12px">
-    <label class="primary" tabindex="0" role="button" id="pfShotLabel" aria-label="העלה צילום מסך מבלינק">
-      העלה צילום מסך מבלינק
+    <label class="primary shotbtn" tabindex="0" role="button" id="pfShotLabel" aria-label="העלה צילום מסך מבלינק">
+      צילום מסך מבלינק
       <input type="file" id="pfShot" accept="image/*" style="display:none">
     </label>
     <span class="sub" id="pfStatus" style="margin:0" aria-live="polite"></span>
   </div>
   <div id="pfPending"></div>
-  <div class="addgrid" style="margin-top:12px">
+  <details class="morebox manualbox"><summary>הוספה ידנית / ניקוי תיק</summary>
+  <div class="addgrid" style="margin-top:10px">
     <select id="pfCatalog" aria-label="בחר מניה מהרשימה"></select>
     <input type="number" id="pfQty" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="כמות נוכחית בתיק" placeholder="כמות נוכחית בתיק (אופציונלי)">
     <input type="number" id="pfAmt" min="0" max="1000000000000" step="10" inputmode="decimal" aria-label="שווי ידני בדולרים" placeholder="או שווי ידני בדולרים (אופציונלי)">
@@ -646,6 +873,9 @@ body.piemode .wrap>header.top{display:block}
   </div>
   </details>
   <p class="priv">אחרי קנייה בבלינק לא צריך צילום מסך — לחץ "הוספתי כסף למניה", רשום סכום, והתיק יתעדכן מיד. התמונה מנותחת בדפדפן שלך בלבד ולא נשלחת לשום שרת. התיק האישי נשמר רק במכשיר שלך — כל משתמש רואה רק את התיק שלו, ואף אחד אחר לא רואה את שלך.</p>
+  <div class="actions"><button type="button" class="small danger-outline" id="pfClear">נקה את התיק שלי</button></div>
+  </details>
+  </div>
 
 
 </section>
@@ -654,6 +884,7 @@ body.piemode .wrap>header.top{display:block}
 </div>
 
 <div class="screen" id="screen-plan">
+<div class="planmode" role="group" aria-label="בחירת תוכנית"><button type="button" data-planmode="planner" class="on" aria-pressed="true">מתכנן השקעה</button><button type="button" data-planmode="monthly" aria-pressed="false">התוכנית החודשית שלי</button></div>
 <section class="card planner-card" id="plannerCard" aria-label="תוכנית השקעה">
   <div class="planner-head">
     <h2>תוכנית השקעה</h2>
@@ -662,6 +893,7 @@ body.piemode .wrap>header.top{display:block}
   <div class="planner-body" id="plannerBody"></div>
 </section>
 
+<div id="monthlyWrap" style="display:none">
 <section class="card">
   <h2>ההפקדה החודשית שלך</h2>
   <p class="sub">בחר סכום — החלוקה למניות מתעדכנת מיד.</p>
@@ -709,13 +941,14 @@ body.piemode .wrap>header.top{display:block}
   <p class="sub" id="addMsg" style="margin-top:10px"></p>
   </details>
 </section>
+</div>
 
 </div>
 
 <div class="screen" id="screen-analysts">
 <section class="card" id="analystsCard">
-  <h2>הכי כדאי עכשיו לפי צפי האנליסטים</h2>
-  <p class="sub">חמש המניות עם צפי העלייה הגבוה ביותר מהמחיר החי ליעד האנליסטים הממוצע.*</p>
+  <h2>הכי כדאי עכשיו</h2>
+  <p class="sub">צפי העלייה הגבוה ביותר ליעד האנליסטים הממוצע.*</p>
   <div class="top5" id="top5"></div>
 </section>
 
@@ -733,7 +966,6 @@ body.piemode .wrap>header.top{display:block}
 <div class="screen" id="screen-more">
 <section class="card" id="moreCard">
   <h2>עוד</h2>
-  <p class="sub">סנכרון בין המכשירים שלך, ניקוי התיק והסברים קצרים.</p>
 <details class="morebox syncbox" id="syncBox">
     <summary>סנכרון בין מכשירים — קוד אישי</summary>
     <p class="sub">לכל אדם יש קוד משלו: הקוד שלך מעביר רק את התיק שלך למכשיר אחר שלך, והחבר לא יראה אותו. שום נתון לא נשלח לשרת — הקוד עצמו מכיל את התיק, ולכן מי שיש לו את הקוד יכול לטעון את התיק. שמור אותו לעצמך ואל תשתף אותו עם אף אחד.</p>
@@ -764,11 +996,12 @@ body.piemode .wrap>header.top{display:block}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12ט</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12י</footer>
 </div>
 
 </div>
 
+<div id="sheetRoot"></div>
 <nav class="bottomnav" aria-label="ניווט ראשי" role="tablist">
   <button type="button" role="tab" data-screen="portfolio" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>תיק</button>
   <button type="button" role="tab" data-screen="pie" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 2.5A9 9 0 0 1 21.5 9H15z"/></svg>עוגה</button>
@@ -900,7 +1133,7 @@ var NON_US = {VXUS:1, ASML:1};
 var PIE_VIEWS = [
   {key:"sector", title:"חלוקה לפי סקטורים", tab:"סקטורים"},
   {key:"stock", title:"חלוקה לפי מניה", tab:"לפי מניה"},
-  {key:"type", title:"קרנות מול מניות בודדות", tab:"קרנות מול בודדות"},
+  {key:"type", title:"קרנות מול מניות בודדות", tab:"קרנות/בודדות"},
   {key:"region", title:"חלוקה לפי אזור", tab:"אזור"}
 ];
 var pieView = 0, pieSel = null, pieSelStock = null, pieAutoSel = true;
@@ -998,9 +1231,10 @@ function renderPie(){
     }).filter(function(x){ return x.v>0; });
   var total = items.reduce(function(a,x){ return a+x.v; },0);
   if(!items.length || !total){
-    pieSel = null; pieSelStock = null;
+    pieSel = null; pieSelStock = null; lastPieDetailHtml = "";
     box.innerHTML = '<div class="pieempty">עדיין אין מניות בתיק, אז אין עוגה להציג.<br>'+
       'חזור לתיק והעלה צילום מסך מבלינק — והחלוקה תופיע כאן לבד.</div>';
+    if(sheetMode==="pie") renderSheet();
     return;
   }
   var dayUsd = state.portfolio.reduce(function(a,x){
@@ -1039,33 +1273,47 @@ function renderPie(){
     return '<button type="button" data-pieview="'+i+'" class="'+(i===pieView?'on':'')+
       '" aria-pressed="'+(i===pieView)+'">'+v.tab+'</button>';
   }).join("");
-  var detail = "";
+  var detail = "", detailTitle = "", detailBar = "";
   if(selStock){
     detail = pieStockDetail(selStock, total, selGroup ? selGroup.color : "#64748b",
       selGroup && PIE_VIEWS[pieView].key!=="stock" ? selGroup.label : null);
+    detailTitle = selStock.s+" — "+selStock.name;
+    detailBar = '<button type="button" class="piedetailbar" data-piedetailopen="1">'+
+      '<i style="background:'+(selGroup?selGroup.color:"#64748b")+'"></i><span>'+esc(selStock.s)+'</span>'+
+      '<span class="db-amt">'+fmtDual(selStock.v)+' · '+fmt(selStock.v/total*100,1)+'%</span>'+
+      '<span class="db-more">פרטים ›</span></button>';
   } else if(selGroup){
-    detail = (PIE_VIEWS[pieView].key==="stock" && selGroup.members.length===1)
+    var single = (PIE_VIEWS[pieView].key==="stock" && selGroup.members.length===1);
+    detail = single
       ? pieStockDetail(selGroup.members[0], total, selGroup.color, null)
       : pieGroupDetail(selGroup, total);
+    detailTitle = single ? selGroup.members[0].s+" — "+selGroup.members[0].name : selGroup.label;
+    detailBar = '<button type="button" class="piedetailbar" data-piedetailopen="1">'+
+      '<i style="background:'+selGroup.color+'"></i><span>'+esc(selGroup.label)+'</span>'+
+      '<span class="db-amt">'+fmtDual(selGroup.v)+' · '+fmt(selGroup.v/total*100,1)+'%</span>'+
+      '<span class="db-more">פרטים ›</span></button>';
   }
+  lastPieDetailHtml = detail;
+  lastPieDetailTitle = detailTitle;
   var legend = groups.map(function(g){
     var pct = g.v/total*100;
     return '<button type="button" data-piesel="'+esc(g.label)+'" class="'+(pieSel===g.label?'sel':'')+'" aria-pressed="'+(pieSel===g.label)+'">'+
       '<i style="background:'+g.color+'"></i><span class="plabel">'+esc(g.label)+'</span>'+
-      '<span class="pamt">'+fmtDual(g.v)+'</span><span class="ppct">'+fmt(pct,pct<10?1:0)+'%</span></button>';
+      '<span class="ppct">'+fmt(pct,pct<10?1:0)+'%</span></button>';
   }).join("");
+  var totPl = pfTotalsPL();
   box.innerHTML =
     '<div class="pietotal"><b>$'+fmt(total,2)+'</b><span class="ils">₪'+fmt(total*FX_USDILS,0)+'</span></div>'+
-    '<div class="pieday '+(dayUsd>=0?'up':'down')+'">שינוי יומי (משוער): '+fmtDualSigned(dayUsd)+
-      (dayPct!=null ? ' ('+fmtPct(dayPct)+')' : '')+'</div>'+
-    plSumHtml()+
+    '<div class="pieday"><span class="'+(dayUsd>=0?'up':'down')+'">היום '+fmtDualSigned(dayUsd)+
+      (dayPct!=null ? ' ('+fmtPct(dayPct)+')' : '')+'</span>'+
+      (totPl ? ' · <span class="'+plClass(totPl.pl)+'">'+plWord(totPl.pl)+' '+fmtDualSigned(totPl.pl)+' ('+fmtPct(totPl.pct)+')</span>' : '')+'</div>'+
     '<div class="pietabs" role="group" aria-label="תצוגת חלוקה">'+tabs+'</div>'+
-    '<div class="pietitle" style="cursor:default">'+PIE_VIEWS[pieView].title+'</div>'+
-    '<div class="piehint">לחץ על פרוסה לפרטים</div>'+
+    '<div class="piehint">'+PIE_VIEWS[pieView].title+' · לחץ על פרוסה לפרטים</div>'+
     '<div class="piewrap"><svg id="pieSvg" viewBox="0 0 260 260" role="group" aria-label="'+
       PIE_VIEWS[pieView].title+'">'+paths+'</svg></div>'+
-    detail+
+    detailBar+
     '<div class="pielegend">'+legend+'</div>';
+  if(sheetMode==="pie") renderSheet();
 }
 function pieSelect(label){
   if(pieSel===label && !pieSelStock){ pieSel = null; pieAutoSel = false; }
@@ -1264,38 +1512,14 @@ function render(){
     return '<div style="width:'+x.w+'%;background:'+COLORS[i%COLORS.length]+'" title="'+x.s+' '+fmt(x.w,0)+'%"></div>';
   }).join("");
 
-  document.getElementById("plan").innerHTML = '<div class="tiles">' + state.plan.map(function(x,i){
+  document.getElementById("plan").innerHTML = '<div class="pfrows">' + state.plan.map(function(x,i){
     var m = meta(x.s), q = quotes[x.s] || {}, u = upside(x.s);
-    var open = planOpen===x.s;
-    var head = '<div class="tilehead" data-plantile="'+x.s+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
-      '<div><span class="sym">'+esc(x.s)+'</span> <span class="pct">'+fmt(x.w,0)+'%</span></div><div class="tname">'+esc(m.n)+'</div>'+
-      '<div class="tval">שים '+fmt(amts[i])+' ₪ · $'+fmt(amts[i]/FX_USDILS,0)+'</div>'+
-      '<div class="tmeta"><span class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</span>'+
-      (u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+(isEtf(x.s)?'קרן':'אין יעד')+'</span>')+
-      (state.done[x.s]?'<span class="chip up">בוצע ✓</span>':'')+'</div>'+
-      (open?'':'<div class="hint">לחץ לפרטים וקנייה</div>')+'</div>';
-    if(!open) return '<div class="tile'+(state.done[x.s]?' done':'')+'">'+head+'</div>';
-    var scenario = (u!=null) ? amts[i]*(1+u/100) : null;
-    var fromHigh = (q.hi52 && q.price) ? (q.price/q.hi52-1)*100 : null;
-    var rows =
-      '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtUsd(q.price)+'</td></tr>'+
-      '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
-      (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
-             '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
-           : '<tr><td>יעד אנליסטים</td><td>'+(isEtf(x.s)?'קרן — אין יעד':'אין נתון')+'</td></tr>')+
-      (fromHigh!=null ? '<tr><td>מרחק מהשיא השנתי</td><td>'+fmtPct(fromHigh)+'</td></tr>' : '')+
-      (scenario!=null ? '<tr><td>תרחיש: '+fmt(amts[i])+' ₪ ($'+fmt(amts[i]/FX_USDILS,0)+') ביעד*</td><td>כ־'+fmt(scenario)+' ₪ · $'+fmt(scenario/FX_USDILS,0)+'</td></tr>' : '')+
-      earningsRow(x.s);
-    return '<div class="tile open'+(state.done[x.s]?' done':'')+'">'+head+'<div class="tiledetails"><table class="data">'+rows+'</table>'+
-      '<div class="actions">'+
-        '<button type="button" class="primary" data-buy="'+x.s+'" data-amt="'+amts[i]+'">פתח בבלינק וקנה '+x.s+' ב־'+fmt(amts[i])+' ₪</button>'+
-        '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="'+amts[i]+'" data-ctx="plan">הוספתי כסף למניה</button>'+
-        '<label class="done"><input type="checkbox" data-done="'+x.s+'"'+(state.done[x.s]?' checked':'')+'> בוצע</label>'+
-        '<span class="editctl"><button type="button" data-dec="'+x.s+'" title="הקטן אחוז">−</button>'+
-        '<span>'+fmt(x.w,0)+'%</span>'+
-        '<button type="button" data-inc="'+x.s+'" title="הגדל אחוז">+</button></span>'+
-        '<button type="button" class="small" data-remove="'+x.s+'">הסר</button>'+
-      '</div>'+buyBox(x.s,'plan')+'</div></div>';
+    return '<div class="pfrow2'+(state.done[x.s]?' done':'')+'" data-plantile="'+x.s+'" role="button" tabindex="0" aria-label="'+esc(x.s)+' — לחץ לפרטים וקנייה">'+
+      '<span class="r-sym">'+esc(x.s)+'</span>'+
+      '<span class="r-main"><b>שים '+fmt(amts[i])+' ₪ · $'+fmt(amts[i]/FX_USDILS,0)+'</b><small>'+esc(m.n)+' · '+fmt(x.w,0)+'% מההפקדה</small></span>'+
+      '<span class="r-meta">'+(u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+(isEtf(x.s)?'קרן':'אין יעד')+'</span>')+
+      (state.done[x.s]?'<small class="up">בוצע ✓</small>':'<small class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</small>')+'</span>'+
+      '<span class="r-chev" aria-hidden="true">‹</span></div>';
   }).join("") + '</div>';
 
 
@@ -1305,11 +1529,12 @@ function render(){
     .sort(function(a,b){ return b.u-a.u; }).slice(0,5);
   document.getElementById("top5").innerHTML = ranked.map(function(x){
     var inPlan = state.plan.some(function(p){return p.s===x.s;});
-    return '<div class="t"><div><b>'+esc(x.s)+'</b> <span class="name">'+esc(x.n)+'</span>'+earningsLine(x.s)+'</div>'+
-      '<div style="display:flex;gap:10px;align-items:center"><span class="big '+(x.u>=0?'up':'down')+'">'+fmtPct(x.u)+'</span>'+
-      (inPlan ? '<span class="pct">בתוכנית</span>' : '<button type="button" class="small" data-add="'+x.s+'">הוסף לתוכנית</button>')+
-      '<button type="button" class="small bought" data-bought="'+x.s+'" data-amt="500" data-ctx="top">הוספתי כסף למניה</button>'+
-      '</div></div>'+buyBox(x.s,'top');
+    return '<div class="t"><div class="an-main"><b>'+esc(x.s)+'</b> <span class="earn">'+earningsLine(x.s).replace(/<[^>]+>/g,"")+'</span><span class="name">'+esc(x.n)+'</span></div>'+
+      '<span class="big '+(x.u>=0?'up':'down')+'">'+fmtPct(x.u)+'</span>'+
+      '<div class="an-actions">'+
+      (inPlan ? '<span class="pct">בתוכנית</span>' : '<button type="button" class="small" data-add="'+x.s+'" aria-label="הוסף את '+x.s+'">הוסף לתוכנית</button>')+
+      '<button type="button" class="small bought" data-bought="'+x.s+'" data-amt="500" data-ctx="top" aria-label="הוספתי כסף ל'+x.s+'">הוספתי ₪</button>'+
+      '</div></div>';
   }).join("");
 
   var sel = document.getElementById("catalog");
@@ -1807,67 +2032,35 @@ function renderPortfolio(){
   renderDonut();
   renderPie();
   if(!state.portfolio.length){
-    body.innerHTML = '<div class="pfempty">עדיין אין מניות בתיק האישי שלך.<br>העלה צילום מסך מבלינק או הוסף מניה ידנית למטה.</div>';
+    body.innerHTML = '<div class="pfempty">עדיין אין מניות בתיק שלך.<br>העלה צילום מסך מבלינק למטה — והתיק ייבנה לבד.</div>';
+    renderSheet();
     return;
   }
   var plChanged=false;
   state.portfolio.forEach(function(x){ if(pfEnsureInvested(x)) plChanged=true; });
   if(plChanged) save();
-  var total = state.portfolio.reduce(function(a,x){ return a+pfValueCur(x); },0);
   var dayUsd = state.portfolio.reduce(function(a,x){
     var q=quotes[x.s]||{}; return a + ((q.chgPct!=null && q.chgPct>-100) ? pfValueUsd(x)*q.chgPct/(100+q.chgPct) : 0);
   },0);
-  var dayCur = PF_CUR==="₪" ? dayUsd*FX_USDILS : dayUsd;
-  var wUp=0,wSum=0;
-  state.portfolio.forEach(function(x){ var u=upside(x.s), v=pfValueUsd(x); if(u!=null&&v>0){wUp+=u*v;wSum+=v;} });
   var totalUsd = state.portfolio.reduce(function(a,x){ return a+pfValueUsd(x); },0);
-  var sumHtml = '<div class="pfsum">'+
-    '<div class="stat"><b class="dualval">'+fmtDual(totalUsd)+'</b><span>שווי תיק חי</span></div>'+
-    '<div class="stat"><b class="dualval '+(dayUsd>=0?'up':'down')+'">'+fmtDualSigned(dayUsd)+'</b><span>שינוי היום (משוער)</span></div>'+
-    '<div class="stat"><b>'+(wSum?fmtPct(wUp/wSum):"—")+'</b><span>צפי אנליסטים משוקלל*</span></div></div>';
-  body.innerHTML = sumHtml + plSumHtml() + undoBar() + undoSellBar() + '<div class="tiles">' + state.portfolio.map(function(x){
-    var m = meta(x.s), q = quotes[x.s] || {}, u = upside(x.s);
+  var dayPct = (totalUsd-dayUsd)>0 ? dayUsd/(totalUsd-dayUsd)*100 : null;
+  var totPl = pfTotalsPL();
+  var sumHtml = '<div class="sumstrip"><div class="sum-main"><span>שווי תיק חי</span><b>'+fmtDual(totalUsd)+'</b></div>'+
+    '<div class="sum-side"><span class="'+(dayUsd>=0?'up':'down')+'"><span class="lbl">היום</span> '+(dayUsd>=0?'+':'−')+'$'+fmt(Math.abs(dayUsd),2)+(dayPct!=null?' ('+fmtPct(dayPct)+')':'')+'</span>'+
+    (totPl ? '<span class="'+plClass(totPl.pl)+'"><span class="lbl">'+plWord(totPl.pl)+'</span> '+(totPl.pl>=0?'+':'−')+'$'+fmt(Math.abs(totPl.pl),2)+' ('+fmtPct(totPl.pct)+')</span>' : '')+
+    '</div></div>';
+  body.innerHTML = sumHtml + undoBar() + undoSellBar() + '<div class="pfrows">' + state.portfolio.map(function(x){
+    var m = meta(x.s), q = quotes[x.s] || {};
     var liveVal = pfValueCur(x);
     var plx = pfPL(x);
-    var open = pfOpen===x.s;
-    var head = '<div class="tilehead" data-tile="'+x.s+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
-      '<div><span class="sym">'+esc(x.s)+'</span></div><div class="tname">'+esc(m.n)+'</div>'+
-      '<div class="tval">'+(liveVal?fmtDual(pfValueUsd(x)):'—')+'</div>'+
-      '<div class="tmeta"><span class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</span>'+
-      (u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+(isEtf(x.s)?'קרן':'אין יעד')+'</span>')+
-      (plx?'<span class="chip '+plClass(plx.pl)+'">'+plWord(plx.pl)+' '+fmtPct(plx.pct)+'</span>':'')+'</div>'+
-      (open?'':'<div class="hint">לחץ לפרטים ופעולות</div>')+'</div>';
-    if(!open) return '<div class="tile">'+head+'</div>';
-    var scenario = (u!=null && liveVal) ? pfValueUsd(x)*(1+u/100) : null;
-    var rows =
-      '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtUsd(q.price)+'</td></tr>'+
-      '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
-      (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
-             '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
-           : '<tr><td>יעד אנליסטים</td><td>אין נתון</td></tr>')+
-      (Number(x.qty)>0 ? '<tr><td>כמות מניות'+(x.est?' (משוערת)':'')+'</td><td>'+fmtQty(x.qty)+'</td></tr>' : '')+
-      (liveVal ? '<tr><td>שווי חי (כמות × מחיר)</td><td>'+fmtDual(pfValueUsd(x))+' <span class="pct">(דולר '+fmt(FX_USDILS,3)+' ₪)</span></td></tr>' : '')+
-      (plx ? '<tr><td>הכנסת בסך הכול</td><td>'+fmtDual(plx.inv)+'</td></tr>'+
-             '<tr><td>'+plWord(plx.pl)+' מההכנסה</td><td class="'+plClass(plx.pl)+'">'+fmtDualSigned(plx.pl)+' ('+fmtPct(plx.pct)+')</td></tr>' : '')+
-      (scenario!=null ? '<tr><td>תרחיש ביעד האנליסטים*</td><td>כ־'+fmtDual(scenario)+'</td></tr>' : '')+
-      earningsRow(x.s)+
-      '<tr><td>מה אומרים האנליסטים</td><td>'+recommendation(x.s)+'</td></tr>';
-    return '<div class="tile open">'+head+'<div class="tiledetails">'+plLineHtml(x)+'<table class="data">'+rows+'</table>'+
-      '<div class="qtyedit"><label for="qty-'+x.s+'">כמות נוכחית בתיק (מתעדכנת לבד)</label>'+
-      '<input type="number" id="qty-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfqty="'+x.s+'" value="'+(Number(x.qty)>0?x.qty:"")+'" placeholder="למשל 0.5"><div class="qtyhint">בדרך כלל לא צריך לגעת בזה — הכמות מתעדכנת לבד כשמוסיפים או מסירים כסף מהמניה.</div></div>'+
-      '<div class="invedit"><label for="inv-'+x.s+'">כמה הכנסת למניה הזו בסך הכול?</label>'+
-      '<div class="invrow"><input type="number" id="inv-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfinv="'+x.s+'" value="'+(plx?fmt(plx.inv,2).replace(/,/g,""):"")+'" placeholder="למשל 100" aria-label="כמה הכנסת ל'+x.s+' בסך הכול">'+
-      '<select data-pfinvcur="'+x.s+'" aria-label="מטבע סכום ההשקעה"><option value="$" selected>$ דולר</option><option value="₪">₪ שקל</option></select></div>'+
-      '<div class="qtyhint">לפי הסכום הזה מחושב הרווח/הפסד של המניה. אם לא תשנה אותו, החישוב מתחיל מהשווי כשהמניה נוספה לכאן. אפשר לרשום בשקלים ולבחור ₪, ומחיקה של הסכום מאפסת את החישוב מהשווי של עכשיו.</div></div>'+
-      '<div class="actions"><button type="button" class="primary" data-buy="'+x.s+'" data-amt="500">פתח בבלינק את '+x.s+'</button>'+
-      '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="500" data-ctx="pf">הוספתי כסף למניה</button>'+
-      '<button type="button" class="sold" data-sold="'+x.s+'">הסרתי כסף מהמניה</button>'+
-      '<button type="button" class="small" data-pfremove="'+x.s+'">הסר מהתיק שלי</button></div>'+
-      buyBox(x.s,'pf') + sellBox(x.s) +'</div></div>';
-  }).join("") + '</div>' +
-  '<div class="actions"><button type="button" class="small" id="pfClear">נקה את התיק שלי</button></div>';
-  var clr = document.getElementById("pfClear");
-  if(clr) clr.addEventListener("click", function(){ state.portfolio=[]; pfOpen=null; state.lastBuy=null; state.lastSell=null; buyForm={sym:null,amt:0,ctx:null}; sellForm={sym:null,amt:0,confirmFull:false}; save(); render(); toast("התיק האישי נוקה"); });
+    return '<div class="pfrow2" data-tile="'+x.s+'" role="button" tabindex="0" aria-label="'+esc(x.s)+' — לחץ לפרטים ופעולות">'+
+      '<span class="r-sym">'+esc(x.s)+'</span>'+
+      '<span class="r-main"><b>'+(liveVal?fmtDual(pfValueUsd(x)):'—')+'</b><small>'+esc(m.n)+'</small></span>'+
+      '<span class="r-meta"><span class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</span>'+
+      (plx ? '<small class="'+plClass(plx.pl)+'">'+plWord(plx.pl)+' '+fmtPct(plx.pct)+'</small>' : '')+'</span>'+
+      '<span class="r-chev" aria-hidden="true">‹</span></div>';
+  }).join("") + '</div>';
+  renderSheet();
 }
 function pfAddSymbol(sym, amt, cur, qty, est, quiet){
   sym = (sym||"").trim().toUpperCase();
@@ -2178,7 +2371,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12ט" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12י" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -2271,7 +2464,7 @@ document.body.addEventListener("click", function(e){
   var d = el ? el.dataset : {};
   if(d.pfremove){
     state.portfolio = state.portfolio.filter(function(x){return x.s!==d.pfremove;});
-    if(pfOpen===d.pfremove) pfOpen=null;
+    if(pfOpen===d.pfremove){ pfOpen=null; if(sheetMode==="pf") sheetMode=null; }
     if(buyForm.sym===d.pfremove) buyForm={sym:null,amt:0,ctx:null};
     if(state.lastBuy && state.lastBuy.sym===d.pfremove) state.lastBuy=null;
     if(state.lastSell && state.lastSell.sym===d.pfremove) state.lastSell=null;
@@ -2300,14 +2493,14 @@ document.getElementById("refreshBtn").addEventListener("click", function(){
 document.body.addEventListener("click", function(e){
   var el = e.target.closest ? e.target.closest("[data-tile],[data-plantile],[data-bought],[data-buymode],[data-sellmode],[data-buyquick],[data-buyconfirm],[data-buycancel],[data-undobuy],[data-sold],[data-sellquick],[data-sellconfirm],[data-sellfull],[data-sellcancel],[data-undosell],[data-buy],[data-add],[data-remove],[data-inc],[data-dec],[data-pfremove],[data-pfadd]") : null;
   var d = el ? el.dataset : {};
-  if(d.tile){ pfOpen = (pfOpen===d.tile ? null : d.tile); renderPortfolio(); }
-  if(d.plantile){ planOpen = (planOpen===d.plantile ? null : d.plantile); render(); }
-  if(d.bought){ sellForm={sym:null,amt:0,confirmFull:false}; buyForm = {sym:d.bought, amt:Number(d.amt)||500, qty:"", mode:"amt", ctx:d.ctx||'pf'}; pfOpen=d.bought; if(typeof planOpen!=="undefined") planOpen=d.bought; if(typeof render==="function") render(); else renderPortfolio(); var bi=document.getElementById("buyAmt"); if(bi){ var bb=bi.closest(".buybox"); if(bb&&bb.scrollIntoView) bb.scrollIntoView({behavior:"smooth",block:"center"}); bi.focus({preventScroll:true}); bi.select(); } }
+  if(d.tile){ if(sheetMode==="pf" && pfOpen===d.tile){ closeSheet(); } else { sheetMode="pf"; pfOpen=d.tile; planOpen=null; renderPortfolio(); } }
+  if(d.plantile){ if(sheetMode==="plan" && planOpen===d.plantile){ closeSheet(); } else { sheetMode="plan"; planOpen=d.plantile; pfOpen=d.plantile; render(); } }
+  if(d.bought){ sellForm={sym:null,amt:0,confirmFull:false}; buyForm = {sym:d.bought, amt:Number(d.amt)||500, qty:"", mode:"amt", ctx:d.ctx||'pf'}; pfOpen=d.bought; sheetMode = (d.ctx==="plan" ? "plan" : "pf"); if(typeof planOpen!=="undefined") planOpen=d.bought; if(typeof render==="function") render(); else renderPortfolio(); var bi=document.getElementById("buyAmt"); if(bi){ bi.focus({preventScroll:true}); bi.select(); } }
   if(d.buymode) switchFormMode("buy", d.buymode);
   if(d.sellmode) switchFormMode("sell", d.sellmode);
   if(d.buyquick){ var qi=document.getElementById("buyAmt"); if(qi){ qi.value=d.buyquick; if(buyForm.mode==="qty") buyForm.qty=d.buyquick; else buyForm.amt=d.buyquick; updateConv("buy"); qi.focus(); qi.select(); } }
   if(d.undobuy) undoLastBuy();
-  if(d.sold){ sellForm = {sym:d.sold, amt:"", qty:"", mode:"amt", confirmFull:false}; buyForm={sym:null,amt:0,ctx:null}; pfOpen=d.sold; if(typeof render==="function") render(); else renderPortfolio(); var si=document.getElementById("sellAmt"); if(si){ var sb=si.closest(".sellbox"); if(sb&&sb.scrollIntoView) sb.scrollIntoView({behavior:"smooth",block:"center"}); si.focus({preventScroll:true}); } }
+  if(d.sold){ sellForm = {sym:d.sold, amt:"", qty:"", mode:"amt", confirmFull:false}; buyForm={sym:null,amt:0,ctx:null}; pfOpen=d.sold; sheetMode="pf"; if(typeof render==="function") render(); else renderPortfolio(); var si=document.getElementById("sellAmt"); if(si){ si.focus({preventScroll:true}); } }
   if(d.sellquick){ var exq = state.portfolio.filter(function(x){return x.s===sellForm.sym;})[0]; var sqi=document.getElementById("sellAmt"); if(sqi){ var allVal = exq ? (sellForm.mode==="qty" ? (Number(exq.qty)>0?Number(exq.qty):pfDeriveQty(exq)) : Math.round(pfValueUsd(exq)*FX_USDILS*100)/100) : d.sellquick; sqi.value = (d.sellquick==="all") ? allVal : d.sellquick; if(sellForm.mode==="qty") sellForm.qty=sqi.value; else sellForm.amt=sqi.value; sellForm.confirmFull=false; updateConv("sell"); sqi.focus(); sqi.select(); } }
   if(d.undosell) undoLastSell();
   if(d.sellconfirm) doSell(d.sellconfirm,false);
@@ -2495,40 +2688,27 @@ function plannerResultsHtml(){
     return '<div class="plan-note"><h3>הזן סכום בין 100 ל־1,000,000 ₪</h3>התוכנית תתעדכן מיד.</div>';
   if(plannerState.doneKey !== plannerKey()){ plannerState.done = {}; plannerState.doneKey = plannerKey(); plannerSave(); }
   var plan = plannerCompute(amount, styleKey);
+  lastPlannerPlan = plan;
   var doneCount = plan.items.filter(function(x){ return plannerState.done[x.s]; }).length;
   var doneIls = plan.items.reduce(function(a,x){ return a+(plannerState.done[x.s]?x.ils:0); },0);
   var stockUps = plan.items.filter(function(x){ return x.upside!=null; });
   var wUps = stockUps.length ? stockUps.reduce(function(a,x){return a+x.upside*x.ils;},0) /
     Math.max(1, stockUps.reduce(function(a,x){return a+x.ils;},0)) : null;
-  var html = '<div class="plan-summary">'+
-    '<div class="stat"><b>'+fmt(amount,0)+' ₪</b><span>סכום ההשקעה</span></div>'+
-    '<div class="stat"><b>$'+fmt(amount/FX_USDILS,0)+'</b><span>בדולרים</span></div>'+
-    '<div class="stat"><b>'+fmt(plan.etfPct,0)+'% בקרנות</b><span>השאר במניות בודדות</span></div>'+
-    '<div class="stat"><b>'+(wUps==null?"—":fmtPct(wUps))+'</b><span>צפי אנליסטים למניות*</span></div></div>';
-  html += '<div class="plan-bar" aria-hidden="true">'+plan.items.map(function(x,i){
-    return '<div style="width:'+x.w+'%;background:'+PLANNER_COLORS[i%PLANNER_COLORS.length]+'"></div>';
-  }).join("")+'</div>';
+  var html = '<div class="plan-strip"><span>'+fmt(amount,0)+' ₪ · $'+fmt(amount/FX_USDILS,0)+'</span>'+
+    '<span>'+fmt(plan.etfPct,0)+'% קרנות</span>'+
+    '<span>צפי* '+(wUps==null?"—":fmtPct(wUps))+'</span></div>';
   html += '<div class="plan-rows">'+plan.items.map(function(x,i){
     var m = meta(x.s), done = !!plannerState.done[x.s];
     var analyst = x.target ?
       'יעד $'+fmt(x.target,0)+' · צפי <span class="'+(x.upside>=0?'up':'down')+'">'+fmtPct(x.upside)+'</span>' :
-      'קרן מפוזרת — בלי יעד אנליסטים';
-    return '<article class="plan-row'+(done?' done':'')+'">'+
-      '<div class="plan-row-top"><div class="plan-rank" style="background:'+PLANNER_COLORS[i%PLANNER_COLORS.length]+'">'+(i+1)+'</div>'+
-      '<div class="plan-sym"><span class="sym">'+esc(x.s)+'</span> <span class="chip">'+esc(sectorOf(x.s))+'</span>'+
-      '<span class="name">'+esc(m.n)+'</span></div>'+
-      '<div class="plan-put"><b>שים '+fmt(x.ils,0)+' ₪</b><span>$'+fmt(x.usd,0)+' · '+fmt(x.w,0)+'% מהסכום</span></div></div>'+
-      '<div class="plan-meta">'+
-      '<div><span>כמות מניות משוערת</span><b>כ־'+(x.qty!=null?fmt(x.qty,x.qty<1?4:3):"—")+' מניות</b></div>'+
-      '<div><span>מחיר מניה חי</span><b>'+(x.price?fmtDual(x.price):"—")+'</b></div>'+
-      '<div><span>מה האנליסטים אומרים</span><b>'+analyst+'</b></div></div>'+
-      '<p class="plan-why"><b>למה בתוכנית:</b> '+esc(x.why)+
-      (x.share>=0.15 ? ' כבר יש לך '+fmt(x.share*100,0)+'% מהתיק ב־'+esc(x.s)+', לכן החלק כאן מוקטן.' : '')+'</p>'+
-      '<div class="plan-actions">'+
-      '<button type="button" class="primary" data-buy="'+esc(x.s)+'">פתח בבלינק את '+esc(x.s)+'</button>'+
-      (done ? '<button type="button" class="plan-done-btn" disabled>בוצע ✓ נוסף לתיק</button>'
-            : '<button type="button" class="plan-done-btn" data-plandone="'+esc(x.s)+'" data-amt="'+x.ils+'">בוצע — הוסף לתיק</button>')+
-      '</div></article>';
+      'קרן מפוזרת';
+    return '<div class="pfrow2 plan-row2'+(done?' done':'')+'" data-planwhy="'+esc(x.s)+'" role="button" tabindex="0" aria-label="'+esc(x.s)+' — לחץ לפרטים, למה וקנייה">'+
+      '<span class="r-rank" style="background:'+PLANNER_COLORS[i%PLANNER_COLORS.length]+'">'+(i+1)+'</span>'+
+      '<span class="r-sym">'+esc(x.s)+'</span>'+
+      '<span class="r-main"><b>שים '+fmt(x.ils,0)+' ₪</b><small>$'+fmt(x.usd,0)+' · כ־'+(x.qty!=null?fmt(x.qty,x.qty<1?4:3):"—")+' מניות</small></span>'+
+      '<span class="r-meta">'+(x.upside!=null?'<span class="'+(x.upside>=0?'up':'down')+'">צפי '+fmtPct(x.upside)+'</span>':'<span class="chip">קרן</span>')+
+      (done?'<small class="up">בוצע ✓</small>':'<small>'+fmt(x.w,0)+'%</small>')+'</span>'+
+      '<span class="r-chev" aria-hidden="true">‹</span></div>';
   }).join("")+'</div>';
   if(doneCount){
     html += '<div class="plan-progress"><span>בוצעו '+doneCount+' מתוך '+plan.items.length+' · '+fmt(doneIls,0)+' ₪</span>'+
@@ -2543,12 +2723,12 @@ function plannerResultsHtml(){
   } else {
     pfNote = "אין עדיין תיק בדף, אז התוכנית בנויה מאפס. אם תעלה צילום מסך מבלינק, התוכנית תתחשב במה שכבר יש לך.";
   }
-  html += '<div class="plan-note"><h3>הדרך הטובה ביותר לבצע</h3><ol>'+
+  html += '<details class="plan-note-d"><summary>הדרך הטובה ביותר לבצע</summary><div class="plan-note"><ol>'+
     '<li>בבלינק, קנה כל מניה בדיוק בסכום שכתוב לידה — הסכומים מסתכמים ל־'+fmt(amount,0)+' ₪.</li>'+
     '<li>הכמות היא משוערת לפי המחיר החי; בבלינק קונים לפי סכום, והכמות המדויקת תיקבע בביצוע.</li>'+
     '<li>אחרי כל קנייה לחץ "בוצע — הוסף לתיק", והתיק כאן יתעדכן לבד.</li>'+
     '<li>השקעה קבועה כל חודש באותו סגנון עדיפה על ניסיון לתזמן קפיצות. אל תרדוף אחרי מניה שכבר קפצה.</li></ol>'+
-    '<div>'+pfNote+'</div></div>';
+    '<div>'+pfNote+'</div></div></details>';
   html += '<p class="plan-disclaimer">* צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחת תשואה — המחיר יכול גם לרדת. התוכנית היא כלי עזר לחלוקה מאוזנת, לא ייעוץ השקעות אישי. ההחלטה והביצוע בבלינק הם שלך.</p>';
   return html;
 }
@@ -2804,7 +2984,184 @@ function syncParseCode(raw){
 
 
 
-/* ===== Bottom tabs 20.12ט ===== */
+
+/* ===== Bottom sheet 20.12י: details open in a drawer, tabs stay one screen ===== */
+var sheetMode = null; /* 'pf' | 'plan' | 'pie' | 'why' | null */
+var lastPlannerPlan = null, whySym = null;
+var lastPieDetailHtml = "", lastPieDetailTitle = "";
+function pfSheetDetailsHtml(x){
+  var m = meta(x.s), q = quotes[x.s] || {}, u = upside(x.s);
+  var liveVal = pfValueCur(x);
+  var plx = pfPL(x);
+  var scenario = (u!=null && liveVal) ? pfValueUsd(x)*(1+u/100) : null;
+  var rows =
+    '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtDual(q.price)+'</td></tr>'+
+    '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
+    (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
+           '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
+         : '<tr><td>יעד אנליסטים</td><td>אין נתון</td></tr>')+
+    (Number(x.qty)>0 ? '<tr><td>כמות מניות'+(x.est?' (משוערת)':'')+'</td><td>'+fmtQty(x.qty)+'</td></tr>' : '')+
+    (liveVal ? '<tr><td>שווי חי (כמות × מחיר)</td><td>'+fmtDual(pfValueUsd(x))+' <span class="pct">(דולר '+fmt(FX_USDILS,3)+' ₪)</span></td></tr>' : '')+
+    (plx ? '<tr><td>הכנסת בסך הכול</td><td>'+fmtDual(plx.inv)+'</td></tr>'+
+           '<tr><td>'+plWord(plx.pl)+' מההכנסה</td><td class="'+plClass(plx.pl)+'">'+fmtDualSigned(plx.pl)+' ('+fmtPct(plx.pct)+')</td></tr>' : '')+
+    (scenario!=null ? '<tr><td>תרחיש ביעד האנליסטים*</td><td>כ־'+fmtDual(scenario)+'</td></tr>' : '')+
+    earningsRow(x.s)+
+    '<tr><td>מה אומרים האנליסטים</td><td>'+recommendation(x.s)+'</td></tr>';
+  var buyCtx = (buyForm.sym===x.s && buyForm.ctx) ? buyForm.ctx : 'pf';
+  return plLineHtml(x)+'<table class="data">'+rows+'</table>'+
+    '<div class="actions"><button type="button" class="primary" data-buy="'+x.s+'" data-amt="500">פתח בבלינק את '+x.s+'</button>'+
+    '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="500" data-ctx="pf">הוספתי כסף למניה</button>'+
+    '<button type="button" class="sold" data-sold="'+x.s+'">הסרתי כסף מהמניה</button></div>'+
+    buyBox(x.s, buyCtx) + sellBox(x.s) +
+    '<details class="morebox"><summary>עריכת כמות / סכום שהוכנס / הסרה מהתיק</summary>'+
+    '<div class="qtyedit"><label for="qty-'+x.s+'">כמות נוכחית בתיק (מתעדכנת לבד)</label>'+
+    '<input type="number" id="qty-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfqty="'+x.s+'" value="'+(Number(x.qty)>0?x.qty:"")+'" placeholder="למשל 0.5"><div class="qtyhint">בדרך כלל לא צריך לגעת בזה — הכמות מתעדכנת לבד כשמוסיפים או מסירים כסף מהמניה.</div></div>'+
+    '<div class="invedit"><label for="inv-'+x.s+'">כמה הכנסת למניה הזו בסך הכול?</label>'+
+    '<div class="invrow"><input type="number" id="inv-'+x.s+'" min="0" step="any" inputmode="decimal" data-pfinv="'+x.s+'" value="'+(plx?fmt(plx.inv,2).replace(/,/g,""):"")+'" placeholder="למשל 100" aria-label="כמה הכנסת ל'+x.s+' בסך הכול">'+
+    '<select data-pfinvcur="'+x.s+'" aria-label="מטבע סכום ההשקעה"><option value="$" selected>$ דולר</option><option value="₪">₪ שקל</option></select></div>'+
+    '<div class="qtyhint">לפי הסכום הזה מחושב הרווח/הפסד של המניה. אפשר לרשום בשקלים ולבחור ₪, ומחיקה של הסכום מאפסת את החישוב מהשווי של עכשיו.</div></div>'+
+    '<div class="actions"><button type="button" class="small danger-outline" data-pfremove="'+x.s+'">הסר מהתיק שלי</button></div></details>';
+}
+function planSheetDetailsHtml(sym){
+  if(typeof amounts!=="function") return "";
+  var idx = -1;
+  state.plan.forEach(function(x,i){ if(x.s===sym) idx=i; });
+  if(idx<0) return "";
+  var x = state.plan[idx], amts = amounts();
+  var m = meta(x.s), q = quotes[x.s] || {}, u = upside(x.s);
+  var scenario = (u!=null) ? amts[idx]*(1+u/100) : null;
+  var fromHigh = (q.hi52 && q.price) ? (q.price/q.hi52-1)*100 : null;
+  var rows =
+    '<tr><td>שים החודש</td><td>'+fmt(amts[idx])+' ₪ · $'+fmt(amts[idx]/FX_USDILS,0)+' ('+fmt(x.w,0)+'% מההפקדה)</td></tr>'+
+    '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtDual(q.price)+'</td></tr>'+
+    '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
+    (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
+           '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
+         : '<tr><td>יעד אנליסטים</td><td>'+(isEtf(x.s)?'קרן — אין יעד':'אין נתון')+'</td></tr>')+
+    (fromHigh!=null ? '<tr><td>מרחק מהשיא השנתי</td><td>'+fmtPct(fromHigh)+'</td></tr>' : '')+
+    (scenario!=null ? '<tr><td>תרחיש: '+fmt(amts[idx])+' ₪ ביעד*</td><td>כ־'+fmt(scenario)+' ₪ · $'+fmt(scenario/FX_USDILS,0)+'</td></tr>' : '')+
+    earningsRow(x.s);
+  return '<table class="data">'+rows+'</table>'+
+    '<div class="actions">'+
+      '<button type="button" class="primary" data-buy="'+x.s+'" data-amt="'+amts[idx]+'">פתח בבלינק וקנה '+x.s+' ב־'+fmt(amts[idx])+' ₪</button>'+
+      '<button type="button" class="bought" data-bought="'+x.s+'" data-amt="'+amts[idx]+'" data-ctx="plan">הוספתי כסף למניה</button>'+
+      '<label class="done"><input type="checkbox" data-done="'+x.s+'"'+(state.done[x.s]?' checked':'')+'> בוצע</label>'+
+      '<span class="editctl"><button type="button" data-dec="'+x.s+'" title="הקטן אחוז">−</button>'+
+      '<span>'+fmt(x.w,0)+'%</span>'+
+      '<button type="button" data-inc="'+x.s+'" title="הגדל אחוז">+</button></span>'+
+      '<button type="button" class="small" data-remove="'+x.s+'">הסר מהתוכנית</button>'+
+    '</div>'+buyBox(x.s,'plan');
+}
+function sheetContent(){
+  if(sheetMode==="why" && whySym && lastPlannerPlan){
+    var wx = null;
+    lastPlannerPlan.items.forEach(function(it){ if(it.s===whySym) wx = it; });
+    if(wx){
+      var wm = meta(wx.s);
+      var wAnalyst = wx.target ?
+        'יעד אנליסטים $'+fmt(wx.target,0)+' · צפי '+(wx.upside>=0?'+':'')+fmt(wx.upside,1)+'% מהמחיר החי.' :
+        'קרן מפוזרת — אין יעד אנליסטים, הפיזור הוא היתרון.';
+      return {title: esc(wx.s)+' <span class="pdname">'+esc(wm.n)+'</span>',
+        html: '<p class="plan-why" style="font-size:15px;line-height:1.7"><b>למה בתוכנית:</b> '+esc(wx.why)+
+          (wx.share>=0.15 ? ' כבר יש לך '+fmt(wx.share*100,0)+'% מהתיק ב־'+esc(wx.s)+', לכן החלק כאן מוקטן.' : '')+'</p>'+
+          '<table class="data">'+
+          '<tr><td>שים</td><td>'+fmt(wx.ils,0)+' ₪ · $'+fmt(wx.usd,0)+' ('+fmt(wx.w,0)+'% מהסכום)</td></tr>'+
+          '<tr><td>כמות משוערת</td><td>כ־'+(wx.qty!=null?fmt(wx.qty,wx.qty<1?4:3):"—")+' מניות</td></tr>'+
+          '<tr><td>מחיר מניה חי</td><td>'+(wx.price?fmtDual(wx.price):"—")+'</td></tr>'+
+          '<tr><td>מה האנליסטים אומרים</td><td>'+wAnalyst+'</td></tr>'+
+          '<tr><td>סקטור</td><td>'+esc(sectorOf(wx.s))+'</td></tr></table>'+
+          '<div class="actions"><button type="button" class="primary" data-buy="'+esc(wx.s)+'">פתח בבלינק את '+esc(wx.s)+'</button>'+
+          (plannerState.done[wx.s] ? '<button type="button" class="plan-done-btn" disabled>בוצע ✓ נוסף לתיק</button>'
+            : '<button type="button" class="plan-done-btn" data-plandone="'+esc(wx.s)+'" data-amt="'+wx.ils+'">בוצע — הוסף לתיק</button>')+
+          '</div>'};
+    }
+  }
+  if(sheetMode==="pie"){
+    if(!lastPieDetailHtml) return null;
+    return {title: esc(lastPieDetailTitle||"פרטי פרוסה"), html: lastPieDetailHtml};
+  }
+  if(sheetMode==="plan" && planOpen){
+    var ph = planSheetDetailsHtml(planOpen);
+    if(ph) return {title: esc(planOpen)+' <span class="pdname">'+esc(meta(planOpen).n)+'</span>', html: ph};
+  }
+  if(!pfOpen) return null;
+  var x = state.portfolio.filter(function(p){ return p.s===pfOpen; })[0];
+  if(x) return {title: esc(x.s)+' <span class="pdname">'+esc(meta(x.s).n)+'</span>', html: pfSheetDetailsHtml(x)};
+  /* stock not in portfolio yet (analysts / planner "added money") */
+  var m = meta(pfOpen), q = quotes[pfOpen] || {}, u = upside(pfOpen);
+  var rows = '<tr><td>מחיר '+(q.live?'חי':'אחרון ידוע')+'</td><td>'+fmtDual(q.price)+'</td></tr>'+
+    '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
+    (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
+           '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
+         : '<tr><td>יעד אנליסטים</td><td>'+(isEtf(pfOpen)?'קרן — אין יעד':'אין נתון')+'</td></tr>')+
+    earningsRow(pfOpen);
+  return {title: esc(pfOpen)+' <span class="pdname">'+esc(m.n)+'</span>',
+    html: '<table class="data">'+rows+'</table>'+
+      '<div class="actions"><button type="button" class="primary" data-buy="'+pfOpen+'">פתח בבלינק את '+pfOpen+'</button></div>'+
+      buyBox(pfOpen, (buyForm.sym===pfOpen && buyForm.ctx) ? buyForm.ctx : 'top')};
+}
+function renderSheet(){
+  var root = document.getElementById("sheetRoot");
+  if(!root) return;
+  var c = sheetContent();
+  if(!c){
+    root.innerHTML = "";
+    document.body.classList.remove("sheetopen");
+    return;
+  }
+  var prev = root.querySelector(".sheet");
+  var prevScroll = prev ? prev.scrollTop : 0;
+  root.innerHTML = '<div class="sheet-backdrop" data-sheetclose="1"></div>'+
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="פרטים">'+
+    '<div class="sheet-handle"></div>'+
+    '<div class="sheet-head"><h3>'+c.title+'</h3>'+
+    '<button type="button" class="sheet-close" data-sheetclose="1" aria-label="סגור">✕</button></div>'+
+    c.html+'</div>';
+  document.body.classList.add("sheetopen");
+  var sh = root.querySelector(".sheet");
+  if(sh && prevScroll) sh.scrollTop = prevScroll;
+}
+function closeSheet(){
+  sheetMode = null; pfOpen = null; planOpen = null;
+  buyForm = {sym:null, amt:0, ctx:null};
+  sellForm = {sym:null, amt:0, confirmFull:false};
+  render();
+}
+document.body.addEventListener("click", function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest("[data-sheetclose]")){ closeSheet(); return; }
+  if(e.target.closest("[data-piedetailopen]")){ sheetMode = "pie"; renderSheet(); return; }
+  var whyBtn = e.target.closest("[data-planwhy]");
+  if(whyBtn){ whySym = whyBtn.getAttribute("data-planwhy"); sheetMode = "why"; renderSheet(); return; }
+  var pm = e.target.closest("[data-planmode]");
+  if(pm){
+    var mode = pm.getAttribute("data-planmode");
+    document.querySelectorAll("[data-planmode]").forEach(function(b){
+      var on = b.getAttribute("data-planmode")===mode;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false");
+    });
+    var pc = document.getElementById("plannerCard");
+    var mw = document.getElementById("monthlyWrap");
+    if(pc) pc.style.display = mode==="planner" ? "" : "none";
+    if(mw) mw.style.display = mode==="monthly" ? "" : "none";
+    try{ window.scrollTo(0,0); }catch(err){}
+    return;
+  }
+});
+document.body.addEventListener("keydown", function(e){
+  if(e.key==="Escape" && sheetMode) closeSheet();
+});
+(function(){
+  var clr = document.getElementById("pfClear");
+  if(clr) clr.addEventListener("click", function(){
+    state.portfolio=[]; pfOpen=null; planOpen=null; sheetMode=null; state.lastBuy=null; state.lastSell=null;
+    buyForm={sym:null,amt:0,ctx:null}; sellForm={sym:null,amt:0,confirmFull:false};
+    save(); render(); toast("התיק האישי נוקה");
+  });
+})();
+
+
+/* ===== Bottom tabs 20.12י ===== */
 (function(){
   var SCREENS = ["portfolio","pie","plan","analysts","more"];
   var TAB_KEY = LS_KEY + "-tab-v1";
