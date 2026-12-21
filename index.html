@@ -1357,7 +1357,7 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): 18–20.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 20.12צ</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): עודכנו 21.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 21.12א</footer>
 </div>
 
 </div>
@@ -1375,19 +1375,19 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
 <script>
 "use strict";
 /* Catalog: fallback price = CNBC snapshot 18.12.2026 evening (used only until live fetch lands / if it fails).
-   target = average analyst price target, consensus collected 18.12.2026 (MarketBeat / FMP). ETFs: no analyst target. */
+   target = average analyst price target, consensus collected 18.12.2026, key symbols refreshed 21.12.2026 (MarketBeat). ETFs: no analyst target. */
 var CATALOG = [
- {s:"VOO", n:"קרן S&P 500 — 500 החברות הגדולות בארה״ב", p:670.13, t:null},
- {s:"QQQM", n:"קרן נאסד״ק 100 — חברות טכנולוגיה", p:278.77, t:null},
+ {s:"VOO", n:"קרן S&P 500 — 500 החברות הגדולות בארה״ב", p:670.70, t:null},
+ {s:"QQQM", n:"קרן נאסד״ק 100 — חברות טכנולוגיה", p:279.05, t:null},
  {s:"SCHD", n:"קרן דיבידנדים", p:34.20, t:null},
  {s:"VTI", n:"קרן כל שוק המניות האמריקאי", p:359.60, t:null},
  {s:"VXUS", n:"קרן מניות מחוץ לארה״ב", p:76.93, t:null},
- {s:"MSFT", n:"מיקרוסופט", p:452.02, t:617.97},
- {s:"NVDA", n:"אנבידיה", p:141.03, t:246.18},
- {s:"AVGO", n:"ברודקום", p:391.18, t:515.30},
- {s:"GOOGL", n:"אלפבית (גוגל)", p:282.34, t:401.95},
- {s:"META", n:"מטא (פייסבוק)", p:711.42, t:837.17},
- {s:"AAPL", n:"אפל", p:336.93, t:340.60},
+ {s:"MSFT", n:"מיקרוסופט", p:452.15, t:608.87},
+ {s:"NVDA", n:"אנבידיה", p:141.22, t:248.00},
+ {s:"AVGO", n:"ברודקום", p:391.05, t:519.17},
+ {s:"GOOGL", n:"אלפבית (גוגל)", p:282.49, t:407.73},
+ {s:"META", n:"מטא (פייסבוק)", p:712.46, t:831.14},
+ {s:"AAPL", n:"אפל", p:337.76, t:345.71},
  {s:"AMZN", n:"אמזון", p:263.93, t:327.90},
  {s:"TSLA", n:"טסלה", p:392.97, t:442.24},
  {s:"AMD", n:"AMD", p:511.82, t:661.39},
@@ -1409,7 +1409,7 @@ var CATALOG = [
  {s:"QCOM", n:"קוואלקום", p:168.88, t:185.43},
  {s:"DIS", n:"דיסני", p:129.05, t:138.43},
  {s:"V", n:"ויזה", p:427.91, t:444.60},
- {s:"GEV", n:"GE ורנובה — אנרגיה", p:818.42, t:1143.03},
+ {s:"GEV", n:"GE ורנובה — אנרגיה", p:817.66, t:1124.14},
  {s:"BRK.B", n:"ברקשייר האת׳וויי B", p:576.17, t:564.67},
  {s:"ASML", n:"ASML — מכונות שבבים", p:1434.43, t:2161.86},
  {s:"JNJ", n:"ג׳ונסון אנד ג׳ונסון", p:254.11, t:281.50},
@@ -2962,7 +2962,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 20.12צ" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 21.12א" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
