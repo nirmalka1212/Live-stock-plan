@@ -1173,6 +1173,34 @@ html[data-theme="light"] .baltag.missing{background:#e3f0fe;color:#0b5cad;border
 html[data-theme="light"] .balsum{background:#f8f5fe;border-color:#e2d9f2;color:#1d1233}
 html[data-theme="light"] .balbox{background:#f8f5fe}
 @media(max-width:360px){.movecard{min-height:122px}.movecard .baltag{font-size:10px}}
+
+/* ===== Trading team (26.12) ===== */
+.teamctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.teamctl select{flex:1;min-width:170px;max-width:100%}
+.teamctl label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.teamctl input{width:96px}
+.teamstage{margin-top:14px}
+.teamstage>h3{margin:0 0 8px;font-size:15px}
+.agentgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.agent{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--chip);font-size:13px;min-height:86px}
+.agent b{display:block;font-size:14px;margin-bottom:4px}
+.agent .who{color:var(--muted);font-size:12px}
+.agent.working{opacity:.65}
+.agent.working .dots::after{content:"…";animation:teamdots 1s steps(3) infinite}
+@keyframes teamdots{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.agent.working .dots::after{animation:none}}
+.debate{display:grid;gap:8px}
+.bubble{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;max-width:92%}
+.bubble b{display:block;font-size:13px;margin-bottom:2px}
+.bubble.bull{background:rgba(10,125,66,.08);border-inline-start:4px solid var(--up)}
+.bubble.bear{background:rgba(192,57,43,.07);border-inline-start:4px solid var(--down);margin-inline-start:auto}
+.teamverdict{border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--chip);font-size:14px}
+.teamverdict .big{font-size:18px;font-weight:700}
+.teamreport{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:4px 14px}
+.teamreport summary{cursor:pointer;font-weight:600;padding:8px 0}
+.teamreport h4{margin:12px 0 4px;font-size:14px}
+.teamreport p,.teamreport li{font-size:14px}
+.teamnote{color:var(--muted);font-size:12px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -1289,6 +1317,18 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
   <div class="top5" id="top5"></div>
 </section>
 
+<section class="card" id="teamCard">
+  <h2>🏢 חברת מסחר — צוות אנליסטים</h2>
+  <p class="sub">צוות סוכנים מנתח מניה בשלושה שלבים לפני החלטה: מחקר, ויכוח שור מול דוב, ואז תוכנית וסיכונים. ניתוח מבוסס נתונים חיים מהאתר — לא ייעוץ השקעות.</p>
+  <div class="teamctl">
+    <select id="teamSym" aria-label="בחר מניה לניתוח"></select>
+    <label>תקציב (₪) <input type="number" id="teamBudget" value="1000" min="0" step="50" inputmode="numeric"></label>
+    <button type="button" class="primary" id="teamRun">הרץ צוות אנליסטים</button>
+  </div>
+  <div id="teamOut" aria-live="polite"></div>
+</section>
+
+
 
 </div>
 
@@ -1357,7 +1397,7 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): עודכנו 21.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 21.12א</footer>
+<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): עודכנו 21.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 26.12א</footer>
 </div>
 
 </div>
@@ -2962,7 +3002,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 21.12א" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 26.12א" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -4313,6 +4353,210 @@ render = function(){
   try{ renderGraph(); }catch(e){}
 };
 
+
+
+/* ===== Trading team 26.12: rule-based analysis from live site data =====
+   Honest scope: no live news/social feed on a static page, no invented posts.
+   Uses CNBC live price/change/52w-high, analyst target, earnings date,
+   and the viewer's own portfolio weight (balanceInfo). */
+(function(){
+  var out = document.getElementById("teamOut");
+  var sel = document.getElementById("teamSym");
+  var budgetEl = document.getElementById("teamBudget");
+  var runBtn = document.getElementById("teamRun");
+  if(!out || !sel || !runBtn) return;
+  var reduced = false;
+  try{ reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+
+  function fillSelect(){
+    var cur = sel.value;
+    var seen = {}, opts = [];
+    state.portfolio.forEach(function(x){
+      if(!seen[x.s]){ seen[x.s]=1; opts.push({s:x.s, tag:"בתיק שלך"}); }
+    });
+    CATALOG.forEach(function(c){
+      if(!seen[c.s]){ seen[c.s]=1; opts.push({s:c.s, tag:""}); }
+    });
+    sel.innerHTML = opts.map(function(o){
+      var m = meta(o.s);
+      return '<option value="'+esc(o.s)+'">'+esc(o.s)+' — '+esc(m.n||o.s)+(o.tag?' ('+o.tag+')':'')+'</option>';
+    }).join("");
+    if(cur && seen[cur]) sel.value = cur;
+    else if(opts.length) sel.value = opts[0].s;
+  }
+  fillSelect();
+  document.body.addEventListener("click", function(e){
+    if(e.target.closest && e.target.closest('.bottomnav [data-screen="analysts"]')) fillSelect();
+  });
+
+  function pctTxt(v){ return v==null||!isFinite(v) ? "—" : fmtPct(v); }
+
+  function analyze(sym, budget){
+    var m = meta(sym), q = quotes[sym] || {};
+    var price = q.price || m.p || null;
+    var up = upside(sym);
+    var chg = (q.chgPct!=null && isFinite(q.chgPct)) ? q.chgPct : null;
+    var hiDist = (q.hi52 && price) ? (price/q.hi52 - 1) * 100 : null;
+    var earn = earningsInfo(sym);
+    var bal = null;
+    try{ bal = balanceInfo(sym); }catch(e){}
+    var inPf = state.portfolio.some(function(x){ return x.s===sym; });
+    var etf = isEtf(sym);
+
+    /* ---- Stage 1: research ---- */
+    var fundamentals;
+    if(m.t && price){
+      fundamentals = "יעד ממוצע של האנליסטים: "+fmtUsd(m.t)+" מול מחיר "+fmtUsd(price)+
+        " — פוטנציאל עלייה של "+pctTxt(up)+" אם יגיע ליעד. היעד עודכן ב־21.12 ומתרענן בימי שני; זה ממוצע ציפיות, לא הבטחה.";
+    } else if(etf){
+      fundamentals = "קרן סל — אין לה יעד אנליסטים כמו למניה בודדת. הערך שלה הוא פיזור: הרבה חברות בקנייה אחת, בלי הימור על חברה אחת.";
+    } else {
+      fundamentals = "אין יעד אנליסטים במאגר למניה הזו, אז אין כאן מספר צפי אמין להציג.";
+    }
+    var news = "אין חיבור חדשות חי באתר הזה, אז אני לא ממציא כותרות." +
+      (earn ? " מה שכן ידוע: הדוח הבא (משוער) ב־"+earn.label+", בעוד "+earn.days+" ימים — סביב דוח התנודתיות עולה."
+            : " לא ידוע תאריך דוח קרוב במאגר.");
+    var social = "אין נתוני רשתות חברתיות חיים באתר, ולא אמציא פוסטים או סנטימנט. אם ראית הייפ ברשתות — זו לא סיבה לקנות, זו סיבה להיזהר.";
+    var technical;
+    if(price){
+      technical = "מחיר חי: "+fmtUsd(price)+(q.live?"":" (מחיר אחרון ידוע)")+".";
+      if(chg!=null) technical += " היום: "+pctTxt(chg)+".";
+      if(hiDist!=null) technical += " מרחק משיא 52 שבועות: "+pctTxt(hiDist)+
+        (hiDist>-5 ? " — קרוב מאוד לשיא." : hiDist<-25 ? " — רחוק מהשיא." : ".");
+      else technical += " אין נתון שיא 52 שבועות חי כרגע.";
+    } else {
+      technical = "אין מחיר חי זמין כרגע למניה הזו.";
+    }
+
+    /* ---- Scoring (transparent rules) ---- */
+    var score = 0, bullPts = [], bearPts = [];
+    if(up!=null){
+      if(up>=30){ score+=2; bullPts.push("היעד הממוצע גבוה ב־"+fmt(up,0)+"% מהמחיר — האנליסטים רואים הרבה מקום לעלייה."); }
+      else if(up>=15){ score+=1; bullPts.push("יש פוטנציאל עלייה של כ־"+fmt(up,0)+"% ליעד הממוצע."); }
+      else if(up<0){ score-=2; bearPts.push("המחיר כבר מעל היעד הממוצע ("+pctTxt(up)+") — קונים יקר ביחס לציפיות."); }
+      else if(up<5){ score-=1; bearPts.push("המחיר כמעט ביעד הממוצע — נשאר מעט מאוד מקום לעלייה לפי האנליסטים."); }
+      else bullPts.push("פוטנציאל מתון של כ־"+fmt(up,0)+"% ליעד הממוצע.");
+    }
+    if(etf){ score+=1; bullPts.push("קרן מפוזרת — סיכון של חברה אחת כמעט לא קיים כאן."); }
+    if(chg!=null){
+      if(chg>=4){ score-=1; bearPts.push("המניה קפצה "+pctTxt(chg)+" היום — קנייה אחרי קפיצה היא רדיפה אחרי המחיר."); }
+      else if(chg>0) bullPts.push("מומנטום יומי חיובי ("+pctTxt(chg)+") בלי קפיצה מוגזמת.");
+      else if(chg<=-4){ score-=0.5; bearPts.push("ירידה חדה היום ("+pctTxt(chg)+") — משהו מטריד את השוק, ולא ידוע לנו מה."); }
+      else if(chg<0) bearPts.push("יום אדום ("+pctTxt(chg)+") — המומנטום כרגע נגדנו.");
+    }
+    if(hiDist!=null){
+      if(hiDist>-5){ score-=1; bearPts.push("קרובה לשיא 52 השבועות ("+pctTxt(hiDist)+") — אין מרווח ביטחון."); }
+      else if(hiDist<-25){ score+=1; bullPts.push("רחוקה "+fmt(Math.abs(hiDist),0)+"% מהשיא — אם העסק תקין, המחיר כבר מגלם הרבה חדשות רעות."); }
+      else if(hiDist<-15){ score+=0.5; bullPts.push("מתחת לשיא ב־"+fmt(Math.abs(hiDist),0)+"% — לא קונים בשיא."); }
+    }
+    if(bal){
+      if(bal.status==="over"){ score-=3; bearPts.push("כבר יש לך יותר מדי ממנה: "+fmt(bal.pct,0)+"% מהתיק, מעל התקרה של "+fmt(bal.cap,0)+"%."); }
+      else if(bal.status==="missing"){ score+=1; bullPts.push("חסרה בתיק שלך ("+fmt(bal.pct,1)+"% בלבד) — קנייה כאן מאזנת, לא מרכזת."); }
+      else bullPts.push("המשקל בתיק מאוזן ("+fmt(bal.pct,0)+"%).");
+    } else if(!inPf){
+      bearPts.push("עוד לא בתיק שלך — פוזיציה חדשה היא החלטה גדולה יותר מהוספה לקיימת.");
+    }
+    if(earn && earn.days<=7){ score-=1; bearPts.push("דוח בעוד "+earn.days+" ימים — קנייה עכשיו היא הימור על הדוח, לשני הכיוונים."); }
+    if(!bullPts.length) bullPts.push("אין טיעון חזק בעד מהנתונים שיש לנו.");
+    if(!bearPts.length) bearPts.push("אין דגל אדום בולט בנתונים — אבל זה לא אומר שאין סיכון, רק שלא רואים אותו כאן.");
+
+    /* pad debate to 3 rounds with data-derived points */
+    if(earn && earn.days>30) bullPts.push("אין דוח קרוב שמטלטל את המניה — הדוח הבא בעוד "+earn.days+" ימים, יש זמן לתזה להתממש.");
+    if(up!=null && up>0) bullPts.push("בתרחיש היעד בלבד: 500 ₪ היום יהפכו לכ־"+fmt(500*(1+up/100))+" ₪ אם המחיר יגיע ליעד הממוצע. תרחיש, לא הבטחה.");
+    if(etf) bullPts.push("לטווח ארוך, קרן רחבה היא הליבה — לא צריך לתזמן אותה.");
+    else bullPts.push("זו מניה בודדת מהקטלוג המבוסס של האתר, לא מניה ספקולטיבית קטנה.");
+    if(!etf) bearPts.push("מניה בודדת = סיכון חברה אחת. גם חברה מצוינת יכולה ליפול 20% על דוח אחד.");
+    bearPts.push("אין לנו חדשות חיות כאן — אם קרה משהו היום בחברה, הצוות הזה לא רואה את זה.");
+    if(m.t) bearPts.push("היעד הוא ממוצע של אנליסטים שיכולים לטעות יחד — הוא לא מחיר מובטח ולא תאריך.");
+    else bearPts.push("בלי יעד אנליסטים במאגר, אין עוגן חיצוני לשווי — ההחלטה נשענת על פחות נתונים.");
+
+    /* ---- Stage 3: trader plan + risk + manager ---- */
+    var action, frac;
+    if(score>=2){ action="קנייה"; frac=0.5; }
+    else if(score>=0.5){ action="קנייה קטנה"; frac=0.3; }
+    else { action="המתנה"; frac=0; }
+    var riskNotes = [];
+    if(bal && bal.status==="over"){ riskNotes.push("משקל בתיק גבוה מדי — לא מוסיפים, נקודה."); frac=0; action="המתנה"; }
+    if(up!=null && up<5 && !etf){ riskNotes.push("קרובה ליעד האנליסטים — יחס סיכון/סיכוי חלש."); if(frac>0.25) frac=0.25; }
+    if(chg!=null && Math.abs(chg)>=4){ riskNotes.push("תנודתיות גבוהה היום ("+pctTxt(chg)+") — מקטינים גודל או מחכים ליום רגוע."); if(frac>0.25) frac=0.25; }
+    if(earn && earn.days<=7){ riskNotes.push("דוח קרוב — אם קונים, רק סכום שאפשר לראות יורד בחדות בלי להיבהל."); if(frac>0.25) frac=0.25; }
+    if(!riskNotes.length) riskNotes.push("לא נמצא חריג סיכון מהנתונים: משקל, קרבה ליעד ותנודתיות יומית בגבולות סבירים.");
+    var amount = Math.round(budget*frac/10)*10;
+    if(action!=="המתנה" && amount<=0){ action="המתנה"; }
+    var approved = action!=="המתנה" && amount>0;
+    var manager = approved
+      ? "מאשר "+action+" של "+fmt(amount)+" ₪ מתוך תקציב של "+fmt(budget)+" ₪. הנימוק: "+bullPts[0]+" הסיכון העיקרי שצריך לזכור: "+bearPts[0]
+      : "לא מאשר קנייה עכשיו — המתנה. הנימוק: "+bearPts[0]+" הכסף נשאר לתוכנית החודשית הרגילה עד שהתמונה תשתפר.";
+
+    return {sym:sym, name:m.n||sym, price:price, up:up, chg:chg, hiDist:hiDist,
+      fundamentals:fundamentals, news:news, social:social, technical:technical,
+      bull:bullPts, bear:bearPts, score:score, action:action, amount:amount,
+      budget:budget, riskNotes:riskNotes, manager:manager, approved:approved};
+  }
+
+  function agentCard(icon, title, who, body, working){
+    return '<div class="agent'+(working?' working':'')+'"><b>'+icon+' '+esc(title)+'</b>'+
+      '<span class="who">'+esc(who)+'</span><div'+(working?' class="dots"':'')+'>'+(working?'עובד':esc(body))+'</div></div>';
+  }
+
+  function render(r){
+    var rounds = "";
+    for(var i=0;i<3;i++){
+      var b = r.bull[Math.min(i, r.bull.length-1)];
+      var d = r.bear[Math.min(i, r.bear.length-1)];
+      if(i>0 && i>=r.bull.length && i>=r.bear.length) break;
+      rounds += '<div class="bubble bull"><b>🐂 שור · סיבוב '+(i+1)+'</b>'+esc(b)+'</div>';
+      rounds += '<div class="bubble bear"><b>🐻 דוב · סיבוב '+(i+1)+'</b>'+esc(d)+'</div>';
+    }
+    out.innerHTML =
+      '<div class="teamstage"><h3>שלב 1 · מחקר — '+esc(r.sym)+' '+esc(r.name)+'</h3><div class="agentgrid">'+
+        agentCard("📊","אנליסט דוחות","יעד ופוטנציאל",r.fundamentals)+
+        agentCard("📰","אנליסט חדשות","כותרות ודוחות קרובים",r.news)+
+        agentCard("💬","אנליסט רשתות","סנטימנט חברתי",r.social)+
+        agentCard("📈","אנליסט גרפים","מומנטום ושיא 52 שבועות",r.technical)+
+      '</div></div>'+
+      '<div class="teamstage"><h3>שלב 2 · ויכוח</h3><div class="debate">'+rounds+'</div></div>'+
+      '<div class="teamstage"><h3>שלב 3 · החלטה</h3><div class="agentgrid">'+
+        agentCard("🧑‍💼","סוחר","תוכנית פעולה",
+          r.approved ? r.action+" של "+fmt(r.amount)+" ₪ מתוך "+fmt(r.budget)+" ₪. השאר נשאר לתוכנית החודשית."
+                     : "המתנה — לא קונים עכשיו. התקציב של "+fmt(r.budget)+" ₪ נשאר לתוכנית החודשית.")+
+        agentCard("🛡️","מנהלי סיכונים","משקל, תנודתיות, קרבה ליעד",r.riskNotes.join(" "))+
+        agentCard("👔","מנהל תיק","אישור או פסילה",r.manager)+
+      '</div></div>'+
+      '<details class="teamreport"><summary>📋 דוח מלא — '+esc(r.sym)+'</summary>'+
+        '<h4>דוחות ויעד אנליסטים</h4><p>'+esc(r.fundamentals)+'</p>'+
+        '<h4>חדשות</h4><p>'+esc(r.news)+'</p>'+
+        '<h4>גרפים ומומנטום</h4><p>'+esc(r.technical)+'</p>'+
+        '<h4>למה לקנות</h4><ul>'+r.bull.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+
+        '<h4>למה לא</h4><ul>'+r.bear.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+
+        '<h4>סיכונים</h4><ul>'+r.riskNotes.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+
+        '<h4>החלטת מנהל התיק</h4><p>'+esc(r.manager)+'</p>'+
+      '</details>'+
+      '<p class="teamnote">זה כלי מחקר מבוסס נתונים חיים וכללים קבועים — לא AI שמבין את החברה, לא ייעוץ השקעות, ואין כאן שום ביטחון שהמניה תעלה. ההחלטה והאחריות הן שלך.</p>';
+  }
+
+  runBtn.addEventListener("click", function(){
+    fillSelect();
+    var sym = sel.value;
+    var budget = Math.max(0, Math.round(Number(budgetEl.value)||0));
+    if(!sym) return;
+    runBtn.disabled = true;
+    var r = analyze(sym, budget);
+    if(reduced){ render(r); runBtn.disabled=false; return; }
+    out.innerHTML = '<div class="teamstage"><h3>הצוות עובד על '+esc(sym)+'…</h3><div class="agentgrid">'+
+      agentCard("📊","אנליסט דוחות","",'',true)+
+      agentCard("📰","אנליסט חדשות","",'',true)+
+      agentCard("💬","אנליסט רשתות","",'',true)+
+      agentCard("📈","אנליסט גרפים","",'',true)+
+      '</div></div>';
+    setTimeout(function(){
+      out.innerHTML = '<div class="teamstage"><h3>שור מול דוב מתווכחים…</h3><div class="debate">'+
+        '<div class="bubble bull"><b>🐂 שור</b><span class="dots">טוען</span></div>'+
+        '<div class="bubble bear"><b>🐻 דוב</b><span class="dots">טוען</span></div></div></div>';
+    }, 900);
+    setTimeout(function(){ render(r); runBtn.disabled=false; }, 1800);
+  });
+})();
 
 /* ===== Bottom tabs 20.12י ===== */
 (function(){
