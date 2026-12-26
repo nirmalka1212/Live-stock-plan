@@ -1246,6 +1246,24 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
 .newsmeta{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
 .newstone{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600}
 .newstone.pos{color:var(--up)} .newstone.neg{color:var(--down)} .newstone.neu{color:var(--muted)}
+
+.gaugebox{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:var(--chip)}
+.gaugebox h3{margin:0 0 2px;font-size:15px}
+.gauge-verdict{text-align:center;font-size:19px;font-weight:800;margin-top:-6px}
+.gauge-sub{text-align:center;color:var(--muted);font-size:12px}
+.gauge-parts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.gauge-parts span{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:var(--card,#fff)}
+.gauge-parts .gp-up{color:var(--up)} .gauge-parts .gp-down{color:var(--down)}
+.gauge-note{color:var(--muted);font-size:11.5px;text-align:center;margin:8px 0 0}
+.artbox{margin-top:12px}
+.artbox h3{margin:0 0 8px;font-size:15px}
+.artcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--chip)}
+.artcard a.art-title{color:var(--accent2);text-decoration:none;font-weight:700;font-size:14px;line-height:1.45;display:block;overflow-wrap:break-word}
+.artcard a.art-title:hover{text-decoration:underline}
+.art-desc{font-size:13px;line-height:1.55;margin:5px 0 0;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.art-meta{color:var(--muted);font-size:11.5px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.art-meta a{color:var(--accent2);font-weight:600;text-decoration:none}
+.art-load{color:var(--muted);font-size:13px;padding:8px 2px}
 </style>
 </head>
 <body>
@@ -1442,7 +1460,7 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · חדשות חיות: Yahoo Finance · יעדי אנליסטים ותאריכי דוחות (משוערים): עודכנו 21.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 26.12ב</footer>
+<footer>מחירים חיים: CNBC · חדשות חיות: Yahoo Finance · יעדי אנליסטים: עודכנו 26.12.2026 (MarketBeat; לקרנות — יעד משוקלל מהחזקות, TipRanks), מתעדכנים בימי שני · תאריכי דוחות משוערים · אין באמור ייעוץ השקעות · גרסה 26.12ג</footer>
 </div>
 
 </div>
@@ -1459,21 +1477,24 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
 
 <script>
 "use strict";
-/* Catalog: fallback price = CNBC snapshot 18.12.2026 evening (used only until live fetch lands / if it fails).
-   target = average analyst price target, consensus collected 18.12.2026, key symbols refreshed 21.12.2026 (MarketBeat). ETFs: no analyst target. */
+/* Catalog: fallback price = CNBC snapshot (used only until live fetch lands / if it fails).
+   target = average analyst price target (MarketBeat consensus, refreshed 26.12.2026).
+   ETFs have no direct analyst target: t = holdings-weighted implied target from
+   TipRanks ETF consensus, checked 26.12.2026 (VOO 820.24, QQQM 354.84, SCHD 38.46,
+   VTI 451.19, VXUS 94.57, AVUV 141.74). */
 var CATALOG = [
- {s:"VOO", n:"קרן S&P 500 — 500 החברות הגדולות בארה״ב", p:670.70, t:null},
- {s:"QQQM", n:"קרן נאסד״ק 100 — חברות טכנולוגיה", p:279.05, t:null},
- {s:"SCHD", n:"קרן דיבידנדים", p:34.20, t:null},
- {s:"VTI", n:"קרן כל שוק המניות האמריקאי", p:359.60, t:null},
- {s:"VXUS", n:"קרן מניות מחוץ לארה״ב", p:76.93, t:null},
+ {s:"VOO", n:"קרן S&P 500 — 500 החברות הגדולות בארה״ב", p:680.68, t:820.24},
+ {s:"QQQM", n:"קרן נאסד״ק 100 — חברות טכנולוגיה", p:280.38, t:354.84},
+ {s:"SCHD", n:"קרן דיבידנדים", p:34.82, t:38.46},
+ {s:"VTI", n:"קרן כל שוק המניות האמריקאי", p:364.72, t:451.19},
+ {s:"VXUS", n:"קרן מניות מחוץ לארה״ב", p:78.50, t:94.57},
  {s:"MSFT", n:"מיקרוסופט", p:452.15, t:608.87},
- {s:"NVDA", n:"אנבידיה", p:141.22, t:248.00},
+ {s:"NVDA", n:"אנבידיה", p:141.83, t:247.19},
  {s:"AVGO", n:"ברודקום", p:391.05, t:519.17},
  {s:"GOOGL", n:"אלפבית (גוגל)", p:282.49, t:407.73},
- {s:"META", n:"מטא (פייסבוק)", p:712.46, t:831.14},
+ {s:"META", n:"מטא (פייסבוק)", p:736.89, t:830.65},
  {s:"AAPL", n:"אפל", p:337.76, t:345.71},
- {s:"AMZN", n:"אמזון", p:263.93, t:327.90},
+ {s:"AMZN", n:"אמזון", p:263.93, t:322.96},
  {s:"TSLA", n:"טסלה", p:392.97, t:442.24},
  {s:"AMD", n:"AMD", p:511.82, t:661.39},
  {s:"NFLX", n:"נטפליקס", p:61.46, t:87.60},
@@ -1498,7 +1519,7 @@ var CATALOG = [
  {s:"BRK.B", n:"ברקשייר האת׳וויי B", p:576.17, t:564.67},
  {s:"ASML", n:"ASML — מכונות שבבים", p:1434.43, t:2161.86},
  {s:"JNJ", n:"ג׳ונסון אנד ג׳ונסון", p:254.11, t:281.50},
- {s:"AVUV", n:"קרן מניות ערך קטנות בארה״ב", p:111.42, t:null},
+ {s:"AVUV", n:"קרן מניות ערך קטנות בארה״ב", p:113.20, t:141.74},
  {s:"WMT", n:"וולמארט", p:121.78, t:136.50},
  {s:"HD", n:"הום דיפו", p:332.24, t:377.93},
  {s:"BAC", n:"בנק אוף אמריקה", p:46.59, t:60.84},
@@ -1943,6 +1964,190 @@ function upside(sym){
   if(!m.t || !q || !q.price) return null;
   return (m.t/q.price - 1) * 100;
 }
+
+/* ===== 26.12ג: analyst-target notes, recommendation gauge, per-stock articles =====
+   ETF targets are holdings-weighted implied targets (TipRanks, checked 26.12.2026):
+   analysts do not publish a direct target on the fund itself. */
+function targetNote(sym){
+  return isEtf(sym) ? "יעד משוקלל מיעדי האנליסטים על החזקות הקרן (TipRanks, 26.12.2026) — לקרן עצמה אין יעד ישיר."
+                    : "ממוצע יעדי אנליסטים (MarketBeat, עודכן 26.12.2026).";
+}
+function range52Text(sym){
+  var q = quotes[sym] || {};
+  if(q.hi52 && q.lo52 && q.price){
+    var pos = Math.round((q.price-q.lo52)/(q.hi52-q.lo52)*100);
+    return "טווח 52 שבועות: "+fmtUsd(q.lo52)+"–"+fmtUsd(q.hi52)+", המחיר ב־"+pos+"% מהטווח.";
+  }
+  if(q.hi52 && q.price) return "שיא 52 שבועות: "+fmtUsd(q.hi52)+" (המחיר "+fmtPct((q.price/q.hi52-1)*100)+" ממנו).";
+  return "";
+}
+function noTargetText(sym){
+  var r = range52Text(sym);
+  return "אין יעד אנליסטים במאגר למניה הזו (היא מחוץ לקטלוג) — אז אין מספר צפי אמין."+(r?" במקום זה: "+r:"");
+}
+function clampN(v,a,b){ return Math.max(a, Math.min(b, v)); }
+/* Weighted score -100..100 from real site data only. tone: 'pos'|'neg'|'neu'|null */
+function gaugeScore(sym, tone){
+  var m = meta(sym), q = quotes[sym] || {}, u = upside(sym);
+  var price = q.price || m.p || null;
+  var chg = (q.chgPct!=null && isFinite(q.chgPct)) ? q.chgPct : null;
+  var hiDist = (q.hi52 && price) ? (price/q.hi52-1)*100 : null;
+  var parts = [], score = 0;
+  if(u!=null){
+    var p1 = Math.round(clampN(u*1.1, -32, 42)); score += p1;
+    parts.push({label:"יעד אנליסטים "+fmtPct(u), pts:p1});
+  } else parts.push({label:"אין יעד אנליסטים", pts:0});
+  if(chg!=null){
+    var p2 = Math.round(clampN(chg*3, -12, 12)); score += p2;
+    parts.push({label:"מומנטום היום "+fmtPct(chg), pts:p2});
+  }
+  if(hiDist!=null){
+    var p3 = Math.round(clampN((-hiDist-12)*0.55, -10, 12)); score += p3;
+    parts.push({label:"מרחק מהשיא "+fmtPct(hiDist), pts:p3});
+  }
+  if(tone){
+    var p4 = tone==="pos" ? 10 : (tone==="neg" ? -10 : 0); score += p4;
+    parts.push({label:"טון כותרות "+(tone==="pos"?"חיובי":tone==="neg"?"שלילי":"ניטרלי"), pts:p4});
+  }
+  var bal = null; try{ bal = balanceInfo(sym); }catch(e){}
+  if(bal){
+    var p5 = bal.status==="over" ? -18 : (bal.status==="missing" ? 8 : 3); score += p5;
+    parts.push({label:"משקל בתיק "+fmt(bal.pct,0)+"%"+(bal.status==="over"?" (גבוה מדי)":bal.status==="missing"?" (חסר)":" (מאוזן)"), pts:p5});
+  }
+  score = Math.round(clampN(score, -100, 100));
+  var verdict = score>=45 ? "קנייה חזקה" : score>=18 ? "קנייה" : score>-18 ? "ניטרלי — החזקה" : score>-45 ? "מכירה" : "מכירה חזקה";
+  return {score:score, verdict:verdict, parts:parts};
+}
+function gaugeHtml(sym, tone){
+  var g = gaugeScore(sym, tone);
+  var cx=110, cy=104, r=84, sw=17;
+  var cols=["#b03a2e","#d98a6a","#c9b458","#7fb069","#2e7d4f"];
+  var names=["מכירה חזקה","מכירה","ניטרלי","קנייה","קנייה חזקה"];
+  function pt(deg, rad){ var a=(180-deg)*Math.PI/180; return [cx+rad*Math.cos(a), cy-rad*Math.sin(a)]; }
+  var segs="";
+  for(var i=0;i<5;i++){
+    var a0=i*36+1.2, a1=(i+1)*36-1.2;
+    var p0=pt(a0,r), p1=pt(a1,r);
+    segs += '<path d="M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+r+' '+r+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+
+      '" fill="none" stroke="'+cols[i]+'" stroke-width="'+sw+'" stroke-linecap="round" opacity="0.85"><title>'+names[i]+'</title></path>';
+  }
+  var needleDeg = (g.score+100)/200*180;
+  var tip = pt(needleDeg, r-16);
+  var parts = g.parts.map(function(p){
+    var cls = p.pts>0 ? "gp-up" : (p.pts<0 ? "gp-down" : "");
+    var sign = p.pts>0 ? "+" : "";
+    return '<span class="'+cls+'">'+esc(p.label)+' · '+sign+p.pts+'</span>';
+  }).join("");
+  return '<div class="gaugebox" data-gaugebox="'+esc(sym)+'"><h3>מד המלצה — '+esc(sym)+'</h3>'+
+    '<svg viewBox="0 0 220 118" style="display:block;margin:0 auto;max-width:280px;width:100%" role="img" aria-label="מד המלצה: '+esc(g.verdict)+'">'+
+    segs+
+    '<line x1="'+cx+'" y1="'+cy+'" x2="'+tip[0].toFixed(1)+'" y2="'+tip[1].toFixed(1)+'" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'+
+    '<circle cx="'+cx+'" cy="'+cy+'" r="7" fill="currentColor"/>'+
+    '<text x="18" y="116" font-size="10.5" fill="currentColor" opacity="0.75">מכירה חזקה</text>'+
+    '<text x="202" y="116" font-size="10.5" fill="currentColor" opacity="0.75" text-anchor="end">קנייה חזקה</text></svg>'+
+    '<div class="gauge-verdict">'+esc(g.verdict)+'</div>'+
+    '<div class="gauge-sub">ציון משוקלל '+g.score+' מתוך 100'+(tone?" · כולל טון כותרות":" · טון הכותרות יתוסף כשהכתבות ייטענו")+'</div>'+
+    '<div class="gauge-parts">'+parts+'</div>'+
+    '<p class="gauge-note">מד מבוסס נתונים (יעד אנליסטים, מומנטום, מרחק מהשיא, כותרות, משקל בתיק) — לא ייעוץ השקעות ולא הבטחה. ההחלטה שלך.</p></div>';
+}
+
+/* ---- Per-stock articles with feed summaries (Yahoo RSS via rss2json, Google News fallback) ---- */
+var NEWS_POS=["beat","beats","surge","surges","soar","rally","jump","upgrade","raises","record","growth","strong","bullish","buy","outperform","win","deal","launch","breakthrough","buyback","profit","gains","climb","undervalued"];
+var NEWS_NEG=["miss","fall","falls","drop","plunge","downgrade","cuts","lawsuit","investigation","probe","recall","weak","bearish","sell","warning","risk","decline","loss","layoff","halt","delay","fraud","bankruptcy","crash","slump","overvalued","concern","disappointing","slowdown"];
+function cleanDesc(html){
+  var t = String(html||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&")
+    .replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">")
+    .replace(/\s+/g," ").trim();
+  if(t.length>320) t = t.slice(0,317).trim()+"…";
+  return t;
+}
+function newsAgo(pub){
+  var d = new Date(String(pub||"").replace(" ","T")+"Z");
+  if(isNaN(d)) d = new Date(pub);
+  if(isNaN(d)) return "";
+  var mins = Math.round((Date.now()-d.getTime())/60000);
+  if(mins<2) return "עכשיו";
+  if(mins<60) return "לפני "+mins+" דקות";
+  var h = Math.round(mins/60);
+  if(h<24) return "לפני "+h+(h===1?" שעה":" שעות");
+  var days = Math.round(h/24);
+  return "לפני "+days+(days===1?" יום":" ימים");
+}
+function fetchTimeoutG(url, ms){
+  var ctrl=null, timer=null;
+  try{ ctrl=new AbortController(); timer=setTimeout(function(){ctrl.abort();},ms); }catch(e){}
+  var p; try{ p=fetch(url, ctrl?{signal:ctrl.signal}:undefined); }catch(e){ p=fetch(url); }
+  return p.then(function(r){ if(timer)clearTimeout(timer); if(!r.ok) throw new Error("http "+r.status); return r; },
+                function(e){ if(timer)clearTimeout(timer); throw e; });
+}
+function rssItems(rssUrl){
+  return fetchTimeoutG("https://api.rss2json.com/v1/api.json?count=8&rss_url="+encodeURIComponent(rssUrl),9000)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d || d.status!=="ok" || !d.items || !d.items.length) throw new Error("empty");
+      return d.items.map(function(it){
+        return {title:it.title||"", link:it.link||"", pub:it.pubDate||"",
+                desc:cleanDesc(it.description||it.content||""),
+                src:(it.author||"").trim()};
+      }).filter(function(x){ return x.title && /^https?:\/\//.test(x.link); });
+    });
+}
+var stockNewsCache = {};
+function fetchStockNews(sym){
+  if(stockNewsCache[sym]) return stockNewsCache[sym];
+  var yahoo="https://feeds.finance.yahoo.com/rss/2.0/headline?s="+encodeURIComponent(sym)+"&region=US&lang=en-US";
+  var google="https://news.google.com/rss/search?q="+encodeURIComponent(sym+" stock")+"&hl=en-US&gl=US&ceid=US:en";
+  var p = rssItems(yahoo).then(function(items){ return {items:items.slice(0,5), source:"Yahoo Finance"}; })
+    .catch(function(){ return rssItems(google).then(function(items){ return {items:items.slice(0,5), source:"Google News"}; }); })
+    .catch(function(){ return null; });
+  stockNewsCache[sym]=p;
+  return p;
+}
+function newsToneOf(items){
+  var pos=0, neg=0;
+  (items||[]).forEach(function(it){
+    var t=" "+String(it.title||"").toLowerCase()+" ", s=0;
+    NEWS_POS.forEach(function(w){ if(t.indexOf(w)>=0) s++; });
+    NEWS_NEG.forEach(function(w){ if(t.indexOf(w)>=0) s--; });
+    if(s>0) pos++; else if(s<0) neg++;
+  });
+  return pos>neg ? "pos" : (neg>pos ? "neg" : "neu");
+}
+function articlesHtml(sym, data){
+  var more='https://finance.yahoo.com/quote/'+encodeURIComponent(sym)+'/news';
+  if(!data || !data.items.length){
+    return '<div class="art-load">הכתבות לא נטענו כרגע, אז אני לא ממציא תוכן. '+
+      '<a href="'+more+'" target="_blank" rel="noopener">לקריאת חדשות על '+esc(sym)+' ב־Yahoo Finance ↗</a></div>';
+  }
+  return data.items.map(function(it){
+    var ago=newsAgo(it.pub);
+    var desc = (it.desc && it.desc.toLowerCase()!==String(it.title).toLowerCase())
+      ? '<p class="art-desc" dir="auto">'+esc(it.desc)+'</p>' : '';
+    return '<article class="artcard"><a class="art-title" dir="auto" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a>'+desc+
+      '<div class="art-meta"><span>'+esc(it.src||data.source)+'</span>'+(ago?'<span>'+ago+'</span>':'')+
+      '<a href="'+esc(it.link)+'" target="_blank" rel="noopener">קרא עוד ↗</a></div></article>';
+  }).join("")+
+  '<div class="art-meta"><span>תקצירים מהפיד של '+esc(data.source)+' — הכתבה המלאה בקישור.</span>'+
+  '<a href="'+more+'" target="_blank" rel="noopener">עוד חדשות על '+esc(sym)+' ↗</a></div>';
+}
+function sheetExtraHtml(sym){
+  return gaugeHtml(sym, null)+
+    '<div class="artbox"><h3>📰 כתבות אחרונות על '+esc(sym)+'</h3>'+
+    '<div data-newsbox="'+esc(sym)+'"><div class="art-load">טוען כתבות…</div></div></div>';
+}
+function loadSheetNews(sym){
+  fetchStockNews(sym).then(function(data){
+    var boxes=document.querySelectorAll('[data-newsbox="'+sym+'"]');
+    boxes.forEach(function(b){ b.innerHTML=articlesHtml(sym,data); });
+    if(data && data.items.length){
+      var tone=newsToneOf(data.items);
+      document.querySelectorAll('[data-gaugebox="'+sym+'"]').forEach(function(gb){
+        var tmp=document.createElement("div"); tmp.innerHTML=gaugeHtml(sym,tone);
+        gb.replaceWith(tmp.firstChild);
+      });
+    }
+  });
+}
 var toastTimer = null;
 function toast(msg){
   var t=document.getElementById("toast");
@@ -2020,7 +2225,7 @@ function render(){
     return '<div class="pfrow2'+(state.done[x.s]?' done':'')+'" data-plantile="'+x.s+'" role="button" tabindex="0" aria-label="'+esc(x.s)+' — לחץ לפרטים וקנייה">'+
       '<span class="r-sym">'+esc(x.s)+'</span>'+
       '<span class="r-main"><b>שים '+fmt(amts[i])+' ₪ · $'+fmt(amts[i]/FX_USDILS,0)+'</b><small>'+esc(m.n)+' · '+fmt(x.w,0)+'% מההפקדה</small></span>'+
-      '<span class="r-meta">'+(u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+(isEtf(x.s)?'קרן':'אין יעד')+'</span>')+
+      '<span class="r-meta">'+(u!=null?'<span class="chip '+(u>=0?'up':'down')+'">צפי '+fmtPct(u)+'</span>':'<span class="chip">'+'אין יעד במאגר'+'</span>')+
       (state.done[x.s]?'<small class="up">בוצע ✓</small>':'<small class="'+(q.chgPct>=0?'up':'down')+'">היום '+fmtPct(q.chgPct)+'</small>')+'</span>'+
       '<span class="r-chev" aria-hidden="true">‹</span></div>';
   }).join("") + '</div>';
@@ -2076,7 +2281,7 @@ function addSymbol(sym){
   var u = upside(sym);
   document.getElementById("addMsg").textContent = sym+" נוספה לתוכנית עם "+fmt(addedW,0)+"% מההפקדה. "+
     (meta(sym).t ? "יעד אנליסטים "+fmtUsd(meta(sym).t)+(u!=null?", צפי עלייה "+fmtPct(u)+" מהמחיר החי.":".")
-                 : "לסימול הזה אין יעד אנליסטים בנתונים שלנו — המחיר החי יתעדכן אוטומטית.");
+                 : noTargetText(sym)+" המחיר החי יתעדכן אוטומטית.");
   render();
   fetchQuotes();
 }
@@ -2185,10 +2390,12 @@ function doFetchQuotes(){
       if(!rsym || !SYM_RE.test(rsym) || !isFinite(price) || price<=0) return;
       var chg = parseFloat(String(q.change_pct||"").replace("%",""));
       var hi = parseFloat(String(q.yrhiprice||"").replace(/,/g,""));
+      var lo = parseFloat(String(q.yrloprice||"").replace(/,/g,""));
       quotes[rsym] = {
         price: price,
         chgPct: isFinite(chg) ? chg : null,
         hi52: (isFinite(hi) && hi>0) ? hi : null,
+        lo52: (isFinite(lo) && lo>0) ? lo : null,
         live: true
       };
       parsed++;
@@ -2413,7 +2620,7 @@ function pfDeriveQty(x){
 function recommendation(sym){
   var m = meta(sym), q = quotes[sym] || {}, u = upside(sym);
   var fromHigh = (q.hi52 && q.price) ? (q.price/q.hi52-1)*100 : null;
-  if(!m.t) return isEtf(sym) ? "להחזיק — קרן מפוזרת, בלי יעד אנליסטים" : "אין יעד אנליסטים בנתונים שלנו — להחזיק בינתיים";
+  if(!m.t) return "להחזיק בינתיים — "+noTargetText(sym);
   if(u==null) return "להחזיק בינתיים — אין מספיק נתונים";
   if(u>=20 && (fromHigh==null || fromHigh<=-5)) return "כדאי לשקול להוסיף — צפי גבוה ורחוק מהשיא";
   if(u>=5) return "להחזיק, אפשר להוסיף לאט";
@@ -3042,7 +3249,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 26.12ב" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 26.12ג" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -3876,7 +4083,7 @@ function pfSheetDetailsHtml(x){
     '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
     (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
            '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
-         : '<tr><td>יעד אנליסטים</td><td>אין נתון</td></tr>')+
+         : '<tr><td>יעד אנליסטים</td><td>'+esc(noTargetText(x.s))+'</td></tr>')+
     (Number(x.qty)>0 ? '<tr><td>כמות מניות'+(x.est?' (משוערת)':'')+'</td><td>'+fmtQty(x.qty)+'</td></tr>' : '')+
     (liveVal ? '<tr><td>שווי חי (כמות × מחיר)</td><td>'+fmtDual(pfValueUsd(x))+' <span class="pct">(דולר '+fmt(FX_USDILS,3)+' ₪)</span></td></tr>' : '')+
     (plx ? '<tr><td>הכנסת בסך הכול</td><td>'+fmtDual(plx.inv)+'</td></tr>'+
@@ -3914,7 +4121,7 @@ function planSheetDetailsHtml(sym){
     '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
     (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
            '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
-         : '<tr><td>יעד אנליסטים</td><td>'+(isEtf(x.s)?'קרן — אין יעד':'אין נתון')+'</td></tr>')+
+         : '<tr><td>יעד אנליסטים</td><td>'+esc(noTargetText(x.s))+'</td></tr>')+
     (fromHigh!=null ? '<tr><td>מרחק מהשיא השנתי</td><td>'+fmtPct(fromHigh)+'</td></tr>' : '')+
     (scenario!=null ? '<tr><td>תרחיש: '+fmt(amts[idx])+' ₪ ביעד*</td><td>כ־'+fmt(scenario)+' ₪ · $'+fmt(scenario/FX_USDILS,0)+'</td></tr>' : '')+
     earningsRow(x.s);
@@ -3932,13 +4139,12 @@ function planSheetDetailsHtml(sym){
 var analystSym = null;
 function analystSay(sym){
   var m = meta(sym), u = upside(sym);
-  if(!m.t) return isEtf(sym) ? "קרן מפוזרת — לאנליסטים אין יעד מחיר לקרן כזו, הפיזור הוא היתרון שלה."
-                              : "אין יעד אנליסטים בנתונים שלנו למניה הזו.";
-  if(u==null) return "יעד האנליסטים הממוצע הוא "+fmtUsd(m.t)+", אבל אין מחיר זמין כרגע כדי לחשב את הצפי.";
+  if(!m.t) return noTargetText(sym);
+  if(u==null) return "יעד האנליסטים הממוצע הוא "+fmtUsd(m.t)+", אבל אין מחיר זמין כרגע כדי לחשב את הצפי. "+targetNote(sym);
   if(u>=20) return "האנליסטים אופטימיים: היעד הממוצע שלהם גבוה מהמחיר הנוכחי ב־"+fmt(u,1)+"%. צפי כזה גבוה מגיע בדרך כלל עם סיכון גבוה יותר, והוא לא הבטחה.";
   if(u>=5) return "האנליסטים חיוביים בזהירות: היעד הממוצע שלהם גבוה מהמחיר הנוכחי ב־"+fmt(u,1)+"%.";
   if(u>=-3) return "המחיר כבר קרוב ליעד האנליסטים הממוצע ("+fmtPct(u)+"), אז הצפי מכאן צנוע.";
-  return "המחיר גבוה מהיעד האנליסטים הממוצע ב־"+fmt(Math.abs(u),1)+"% — האנליסטים זהירים כאן.";
+  return "המחיר גבוה מהיעד האנליסטים הממוצע ב־"+fmt(Math.abs(u),1)+"% — האנליסטים זהירים כאן. "+targetNote(sym);
 }
 function analystSheetHtml(sym){
   var m = meta(sym), q = quotes[sym] || {}, u = upside(sym);
@@ -3952,7 +4158,7 @@ function analystSheetHtml(sym){
     '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
     (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtDual(m.t)+'</td></tr>'+
            '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
-         : '<tr><td>יעד אנליסטים</td><td>'+(isEtf(sym)?'קרן — אין יעד':'אין נתון')+'</td></tr>')+
+         : '<tr><td>יעד אנליסטים</td><td>'+esc(noTargetText(sym))+'</td></tr>')+
     (fromHigh!=null ? '<tr><td>מרחק מהשיא השנתי</td><td>'+fmtPct(fromHigh)+'</td></tr>' : '')+
     earningsRow(sym)+
     '<tr><td>סקטור</td><td>'+esc(sectorOf(sym))+'</td></tr>'+
@@ -3983,7 +4189,7 @@ function sheetContent(){
       var wm = meta(wx.s);
       var wAnalyst = wx.target ?
         'יעד אנליסטים $'+fmt(wx.target,0)+' · צפי '+(wx.upside>=0?'+':'')+fmt(wx.upside,1)+'% מהמחיר החי.' :
-        'קרן מפוזרת — אין יעד אנליסטים, הפיזור הוא היתרון.';
+        esc(noTargetText(wx.s));
       return {title: esc(wx.s)+' <span class="pdname">'+esc(wm.n)+'</span>',
         html: '<p class="plan-why" style="font-size:15px;line-height:1.7"><b>למה בתוכנית:</b> '+esc(wx.why)+
           (wx.share>=0.15 ? ' כבר יש לך '+fmt(wx.share*100,0)+'% מהתיק ב־'+esc(wx.s)+', לכן החלק כאן מוקטן.' : '')+'</p>'+
@@ -4019,7 +4225,7 @@ function sheetContent(){
     '<tr><td>שינוי היום</td><td class="'+(q.chgPct>=0?'up':'down')+'">'+fmtPct(q.chgPct)+'</td></tr>'+
     (m.t ? '<tr><td>יעד אנליסטים ממוצע*</td><td>'+fmtUsd(m.t)+'</td></tr>'+
            '<tr><td>צפי עלייה ליעד*</td><td class="'+(u>=0?'up':'down')+'">'+fmtPct(u)+'</td></tr>'
-         : '<tr><td>יעד אנליסטים</td><td>'+(isEtf(pfOpen)?'קרן — אין יעד':'אין נתון')+'</td></tr>')+
+         : '<tr><td>יעד אנליסטים</td><td>'+esc(noTargetText(pfOpen))+'</td></tr>')+
     earningsRow(pfOpen);
   return {title: esc(pfOpen)+' <span class="pdname">'+esc(m.n)+'</span>',
     html: '<table class="data">'+rows+'</table>'+
@@ -4044,6 +4250,14 @@ function renderSheet(){
     '<button type="button" class="sheet-close" data-sheetclose="1" aria-label="סגור">✕</button></div>'+
     c.html+'</div>';
   document.body.classList.add("sheetopen");
+  var extraSym = (sheetMode==="analyst" && analystSym) ? analystSym
+    : (sheetMode==="plan" && planOpen) ? planOpen
+    : (sheetMode==="why" && whySym) ? whySym
+    : (pfOpen && sheetMode!=="pie") ? pfOpen : null;
+  if(extraSym){
+    var shEl = root.querySelector(".sheet");
+    if(shEl){ shEl.insertAdjacentHTML("beforeend", sheetExtraHtml(extraSym)); loadSheetNews(extraSym); }
+  }
   var sh = root.querySelector(".sheet");
   if(sh && prevScroll) sh.scrollTop = prevScroll;
 }
@@ -4477,7 +4691,8 @@ render = function(){
       .then(function(d){
         if(!d || d.status !== "ok" || !d.items || !d.items.length) throw new Error("empty");
         return d.items.map(function(it){
-          return {title: it.title || "", link: it.link || "", pub: it.pubDate || ""};
+          return {title: it.title || "", link: it.link || "", pub: it.pubDate || "",
+                  desc: cleanDesc(it.description || it.content || ""), src: (it.author||"").trim()};
         }).filter(function(x){ return x.title && /^https?:\/\//.test(x.link); });
       });
   }
@@ -4489,7 +4704,7 @@ render = function(){
         var items = Array.prototype.slice.call(doc.querySelectorAll("item")).slice(0, 8);
         var out = items.map(function(it){
           var g = function(tag){ var el = it.querySelector(tag); return el ? el.textContent.trim() : ""; };
-          return {title: g("title"), link: g("link"), pub: g("pubDate")};
+          return {title: g("title"), link: g("link"), pub: g("pubDate"), desc: cleanDesc(g("description")), src: "MarketWatch"};
         }).filter(function(x){ return x.title && /^https?:\/\//.test(x.link); });
         if(!out.length) throw new Error("empty");
         return out;
@@ -4536,8 +4751,11 @@ render = function(){
       " (" + sum.pos + " חיוביות · " + sum.neg + " שליליות · " + sum.neu + " ניטרליות)</span>";
     var lis = newsData.items.map(function(it){
       var ago = newsTimeAgo(it.pub);
-      return '<li><a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' +
-        (ago ? '<span class="newsmeta">' + ago + '</span>' : '') + '</li>';
+      var desc = (it.desc && it.desc.toLowerCase() !== String(it.title).toLowerCase())
+        ? '<p class="art-desc" dir="auto">' + esc(it.desc) + '</p>' : '';
+      return '<li><a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' + desc +
+        '<span class="newsmeta">' + esc(it.src || sum.source) + (ago ? ' · ' + ago : '') +
+        ' · <a href="' + esc(it.link) + '" target="_blank" rel="noopener">קרא עוד ↗</a></span></li>';
     }).join("");
     return '<div>' + head + '<ul class="newslist">' + lis + '</ul>' +
       '<div class="newsmeta">טון משוער מהכותרות בלבד — לא ניתוח של הכתבות.' + more + '</div></div>';
@@ -4558,12 +4776,12 @@ render = function(){
     /* ---- Stage 1: research ---- */
     var fundamentals;
     if(m.t && price){
-      fundamentals = "יעד ממוצע של האנליסטים: "+fmtUsd(m.t)+" מול מחיר "+fmtUsd(price)+
-        " — פוטנציאל עלייה של "+pctTxt(up)+" אם יגיע ליעד. היעד עודכן ב־21.12 ומתרענן בימי שני; זה ממוצע ציפיות, לא הבטחה.";
-    } else if(etf){
-      fundamentals = "קרן סל — אין לה יעד אנליסטים כמו למניה בודדת. הערך שלה הוא פיזור: הרבה חברות בקנייה אחת, בלי הימור על חברה אחת.";
+      fundamentals = (etf ? "יעד משוקלל מהחזקות הקרן: " : "יעד ממוצע של האנליסטים: ")+fmtUsd(m.t)+" מול מחיר "+fmtUsd(price)+
+        " — פוטנציאל עלייה של "+pctTxt(up)+" אם יגיע ליעד. "+targetNote(sym)+
+        (etf ? " בנוסף, הערך של הקרן הוא פיזור: הרבה חברות בקנייה אחת." : "")+
+        " זה ממוצע ציפיות, לא הבטחה.";
     } else {
-      fundamentals = "אין יעד אנליסטים במאגר למניה הזו, אז אין כאן מספר צפי אמין להציג.";
+      fundamentals = noTargetText(sym);
     }
     var nsum = newsSummary(newsData, sym);
     var news = nsum
@@ -4630,7 +4848,7 @@ render = function(){
     bearPts.push(nsum ? "הטון חושב מהכותרות בלבד — כותרת חיובית יכולה להסתיר כתבה זהירה, ולהפך. תקרא לפחות כותרת אחת לפני החלטה."
                        : "החדשות לא נטענו הפעם — אם קרה משהו היום בחברה, הצוות הזה לא רואה את זה.");
     if(m.t) bearPts.push("היעד הוא ממוצע של אנליסטים שיכולים לטעות יחד — הוא לא מחיר מובטח ולא תאריך.");
-    else bearPts.push("בלי יעד אנליסטים במאגר, אין עוגן חיצוני לשווי — ההחלטה נשענת על פחות נתונים.");
+    else bearPts.push("בלי יעד אנליסטים במאגר, אין עוגן חיצוני לשווי — ההחלטה נשענת על פחות נתונים. "+range52Text(sym));
 
     /* ---- Stage 3: trader plan + risk + manager ---- */
     var action, frac;
@@ -4686,6 +4904,7 @@ render = function(){
         agentCard("🛡️","מנהלי סיכונים","משקל, תנודתיות, קרבה ליעד",r.riskNotes.join(" "))+
         agentCard("👔","מנהל תיק","אישור או פסילה",r.manager)+
       '</div></div>'+
+      gaugeHtml(r.sym, r.newsData && r.newsData.items.length ? newsToneOf(r.newsData.items) : null)+
       '<details class="teamreport"><summary>📋 דוח מלא — '+esc(r.sym)+'</summary>'+
         '<h4>דוחות ויעד אנליסטים</h4><p>'+esc(r.fundamentals)+'</p>'+
         '<h4>חדשות חיות</h4><p>'+esc(r.news)+'</p>'+newsListHtml(r.newsData, r.sym)+
