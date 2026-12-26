@@ -1239,6 +1239,13 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
 .teamreport h4{margin:12px 0 4px;font-size:14px}
 .teamreport p,.teamreport li{font-size:14px}
 .teamnote{color:var(--muted);font-size:12px;margin-top:10px}
+.newslist{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.newslist li{font-size:13px;line-height:1.45;overflow-wrap:break-word}
+.newslist a{color:var(--accent2);text-decoration:none;font-weight:600}
+.newslist a:hover{text-decoration:underline}
+.newsmeta{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+.newstone{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600}
+.newstone.pos{color:var(--up)} .newstone.neg{color:var(--down)} .newstone.neu{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1357,7 +1364,7 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
 
 <section class="card" id="teamCard">
   <h2>🏢 חברת מסחר — צוות אנליסטים</h2>
-  <p class="sub">צוות סוכנים מנתח מניה בשלושה שלבים לפני החלטה: מחקר, ויכוח שור מול דוב, ואז תוכנית וסיכונים. ניתוח מבוסס נתונים חיים מהאתר — לא ייעוץ השקעות.</p>
+  <p class="sub">צוות סוכנים מנתח מניה בשלושה שלבים לפני החלטה: מחקר (כולל חדשות חיות על המניה), ויכוח שור מול דוב, ואז תוכנית וסיכונים. ניתוח מבוסס נתונים חיים מהאתר — לא ייעוץ השקעות.</p>
   <div class="teamctl">
     <select id="teamSym" aria-label="בחר מניה לניתוח"></select>
     <label>תקציב (₪) <input type="number" id="teamBudget" value="1000" min="0" step="50" inputmode="numeric"></label>
@@ -1435,7 +1442,7 @@ html[data-theme="light"] .balbox{background:#f8f5fe}
     <p class="sub">צפי האנליסטים הוא ממוצע יעדי מחיר של אנליסטים, לא הבטחה לרווח. ההחלטה והאחריות הן שלך.</p>
   </details>
 </section>
-<footer>מחירים חיים: CNBC · יעדי אנליסטים ותאריכי דוחות (משוערים): עודכנו 21.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 26.12א</footer>
+<footer>מחירים חיים: CNBC · חדשות חיות: Yahoo Finance · יעדי אנליסטים ותאריכי דוחות (משוערים): עודכנו 21.12.2026, מתעדכנים בימי שני · אין באמור ייעוץ השקעות · גרסה 26.12ב</footer>
 </div>
 
 </div>
@@ -3035,7 +3042,7 @@ document.getElementById("pfShot").addEventListener("change", function(e){
   }).catch(function(){
     status.textContent = "";
     document.getElementById("pfPending").innerHTML =
-      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 26.12א" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
+      '<div class="pfpending">הזיהוי האוטומטי לא הצליח הפעם. ודא שבלשונית "עוד" כתוב "גרסה 26.12ב" (אם לא, רענן את הדף), נסה צילום מסך רגיל מהטלפון עצמו, או הוסף את המניות ידנית למטה — זה לוקח חצי דקה.</div>';
   });
 });
 function pfManualAdd(sym){
@@ -4387,9 +4394,11 @@ render = function(){
 
 
 /* ===== Trading team 26.12: rule-based analysis from live site data =====
-   Honest scope: no live news/social feed on a static page, no invented posts.
-   Uses CNBC live price/change/52w-high, analyst target, earnings date,
-   and the viewer's own portfolio weight (balanceInfo). */
+   Honest scope: live headlines per ticker (Yahoo Finance RSS via rss2json,
+   Google News fallback, MarketWatch market RSS last resort), tone estimated
+   from headlines only; no live social feed (StockTwits blocks browsers),
+   no invented posts. Uses CNBC live price/change/52w-high, analyst target,
+   earnings date, and the viewer's own portfolio weight (balanceInfo). */
 (function(){
   var out = document.getElementById("teamOut");
   var sel = document.getElementById("teamSym");
@@ -4422,7 +4431,119 @@ render = function(){
 
   function pctTxt(v){ return v==null||!isFinite(v) ? "—" : fmtPct(v); }
 
-  function analyze(sym, budget){
+
+  /* ---- Live news 26.12ב ----
+     Source (checked live 26.12.2026 from a browser origin, no key):
+     Yahoo Finance per-ticker RSS via api.rss2json.com (CORS echoes origin),
+     fallback Google News RSS via the same proxy, last resort MarketWatch
+     top-stories RSS direct (Access-Control-Allow-Origin: *).
+     Headlines only; tone = keyword estimate from headlines, labeled as such.
+     StockTwits has no CORS and proxies failed, so social stays honest. */
+  var POS_WORDS = ["beat","beats","surge","surges","soar","soars","rally","rallies","jump","jumps","upgrade","upgraded","raises","raised","record","growth","strong","bullish","buy","outperform","tops","win","wins","deal","partnership","launch","breakthrough","dividend increase","buyback","profit","gains","climb","climbs","optimistic","momentum","screaming buy","undervalued","cheap"];
+  var NEG_WORDS = ["miss","misses","fall","falls","drop","drops","plunge","plunges","downgrade","downgraded","cuts","cut","lawsuit","investigation","probe","recall","weak","bearish","sell","underperform","warning","warns","risk","risks","decline","declines","loss","losses","layoff","layoffs","halt","delay","delays","fraud","bankruptcy","crash","slump","tumble","overvalued","expensive","bubble","concern","concerns","disappointing","slowdown"];
+  function headlineTone(title){
+    var t = " " + String(title||"").toLowerCase() + " ", score = 0;
+    POS_WORDS.forEach(function(w){ if(t.indexOf(w) >= 0) score++; });
+    NEG_WORDS.forEach(function(w){ if(t.indexOf(w) >= 0) score--; });
+    return score;
+  }
+  function newsTimeAgo(pub){
+    var d = new Date(String(pub||"").replace(" ", "T") + "Z");
+    if(isNaN(d)) d = new Date(pub);
+    if(isNaN(d)) return "";
+    var mins = Math.round((Date.now() - d.getTime()) / 60000);
+    if(mins < 2) return "עכשיו";
+    if(mins < 60) return "לפני " + mins + " דקות";
+    var h = Math.round(mins / 60);
+    if(h < 24) return "לפני " + h + (h === 1 ? " שעה" : " שעות");
+    var days = Math.round(h / 24);
+    return "לפני " + days + (days === 1 ? " יום" : " ימים");
+  }
+  function fetchWithTimeout(url, ms){
+    var ctrl = null, timer = null;
+    try{ ctrl = new AbortController(); timer = setTimeout(function(){ ctrl.abort(); }, ms); }catch(e){}
+    var p;
+    try{ p = fetch(url, ctrl ? {signal: ctrl.signal} : undefined); }
+    catch(e){ p = fetch(url); }
+    return p.then(function(r){
+      if(timer) clearTimeout(timer);
+      if(!r.ok) throw new Error("http " + r.status);
+      return r;
+    }, function(e){ if(timer) clearTimeout(timer); throw e; });
+  }
+  function rss2json(rssUrl){
+    return fetchWithTimeout("https://api.rss2json.com/v1/api.json?count=8&rss_url=" + encodeURIComponent(rssUrl), 9000)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(!d || d.status !== "ok" || !d.items || !d.items.length) throw new Error("empty");
+        return d.items.map(function(it){
+          return {title: it.title || "", link: it.link || "", pub: it.pubDate || ""};
+        }).filter(function(x){ return x.title && /^https?:\/\//.test(x.link); });
+      });
+  }
+  function marketWatchNews(){
+    return fetchWithTimeout("https://feeds.content.dowjones.io/public/rss/mw_topstories", 9000)
+      .then(function(r){ return r.text(); })
+      .then(function(xml){
+        var doc = new DOMParser().parseFromString(xml, "text/xml");
+        var items = Array.prototype.slice.call(doc.querySelectorAll("item")).slice(0, 8);
+        var out = items.map(function(it){
+          var g = function(tag){ var el = it.querySelector(tag); return el ? el.textContent.trim() : ""; };
+          return {title: g("title"), link: g("link"), pub: g("pubDate")};
+        }).filter(function(x){ return x.title && /^https?:\/\//.test(x.link); });
+        if(!out.length) throw new Error("empty");
+        return out;
+      });
+  }
+  /* Resolves to {items, source, scope} or null. Never rejects. */
+  function fetchNews(sym){
+    var yahoo = "https://feeds.finance.yahoo.com/rss/2.0/headline?s=" + encodeURIComponent(sym) + "&region=US&lang=en-US";
+    var google = "https://news.google.com/rss/search?q=" + encodeURIComponent(sym + " stock") + "&hl=en-US&gl=US&ceid=US:en";
+    return rss2json(yahoo).then(function(items){
+      return {items: items.slice(0,5), source: "Yahoo Finance", scope: "ticker"};
+    }).catch(function(){
+      return rss2json(google).then(function(items){
+        return {items: items.slice(0,5), source: "Google News", scope: "ticker"};
+      });
+    }).catch(function(){
+      return marketWatchNews().then(function(items){
+        return {items: items.slice(0,5), source: "MarketWatch", scope: "market"};
+      });
+    }).catch(function(){ return null; });
+  }
+  function newsSummary(newsData, sym){
+    if(!newsData || !newsData.items.length) return null;
+    var pos = 0, neg = 0, neu = 0;
+    newsData.items.forEach(function(it){
+      var t = headlineTone(it.title);
+      if(t > 0) pos++; else if(t < 0) neg++; else neu++;
+    });
+    var tone = pos > neg ? "pos" : (neg > pos ? "neg" : "neu");
+    var toneTxt = tone === "pos" ? "חיובי" : (tone === "neg" ? "שלילי" : "ניטרלי/מעורב");
+    return {pos: pos, neg: neg, neu: neu, tone: tone, toneTxt: toneTxt,
+            source: newsData.source, scope: newsData.scope};
+  }
+  function newsListHtml(newsData, sym){
+    var more = ' <a href="https://finance.yahoo.com/quote/' + encodeURIComponent(sym) + '/news" target="_blank" rel="noopener">עוד חדשות על ' + esc(sym) + ' ב־Yahoo Finance ↗</a>';
+    if(!newsData || !newsData.items.length){
+      return '<div class="newsmeta">אפשר לקרוא כותרות ישירות:' + more + '</div>';
+    }
+    var sum = newsSummary(newsData, sym);
+    var head = (sum.scope === "market"
+      ? "חדשות שוק כלליות חיות (לא ספציפית למניה) מ־" + esc(sum.source) + ":"
+      : "כותרות אחרונות על " + esc(sym) + " מ־" + esc(sum.source) + ":") +
+      ' <span class="newstone ' + sum.tone + '">טון כותרות: ' + sum.toneTxt +
+      " (" + sum.pos + " חיוביות · " + sum.neg + " שליליות · " + sum.neu + " ניטרליות)</span>";
+    var lis = newsData.items.map(function(it){
+      var ago = newsTimeAgo(it.pub);
+      return '<li><a href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>' +
+        (ago ? '<span class="newsmeta">' + ago + '</span>' : '') + '</li>';
+    }).join("");
+    return '<div>' + head + '<ul class="newslist">' + lis + '</ul>' +
+      '<div class="newsmeta">טון משוער מהכותרות בלבד — לא ניתוח של הכתבות.' + more + '</div></div>';
+  }
+
+  function analyze(sym, budget, newsData){
     var m = meta(sym), q = quotes[sym] || {};
     var price = q.price || m.p || null;
     var up = upside(sym);
@@ -4444,10 +4565,15 @@ render = function(){
     } else {
       fundamentals = "אין יעד אנליסטים במאגר למניה הזו, אז אין כאן מספר צפי אמין להציג.";
     }
-    var news = "אין חיבור חדשות חי באתר הזה, אז אני לא ממציא כותרות." +
-      (earn ? " מה שכן ידוע: הדוח הבא (משוער) ב־"+earn.label+", בעוד "+earn.days+" ימים — סביב דוח התנודתיות עולה."
-            : " לא ידוע תאריך דוח קרוב במאגר.");
-    var social = "אין נתוני רשתות חברתיות חיים באתר, ולא אמציא פוסטים או סנטימנט. אם ראית הייפ ברשתות — זו לא סיבה לקנות, זו סיבה להיזהר.";
+    var nsum = newsSummary(newsData, sym);
+    var news = nsum
+      ? (nsum.scope === "market"
+          ? "חדשות שוק כלליות חיות מ־"+nsum.source+" (הכותרות על המניה עצמה לא נטענו). טון הכותרות: "+nsum.toneTxt+"."
+          : "כותרות חיות על "+sym+" מ־"+nsum.source+". טון הכותרות: "+nsum.toneTxt+" ("+nsum.pos+" חיוביות, "+nsum.neg+" שליליות, "+nsum.neu+" ניטרליות) — הערכה מהכותרות בלבד.")
+      : "החדשות לא נטענו כרגע, אז אני לא ממציא כותרות.";
+    news += earn ? " הדוח הבא (משוער) ב־"+earn.label+", בעוד "+earn.days+" ימים — סביב דוח התנודתיות עולה."
+                 : " לא ידוע תאריך דוח קרוב במאגר.";
+    var social = "אין נתוני רשתות חיים באתר (בדקנו את StockTwits — הוא חסום לדפדפן), ולא אמציא פוסטים או סנטימנט. אם ראית הייפ ברשתות — זו לא סיבה לקנות, זו סיבה להיזהר.";
     var technical;
     if(price){
       technical = "מחיר חי: "+fmtUsd(price)+(q.live?"":" (מחיר אחרון ידוע)")+".";
@@ -4487,6 +4613,10 @@ render = function(){
     } else if(!inPf){
       bearPts.push("עוד לא בתיק שלך — פוזיציה חדשה היא החלטה גדולה יותר מהוספה לקיימת.");
     }
+    if(nsum && nsum.scope==="ticker"){
+      if(nsum.tone==="pos" && nsum.pos>=2){ score+=0.5; bullPts.push("טון הכותרות האחרונות חיובי ("+nsum.pos+" מתוך "+(nsum.pos+nsum.neg+nsum.neu)+" כותרות) — הרוח התקשורתית כרגע בגב המניה. הערכה מהכותרות בלבד."); }
+      else if(nsum.tone==="neg" && nsum.neg>=2){ score-=0.5; bearPts.push("טון הכותרות האחרונות שלילי ("+nsum.neg+" מתוך "+(nsum.pos+nsum.neg+nsum.neu)+" כותרות) — משהו בכותרות מדאיג. הערכה מהכותרות בלבד, כדאי לקרוא לפני החלטה."); }
+    }
     if(earn && earn.days<=7){ score-=1; bearPts.push("דוח בעוד "+earn.days+" ימים — קנייה עכשיו היא הימור על הדוח, לשני הכיוונים."); }
     if(!bullPts.length) bullPts.push("אין טיעון חזק בעד מהנתונים שיש לנו.");
     if(!bearPts.length) bearPts.push("אין דגל אדום בולט בנתונים — אבל זה לא אומר שאין סיכון, רק שלא רואים אותו כאן.");
@@ -4497,7 +4627,8 @@ render = function(){
     if(etf) bullPts.push("לטווח ארוך, קרן רחבה היא הליבה — לא צריך לתזמן אותה.");
     else bullPts.push("זו מניה בודדת מהקטלוג המבוסס של האתר, לא מניה ספקולטיבית קטנה.");
     if(!etf) bearPts.push("מניה בודדת = סיכון חברה אחת. גם חברה מצוינת יכולה ליפול 20% על דוח אחד.");
-    bearPts.push("אין לנו חדשות חיות כאן — אם קרה משהו היום בחברה, הצוות הזה לא רואה את זה.");
+    bearPts.push(nsum ? "הטון חושב מהכותרות בלבד — כותרת חיובית יכולה להסתיר כתבה זהירה, ולהפך. תקרא לפחות כותרת אחת לפני החלטה."
+                       : "החדשות לא נטענו הפעם — אם קרה משהו היום בחברה, הצוות הזה לא רואה את זה.");
     if(m.t) bearPts.push("היעד הוא ממוצע של אנליסטים שיכולים לטעות יחד — הוא לא מחיר מובטח ולא תאריך.");
     else bearPts.push("בלי יעד אנליסטים במאגר, אין עוגן חיצוני לשווי — ההחלטה נשענת על פחות נתונים.");
 
@@ -4511,6 +4642,7 @@ render = function(){
     if(up!=null && up<5 && !etf){ riskNotes.push("קרובה ליעד האנליסטים — יחס סיכון/סיכוי חלש."); if(frac>0.25) frac=0.25; }
     if(chg!=null && Math.abs(chg)>=4){ riskNotes.push("תנודתיות גבוהה היום ("+pctTxt(chg)+") — מקטינים גודל או מחכים ליום רגוע."); if(frac>0.25) frac=0.25; }
     if(earn && earn.days<=7){ riskNotes.push("דוח קרוב — אם קונים, רק סכום שאפשר לראות יורד בחדות בלי להיבהל."); if(frac>0.25) frac=0.25; }
+    if(nsum && nsum.scope==="ticker" && nsum.tone==="neg" && nsum.neg>=2){ riskNotes.push("טון כותרות שלילי — לקרוא את הכותרות לפני קנייה, לא לקנות על עיוור."); if(frac>0.25) frac=0.25; }
     if(!riskNotes.length) riskNotes.push("לא נמצא חריג סיכון מהנתונים: משקל, קרבה ליעד ותנודתיות יומית בגבולות סבירים.");
     var amount = Math.round(budget*frac/10)*10;
     if(action!=="המתנה" && amount<=0){ action="המתנה"; }
@@ -4522,12 +4654,12 @@ render = function(){
     return {sym:sym, name:m.n||sym, price:price, up:up, chg:chg, hiDist:hiDist,
       fundamentals:fundamentals, news:news, social:social, technical:technical,
       bull:bullPts, bear:bearPts, score:score, action:action, amount:amount,
-      budget:budget, riskNotes:riskNotes, manager:manager, approved:approved};
+      budget:budget, riskNotes:riskNotes, manager:manager, approved:approved, newsData:newsData||null};
   }
 
-  function agentCard(icon, title, who, body, working){
+  function agentCard(icon, title, who, body, working, rawHtml){
     return '<div class="agent'+(working?' working':'')+'"><b>'+icon+' '+esc(title)+'</b>'+
-      '<span class="who">'+esc(who)+'</span><div'+(working?' class="dots"':'')+'>'+(working?'עובד':esc(body))+'</div></div>';
+      '<span class="who">'+esc(who)+'</span><div'+(working?' class="dots"':'')+'>'+(working?'עובד':(rawHtml?body:esc(body)))+'</div></div>';
   }
 
   function render(r){
@@ -4542,7 +4674,7 @@ render = function(){
     out.innerHTML =
       '<div class="teamstage"><h3>שלב 1 · מחקר — '+esc(r.sym)+' '+esc(r.name)+'</h3><div class="agentgrid">'+
         agentCard("📊","אנליסט דוחות","יעד ופוטנציאל",r.fundamentals)+
-        agentCard("📰","אנליסט חדשות","כותרות ודוחות קרובים",r.news)+
+        agentCard("📰","אנליסט חדשות","כותרות חיות ודוחות קרובים",esc(r.news)+newsListHtml(r.newsData, r.sym),false,true)+
         agentCard("💬","אנליסט רשתות","סנטימנט חברתי",r.social)+
         agentCard("📈","אנליסט גרפים","מומנטום ושיא 52 שבועות",r.technical)+
       '</div></div>'+
@@ -4556,7 +4688,7 @@ render = function(){
       '</div></div>'+
       '<details class="teamreport"><summary>📋 דוח מלא — '+esc(r.sym)+'</summary>'+
         '<h4>דוחות ויעד אנליסטים</h4><p>'+esc(r.fundamentals)+'</p>'+
-        '<h4>חדשות</h4><p>'+esc(r.news)+'</p>'+
+        '<h4>חדשות חיות</h4><p>'+esc(r.news)+'</p>'+newsListHtml(r.newsData, r.sym)+
         '<h4>גרפים ומומנטום</h4><p>'+esc(r.technical)+'</p>'+
         '<h4>למה לקנות</h4><ul>'+r.bull.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+
         '<h4>למה לא</h4><ul>'+r.bear.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+
@@ -4572,8 +4704,11 @@ render = function(){
     var budget = Math.max(0, Math.round(Number(budgetEl.value)||0));
     if(!sym) return;
     runBtn.disabled = true;
-    var r = analyze(sym, budget);
-    if(reduced){ render(r); runBtn.disabled=false; return; }
+    var newsPromise = fetchNews(sym);
+    if(reduced){
+      newsPromise.then(function(nd){ render(analyze(sym, budget, nd)); runBtn.disabled=false; });
+      return;
+    }
     out.innerHTML = '<div class="teamstage"><h3>הצוות עובד על '+esc(sym)+'…</h3><div class="agentgrid">'+
       agentCard("📊","אנליסט דוחות","",'',true)+
       agentCard("📰","אנליסט חדשות","",'',true)+
@@ -4585,7 +4720,11 @@ render = function(){
         '<div class="bubble bull"><b>🐂 שור</b><span class="dots">טוען</span></div>'+
         '<div class="bubble bear"><b>🐻 דוב</b><span class="dots">טוען</span></div></div></div>';
     }, 900);
-    setTimeout(function(){ render(r); runBtn.disabled=false; }, 1800);
+    var minWait = new Promise(function(res){ setTimeout(res, 1800); });
+    Promise.all([newsPromise, minWait]).then(function(vals){
+      render(analyze(sym, budget, vals[0]));
+      runBtn.disabled=false;
+    });
   });
 })();
 
